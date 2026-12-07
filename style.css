@@ -2605,6 +2605,14 @@ html, body {
 .slide.active .ticket-stack .t-card {
   box-shadow: 0 4px 14px rgba(0,0,0,0.18), 0 0 calc(2px + var(--beat, 0) * 14px) rgba(255,30,45,0.22);
 }
+.slide.active .leader-spotlight {
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35), 0 0 calc(6px + var(--beat, 0) * 28px) rgba(183,255,0,0.45);
+  border-color: rgba(183,255,0,0.75);
+}
+.slide.active .rg-item {
+  border-color: rgba(255,255,255,calc(0.14 + var(--beat, 0) * 0.35));
+  box-shadow: inset 0 0 calc(var(--beat, 0) * 14px) rgba(183,255,0,0.14);
+}
 
 /* 22. True 3D Depth, Pointer/Touch Parallax & 3D Orbital Sprites (v9.0) */
 .slides {

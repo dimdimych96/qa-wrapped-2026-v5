@@ -434,15 +434,26 @@ const CanvasFX = (() => {
       g.lineWidth = 1 + b * 1.4;
       g.stroke();
     }
-    // Side RPM telemetry ticks
-    const ticks = 22;
+    // Side RPM telemetry ticks (bright lime/white flash on beat)
+    const ticks = 24;
     for (let i = 0; i < ticks; i++) {
-      const y = 76 + i * ((H - 152) / ticks);
-      const active = Math.sin(t * 4 - i * 0.35) * 0.5 + 0.5;
-      const len = 5 + active * (6 + b * 18);
-      g.fillStyle = colRgba(0.10 + active * (0.12 + b * 0.22));
-      g.fillRect(8, y, len, 2);
-      g.fillRect(W - 8 - len, y, len, 2);
+      const y = 72 + i * ((H - 144) / ticks);
+      const active = Math.sin(t * 4.5 - i * 0.35) * 0.5 + 0.5;
+      const len = 6 + active * (8 + b * 24);
+      g.fillStyle = b > 0.45 && i % 3 === 0
+        ? `rgba(183,255,0,${0.38 + b * 0.45})`
+        : colRgba(0.16 + active * (0.18 + b * 0.34));
+      g.fillRect(6, y, len, 2.5);
+      g.fillRect(W - 6 - len, y, len, 2.5);
+    }
+    // Bottom F1 telemetry pulse bar above Now Playing
+    const bars = 26;
+    const bw = (W - 44) / bars;
+    for (let i = 0; i < bars; i++) {
+      const v = Math.abs(Math.sin(t * 4.2 + i * 0.42));
+      const bh = 2 + v * (6 + b * 26);
+      g.fillStyle = `rgba(183,255,0,${0.16 + b * 0.32})`;
+      g.fillRect(22 + i * bw, H - 46 - bh, Math.max(2, bw - 4), bh);
     }
   }
 
