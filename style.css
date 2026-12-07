@@ -1915,6 +1915,94 @@ html, body {
   50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
 }
 
+/* 13. Full type26.12 Poster Typography Kit (THINK TWICE, ANXIETY, LET IT GO, LANDSCAPE, WE GO DOWN) */
+.type-tilt-prism {
+  display: inline-block;
+  transform: rotate(-7deg) skewX(-6deg);
+  color: #f8f7f2;
+  text-shadow:
+    -3px -7px 1px rgba(255, 196, 36, 0.92),
+    -6px -16px 5px rgba(255, 58, 24, 0.78),
+    -10px -26px 12px rgba(210, 14, 38, 0.45),
+     3px  7px 1px rgba(44, 245, 255, 0.9),
+     6px 16px 6px rgba(29, 85, 255, 0.76),
+    10px 26px 14px rgba(108, 36, 255, 0.44);
+}
+
+.type-3d-gloss {
+  color: #ff2b26;
+  text-shadow:
+    0 2px 0 #b80d12,
+    0 4px 0 #8a060a,
+    0 6px 0 #590204,
+    0 12px 22px rgba(0, 0, 0, 0.72),
+    0 -2px 6px rgba(255, 180, 160, 0.55);
+}
+
+.type-liquid {
+  color: #f6f4ee;
+  text-shadow:
+    0 4px 1px rgba(255, 56, 36, 0.92),
+    0 11px 4px rgba(232, 24, 38, 0.76),
+    0 20px 10px rgba(160, 8, 24, 0.55),
+    0 32px 18px rgba(44, 245, 255, 0.25);
+}
+
+.type-beam {
+  color: #f8f6ff;
+  text-shadow:
+    0 -10px 14px rgba(155, 92, 255, 0.85),
+    0  10px 16px rgba(155, 92, 255, 0.85),
+    0 -24px 26px rgba(255, 196, 60, 0.45),
+    0  24px 26px rgba(44, 245, 255, 0.45);
+}
+
+/* LANDSCAPE-style stacked perspective wave typography */
+.wave-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.78;
+  margin: 4px 0 10px;
+}
+.wave-stack span {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.wave-stack span:nth-child(1) { opacity: 0.28; transform: skewX(-10deg) translateX(8px); }
+.wave-stack span:nth-child(2) { opacity: 0.62; transform: skewX(-5deg) translateX(3px); }
+.wave-stack span:nth-child(3) { opacity: 1; }
+
+/* Prominent Hero Name Header on EVERY Hero Slide 1 & 2 (never hidden in tiny 9px text!) */
+.hero-who-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.hero-who-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.hero-who-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1.5px solid currentColor;
+  flex-shrink: 0;
+}
+
 .toast {
   position: fixed;
   bottom: 56px;

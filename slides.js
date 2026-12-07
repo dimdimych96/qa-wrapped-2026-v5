@@ -261,6 +261,10 @@ function posterHead(left, dateLines) {
   return `<div class="poster-head"><span>${left}</span><span class="poster-date">${dateLines}</span></div>`;
 }
 
+function heroWho(name, num) {
+  return `<div class="hero-who-bar"><div class="hero-who-name">${name}</div><span class="hero-who-idx">${num} / 06</span></div>`;
+}
+
 function renderHeroGrid(attrName) {
   return `<div class="art-grid interactive nd-zone" style="margin-top:6px">
     ${Object.values(HERO_CARDS).map(h => `
@@ -701,12 +705,12 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 19. ЗОЛОТЫЕ ДУЭТЫ (РАДУЖНЫЙ ФОН + ПАРНЫЕ КАРТОЧКИ ВМЕСТО СПИСКА!) ===================== */
+  /* ===================== 19. ЗОЛОТЫЕ ДУЭТЫ (DIAGONAL PRISM THINK TWICE / SPREAD LOVE) ===================== */
   {
     world: 'w-rainbow', fx: 'rainbow', track: 'batidao', amb: 'rgba(227,28,88,0.28)',
     html: `
-      ${posterHead('ХИМИЯ КОМАНДЫ • ДИАЛОГИ < 3 МИН', 'TOP<br>DUOS')}
-      <div class="big-title sm type-prism">Золотые дуэты чата</div>
+      <div class="eyebrow" style="color:#fff">ХИМИЯ КОМАНДЫ • ДИАЛОГИ &lt; 3 МИН</div>
+      <div class="big-title sm type-tilt-prism" style="margin:2px 0 12px">Золотые дуэты чата</div>
       <div class="duo-stack">
         <div class="duo-card top"><div class="duo-pair">Максим ⇄ Олег<small>Главный тандем года</small></div><div class="duo-num">868</div></div>
         <div class="duo-card"><div class="duo-pair">Дима П. ⇄ Максим<small>Релизы и багхантинг</small></div><div class="duo-num" style="color:#fff">582</div></div>
@@ -769,12 +773,12 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 22. СЛОВАРЬ ГОДА (ОК!) ===================== */
+  /* ===================== 22. СЛОВАРЬ ГОДА (LANDSCAPE WAVE STACK!) ===================== */
   {
     world: 'w-chaos', track: 'stagefull', amb: 'rgba(183,255,0,0.24)',
     html: `
-      ${posterHead('СЛОВАРЬ ГОДА • ИНТЕРАКТИВНЫЙ ТОП-6', 'LEX<br>026')}
-      <div class="big-title">О чём мы говорили</div>
+      <div class="eyebrow">СЛОВАРЬ ГОДА • ИНТЕРАКТИВНЫЙ ТОП-6</div>
+      <div class="wave-stack"><span>О ЧЁМ МЫ ГОВОРИЛИ</span><span>О ЧЁМ МЫ ГОВОРИЛИ</span><span>О ЧЁМ МЫ ГОВОРИЛИ</span></div>
       <div class="nd-badge"><span></span>ТАПНИ НА ЛЮБОЕ СЛОВО — УВИДИШЬ ТОП-6</div>
       <div class="word-wall interactive">
         <button class="ww-tag btn nd-target solid" data-word="заказ">заказ <small>419</small></button>
@@ -811,12 +815,12 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 24. NEW! КУНСТКАМЕРА БАГОВ 2026 (ТРЕКЕР) ===================== */
+  /* ===================== 24. КУНСТКАМЕРА БАГОВ 2026 (WE GO DOWN LIGHT BEAM!) ===================== */
   {
     world: 'w-moire', fx: 'moire', track: 'young', amb: 'rgba(44,245,255,0.2)',
     html: `
-      ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕАЛЬНЫЕ НАХОДКИ', 'BUG<br>ZOO')}
-      <div class="big-title sm type-prism">Кунсткамера багов 2026</div>
+      <div class="eyebrow" style="color:#2cf5ff">ЯНДЕКС.ТРЕКЕР • РЕАЛЬНЫЕ НАХОДКИ</div>
+      <div class="big-title sm type-beam">Кунсткамера багов 2026</div>
       <div class="ticket-stack">
         <div class="t-card"><div class="t-card-top"><span>Дмитрий Прокудин</span><span class="t-tag">ФОТОКОНТРОЛЬ</span></div><div class="t-title">Фото термосумки отправляется в ФК Селфи</div><div class="t-sub">Курьер фоткает сумку, а Про принимает её за лицо</div></div>
         <div class="t-card"><div class="t-card-top"><span>Денис Соловьёв</span><span class="t-tag lime">ЛИЧНЫЙ ТИКЕТ</span></div><div class="t-title">«погружение в ии» и пропавшая модалка «Вы точно отдали заказ?»</div></div>
@@ -874,14 +878,20 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 27. АКТ III: 6 ГЕРОЕВ (ТИПОГРАФИЧЕСКАЯ СЕТКА БЕЗ НЕЙРОСЛОПА!) ===================== */
+  /* ===================== 27. АКТ III: 6 ГЕРОЕВ (БЕЗ ТЕЛЕПОРТА — ИДЁМ ПО ПОРЯДКУ!) ===================== */
   {
     world: 'w-rainbow', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
     html: `
-      ${posterHead('АКТ III • ИМЕННЫЕ РАЗДЕЛЫ', '01 —<br>06')}
-      <div class="big-title sm type-prism">Теперь про каждого из шести</div>
-      <div class="nd-badge"><span></span>ТАПНИ НА ЛЮБОГО ИЛИ ЛИСТАЙ ДАЛЬШЕ</div>
-      ${renderHeroGrid('data-jump-arc')}
+      <div style="margin:auto 0;text-align:center">
+        <div class="eyebrow" style="color:#fff">АКТ III • ШЕСТЬ ИСТОРИЙ</div>
+        <div class="big-title xl type-tilt-prism" style="margin:10px 0 18px">ТЕПЕРЬ ПРО<br>КАЖДОГО<br>ИЗ ШЕСТИ</div>
+        <p class="lead" style="margin:0 auto 20px;opacity:0.9">
+          Листай по порядку — у каждого свои рекорды в Трекере, проекты года, цитаты из чата и личный трек.
+        </p>
+        <div class="q-chips" style="justify-content:center">
+          <span class="q-chip">01 Максим</span><span class="q-chip">02 Олег</span><span class="q-chip">03 Дима Б.</span><span class="q-chip">04 Дима П.</span><span class="q-chip">05 Денис</span><span class="q-chip">06 Роман</span>
+        </div>
+      </div>
     `
   },
 
@@ -891,10 +901,10 @@ const SLIDES = [
   {
     world: 'w-chaos', track: 'domino', amb: 'rgba(183,255,0,0.28)',
     html: `
-      ${posterHead('01 / 06 • МАКСИМ КАЗАНЦЕВ', '06:00<br>МСК')}
+      ${heroWho('МАКСИМ КАЗАНЦЕВ', '01')}
       <div style="margin:auto 0">
         <div class="big-title sm">С него начинается рабочий день команды</div>
-        <div class="giant-num xl type-vapor" style="margin:2px 0" data-count="476">476</div>
+        <div class="giant-num xl type-3d-gloss" style="color:#b7ff00;margin:2px 0" data-count="476">476</div>
         <div class="tech-spec"><span>ЗАКРЫТЫХ ЗАДАЧ • 615 СОЗДАНО • 21 КРИТ</span>${OSC_SVG}</div>
         <p class="lead" style="color:rgba(244,243,238,0.88);margin-top:8px">
           #1 по закрытым задачам, #1 по сообщениям (2 535), 74 утра первым в чате и пик создания тикетов в <b style="color:#b7ff00">6 утра МСК</b>.
@@ -905,16 +915,17 @@ const SLIDES = [
   {
     world: 'w-vitrium', light: true, track: 'domino', amb: 'rgba(255,204,0,0.22)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • МАКСИМ КАЗАНЦЕВ', '01 /<br>06')}
-      <div class="big-title sm">Что Максим тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Перевод CI Лавки на full_mock, Autoheal и AI-агенты</div><div class="hs-sub">Плюс личное закрытие 71 дьюта (#1) и 38 эскалаций (#1)</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">63.6 мин</div><div class="hs-sub">Починка iOS test setup</div></div>
-          <div class="hs-box"><div class="hs-k">Проходимость</div><div class="hs-v" style="color:#e0181f">95%+ в фикс</div><div class="hs-sub">Всего 1 won'tFix за год</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Момент года</div><div class="hs-v">«Я буквально не могу курсором двигать)) мешаю агенту»</div><div class="hs-sub">А ещё монолог из 10 сообщений за 6 минут 18 мая</div></div>
+      ${heroWho('МАКСИМ КАЗАНЦЕВ', '01')}
+      <div class="serif-title" style="font-size:28px;margin-bottom:6px">Что Максим тащил в 2026</div>
+      <div class="swiss-list" style="margin-top:4px">
+        <div class="swiss-row"><span class="swiss-rank">CI</span><div class="swiss-name">Full_mock CI, Autoheal и AI-агенты<span class="swiss-sub">Перевёл автотесты и рутину на новый рельс</span></div></div>
+        <div class="swiss-row"><span class="swiss-rank">#1</span><div class="swiss-name">Лично закрыл 71 дьют и 38 эскалаций</div><span class="swiss-val">71</span></div>
+        <div class="swiss-row"><span class="swiss-rank">⚡</span><div class="swiss-name">Спидран: починка iOS test setup</div><span class="swiss-val" style="color:#1d3bff">63.6м</span></div>
+        <div class="swiss-row"><span class="swiss-rank">95%</span><div class="swiss-name">Проходимость багов в фикс<span class="swiss-sub">Всего 1 won'tFix за весь год</span></div></div>
       </div>
+      <p class="lead" style="margin-top:auto;font-size:12.5px;border-left:2.5px solid #090a0c;padding-left:10px">
+        «Я буквально не могу курсором двигать)) мешаю агенту» — а 18 мая выдал монолог из 10 сообщений за 6 минут.
+      </p>
     `
   },
   { world: HERO_CARDS.maks.world, fx: HERO_CARDS.maks.fx, light: HERO_CARDS.maks.light, track: 'domino', amb: 'rgba(183,255,0,0.28)', html: renderHeroCard(HERO_CARDS.maks) },
@@ -923,13 +934,13 @@ const SLIDES = [
   {
     world: 'w-cobalt-blur', light: true, track: 'rush', amb: 'rgba(29,59,255,0.32)',
     html: `
-      ${posterHead('02 / 06 • ОЛЕГ БАБИЧ', '18<br>SEC')}
+      ${heroWho('ОЛЕГ БАБИЧ', '02')}
       <div style="margin:auto 0">
         <div class="big-title sm">Молниеносная реакция команды</div>
         <div class="giant-num xl type-cobalt" style="margin:2px 0">18<span style="font-size:58px">СЕК</span></div>
         <div class="tech-spec"><span>МЕДИАНА ОТВЕТА • 1 157 ОТВЕТОВ &lt; 1 МИН</span>${OSC_SVG}</div>
         <p class="lead" style="margin-top:8px">
-          Пока остальные только открывают тред, Олег уже проверил конфиги на тесте и проде — и успел закрыть задачу за <b>19.9 минуты</b> (#1 спидран года!).
+          Пока остальные только открывают тред, Олег уже проверил конфиги на тесте и проде — и закрыл задачу за <b>19.9 минуты</b> (#1 спидран года!).
         </p>
       </div>
     `
@@ -937,15 +948,13 @@ const SLIDES = [
   {
     world: 'w-moire', fx: 'moire', track: 'rush', amb: 'rgba(56,189,248,0.22)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ОЛЕГ БАБИЧ', '02 /<br>06')}
-      <div class="big-title sm type-prism">Что Олег тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Слоты и навигация, BNGScaffold, командные цели и 11 смоуков прода (#1)</div><div class="hs-sub">Плюс 146 закрытых задач (#2) и 6 недель дежурств</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Спидран (#1!)</div><div class="hs-v" style="color:#b7ff00">19.9 мин</div><div class="hs-sub">Миграция Shifts Eats</div></div>
-          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#ffce4a">81 день</div><div class="hs-sub">«Написать ТК на смены»</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Фирменный стиль</div><div class="hs-v">90% всех «пупупу», 100% «ваще», 114 «хаха/ору» (#1) и 36 закрытых вечеров</div></div>
+      ${heroWho('ОЛЕГ БАБИЧ', '02')}
+      <div class="big-title sm type-prism" style="margin-bottom:6px">Слоты, смоуки и рекорды</div>
+      <div class="ticket-stack">
+        <div class="t-card"><div class="t-card-top"><span>Проекты года</span><span class="t-tag cyan">146 ЗАДАЧ</span></div><div class="t-title">Слоты и навигация, BNGScaffold, командные цели и 11 смоуков прода (#1)</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Спидран года (#1!)</span><span class="t-tag lime">19.9 МИН</span></div><div class="t-title">Миграция навигации Shifts Eats на yx_navigation</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Выдержка</span><span class="t-tag">81 ДЕНЬ</span></div><div class="t-title">«Написать ТК на смены в кладанах» — вечная классика QA</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Голос чата</span><span class="t-tag cobalt">#1 ЮМОР</span></div><div class="t-title">90% всех «пупупу», 100% «ваще», 114 «хаха/ору» и 36 вечеров</div></div>
       </div>
     `
   },
@@ -955,14 +964,14 @@ const SLIDES = [
   {
     world: 'w-halftone', fx: 'halftone', track: 'bunker', amb: 'rgba(232,52,20,0.42)',
     html: `
-      ${posterHead('03 / 06 • ДМИТРИЙ БОРОНА', '67×<br>PLAY')}
+      ${heroWho('ДМИТРИЙ БОРОНА', '03')}
       <div style="margin:auto 0;text-align:center">
-        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:#ffce4a;margin-bottom:4px">FTSHSM • ТРЕК ГОДА</div>
-        <div class="big-title xl type-prism" style="margin-bottom:2px">БУНКЕР БУТС</div>
-        <div class="giant-num xl type-crimson" style="margin:2px 0">7<span style="font-size:48px">НЕД</span></div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:#ffce4a;margin-bottom:4px">FTSHSM • ТРЕК ГОДА (67×)</div>
+        <div class="big-title xl type-tilt-prism" style="margin:4px 0 8px">БУНКЕР БУТС</div>
+        <div class="giant-num xl type-liquid" style="margin:2px 0">7<span style="font-size:48px">НЕД</span></div>
         <div class="tech-spec"><span>#1 ПО ДЕЖУРСТВАМ • 11 ОЧЕРЕДЕЙ ЯНДЕКСА</span>${OSC_SVG}</div>
-        <p class="lead" style="margin:6px auto 0;font-size:13px;opacity:0.92">
-          <b>145 дней в чате (#1)</b>, <b>40 лично закрытых дьютов (#2)</b>, <b>77 разборов Charles/ADB</b> и рекорд выдержки Трекера — <b>158 дней</b>.
+        <p class="lead" style="margin:6px auto 0;font-size:12.5px;opacity:0.92">
+          <b>145 дней в чате (#1)</b>, <b>40 закрытых дьютов (#2)</b>, <b>77 разборов Charles/ADB</b> и рекорд выдержки — <b>158 дней</b>.
         </p>
       </div>
     `
@@ -970,15 +979,17 @@ const SLIDES = [
   {
     world: 'w-vitrium', light: true, track: 'bunker', amb: 'rgba(0,229,153,0.24)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДМИТРИЙ БОРОНА', '03 /<br>06')}
-      <div class="big-title sm">Что Дима Б. тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Рефералка 2.0, Яндекс Байки, Мессенджер/Поддержка, Полка UIConstructor</div><div class="hs-sub">Пробрался в 11 разных очередей Яндекса (#1) и сдал 35 видео-пруфов</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">58.1 мин</div><div class="hs-sub">Серый экран фото профиля</div></div>
-          <div class="hs-box"><div class="hs-k">Выдержка (#1!)</div><div class="hs-v" style="color:#e0181f">158 дней</div><div class="hs-sub">Локализация «Денег»</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">2 тестовых тикета «probe» (invalid) + «Смотрю, круто инструкция есть — а это моя»</div></div>
+      ${heroWho('ДМИТРИЙ БОРОНА', '03')}
+      <div class="split-stats" style="margin:4px 0 8px">
+        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c;padding:9px 11px"><div class="split-v" style="font-size:40px">58.1м</div><div class="split-l">спидран: фото профиля</div></div>
+        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:40px;color:#e0181f">158д</div><div class="split-l">выдержка: локаль «Денег»</div></div>
+      </div>
+      <div class="q-chips" style="margin:4px 0 8px">
+        <span class="q-chip">Рефералка 2.0</span><span class="q-chip">Яндекс Байки</span><span class="q-chip">Поддержка</span><span class="q-chip">Полка UI</span><span class="q-chip">11 очередей (#1)</span>
+      </div>
+      <div class="q-card" style="margin-top:auto">
+        <div class="q-text">2 тестовых тикета «probe» (invalid) + «Смотрю, круто инструкция есть — а это оказывается моя»</div>
+        <div class="q-meta"><span>35 видео-пруфов • 54 «спасибо» команде (#1)</span><strong>♥ 4</strong></div>
       </div>
     `
   },
@@ -988,13 +999,13 @@ const SLIDES = [
   {
     world: 'w-crimson-poster', track: 'actor', amb: 'rgba(224,24,31,0.36)',
     html: `
-      ${posterHead('04 / 06 • ДМИТРИЙ ПРОКУДИН', '12:00<br>МСК')}
+      ${heroWho('ДМИТРИЙ ПРОКУДИН', '04')}
       <div style="margin:auto 0">
         <div class="big-title sm">Главный охотник на баги 2026</div>
-        <div class="giant-num xl type-prism" style="margin:2px 0" data-count="60">60</div>
+        <div class="giant-num xl type-3d-gloss" style="color:#fff000;margin:2px 0" data-count="60">60</div>
         <div class="tech-spec"><span>ДЬЮТОВ ПОЙМАНО (#1) • 266 ОТВЕТОВ (#1)</span>${OSC_SVG}</div>
         <p class="lead" style="margin-top:8px;opacity:0.92">
-          Плюс <b>37 «спасибо» от коллег (#1)</b>, <b>109 закрытых задач</b>, <b>10 смоуков</b> и абсолютный лаконизм — в среднем 26.7 символа на сообщение.
+          Плюс <b>37 «спасибо» от коллег (#1)</b>, <b>109 закрытых задач</b>, <b>10 смоуков</b> и абсолютный лаконизм — 26.7 символа на сообщение.
         </p>
       </div>
     `
@@ -1002,16 +1013,16 @@ const SLIDES = [
   {
     world: 'w-paper', light: true, track: 'actor', amb: 'rgba(255,90,54,0.22)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДМИТРИЙ ПРОКУДИН', '04 /<br>06')}
-      <div class="big-title sm">Что Дима П. тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">ProQc / Камера, КИС АРТ (Дептранс), доверительная выдача и дока по MCP</div><div class="hs-sub">Пик создания тикетов — ровно 12:00 МСК (27 штук в полдень!)</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">86.6 мин</div><div class="hs-sub">Юридический раздел</div></div>
-          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#e0181f">91 день</div><div class="hs-sub">Интеграция с пакетами</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">«Фото термосумки отправляется в ФК Селфи» и «Пасхалка на карте аренды»</div></div>
+      ${heroWho('ДМИТРИЙ ПРОКУДИН', '04')}
+      <div class="big-title sm" style="margin-bottom:6px">Фотосумка-селфи, МСР и полдень</div>
+      <div class="ticket-stack">
+        <div class="t-card"><div class="t-card-top"><span>Проекты года</span><span class="t-tag">PROQC / КАМЕРА</span></div><div class="t-title">ProQc, КИС АРТ (Дептранс), доверительная выдача и дока по MCP</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Баг года</span><span class="t-tag cobalt">ФК СЕЛФИ</span></div><div class="t-title">Поймал баг, где фото термосумки улетало в ФК Селфи + «Пасхалка на карте аренды»</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Ритм Трекера</span><span class="t-tag lime">12:00 ПИК</span></div><div class="t-title">27 тикетов ровно в полдень • спидран 86.6 мин • выдержка 91 день</div></div>
       </div>
+      <p class="lead" style="margin-top:auto;font-size:12.5px;border-left:2.5px solid #e0181f;padding-left:10px">
+        «на тикет посмотрел вроде ок — протестировано» (♥4) и «я отменил заказ и он собрался 👍».
+      </p>
     `
   },
   { world: HERO_CARDS.dimap.world, fx: HERO_CARDS.dimap.fx, light: HERO_CARDS.dimap.light, track: 'actor', amb: 'rgba(224,24,31,0.34)', html: renderHeroCard(HERO_CARDS.dimap) },
@@ -1020,13 +1031,13 @@ const SLIDES = [
   {
     world: 'w-moire', fx: 'moire', track: 'propionate', amb: 'rgba(44,245,255,0.24)',
     html: `
-      ${posterHead('05 / 06 • ДЕНИС СОЛОВЬЁВ', '17:00<br>МСК')}
+      ${heroWho('ДЕНИС СОЛОВЬЁВ', '05')}
       <div style="margin:auto 0">
         <div class="big-title sm">Энциклопедия заказов и WMS</div>
-        <div class="giant-num xl type-prism" style="margin:2px 0" data-count="316">316</div>
+        <div class="giant-num xl type-beam" style="margin:2px 0" data-count="316">316</div>
         <div class="tech-spec"><span>ТРЕДОВ ПО WMS И ЗАКАЗАМ (#1)</span>${OSC_SVG}</div>
         <p class="lead" style="margin-top:8px;opacity:0.9">
-          159 по дарксторам + 157 по заказам/слотам, <b>461 тикет на радаре (#2)</b>, <b>56 дьютов (#2)</b> и 6 недель дежурств.
+          159 по дарксторам + 157 по заказам/слотам, <b>461 тикет в наблюдении (#2)</b>, <b>56 дьютов (#2)</b> и 6 недель дежурств.
         </p>
       </div>
     `
@@ -1034,16 +1045,17 @@ const SLIDES = [
   {
     world: 'w-vitrium', light: true, track: 'propionate', amb: 'rgba(251,146,60,0.24)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДЕНИС СОЛОВЬЁВ', '05 /<br>06')}
-      <div class="big-title sm">Что Денис тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Слотовые бонусы, QC-пуши, EdgeToEdge, фильтрация диплинков и лидерборды</div><div class="hs-sub">116 закрытых задач (#3), 144 дня в чате (#2) и крит автопринятия</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#1d3bff">71 день</div><div class="hs-sub">Отказ от старой вёрстки</div></div>
-          <div class="hs-box"><div class="hs-k">Резолюция года</div><div class="hs-v" style="color:#e0181f">6× Не воспр.</div><div class="hs-sub">«Само починилось)»</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">Личный тикет «погружение в ии» и пропавшая модалка «Вы точно отдали заказ?»</div></div>
+      ${heroWho('ДЕНИС СОЛОВЬЁВ', '05')}
+      <div class="serif-title" style="font-size:27px;margin-bottom:6px">Заказы, слоты и «погружение в ии»</div>
+      <div class="swiss-list" style="margin-top:2px">
+        <div class="swiss-row"><span class="swiss-rank">WMS</span><div class="swiss-name">Слотовые бонусы, QC-пуши, EdgeToEdge<span class="swiss-sub">Плюс фильтрация диплинков, лидерборды и крит автопринятия</span></div></div>
+        <div class="swiss-row"><span class="swiss-rank">AI</span><div class="swiss-name">Личный тикет «погружение в ии»<span class="swiss-sub">И пропавшая модалка «Вы точно отдали заказ?»</span></div></div>
+        <div class="swiss-row"><span class="swiss-rank">6×</span><div class="swiss-name">Резолюция «Не воспроизводится» (#1)</div><span class="swiss-val" style="color:#e0181f">6×</span></div>
+        <div class="swiss-row"><span class="swiss-rank">71д</span><div class="swiss-name">Выдержка: отказ от старой вёрстки</div><span class="swiss-val">144д</span></div>
       </div>
+      <p class="lead" style="margin-top:auto;font-size:12.5px;border-left:2.5px solid #090a0c;padding-left:10px">
+        «бюджетной иишкой подрабатываю» и «я себе всех курьеров заказами заблочил)».
+      </p>
     `
   },
   { world: HERO_CARDS.denis.world, fx: HERO_CARDS.denis.fx, light: HERO_CARDS.denis.light, track: 'propionate', amb: 'rgba(44,245,255,0.26)', html: renderHeroCard(HERO_CARDS.denis) },
@@ -1052,10 +1064,10 @@ const SLIDES = [
   {
     world: 'w-chaos', track: 'invisible', amb: 'rgba(183,255,0,0.3)',
     html: `
-      ${posterHead('06 / 06 • РОМАН ВАСИЛЫК', '18:00<br>МСК')}
+      ${heroWho('РОМАН ВАСИЛЫК', '06')}
       <div style="margin:auto 0">
         <div class="big-title sm">Минимум шума. Максимум попаданий.</div>
-        <div class="giant-num xl type-vapor" style="margin:2px 0">18<span style="font-size:52px">/100</span></div>
+        <div class="giant-num xl type-liquid" style="color:#b7ff00;margin:2px 0">18<span style="font-size:52px">/100</span></div>
         <div class="tech-spec"><span>ЗАДАЧ НА 100 СМС • КПД ×3 (#1)</span>${OSC_SVG}</div>
         <p class="lead" style="color:rgba(244,243,238,0.88);margin-top:8px">
           Почти в <b style="color:#b7ff00">3 раза выше среднего по команде</b>: 105 QA-задач, 21 дьют, спидран за 23.2 минуты и блокер логина.
@@ -1066,16 +1078,13 @@ const SLIDES = [
   {
     world: 'w-vortex', fx: 'vortex', track: 'invisible', amb: 'rgba(183,255,0,0.2)',
     html: `
-      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • РОМАН ВАСИЛЫК', '06 /<br>06')}
-      <div class="big-title sm type-vapor">Что Роман тащил в 2026</div>
-      <div class="hero-story-grid">
-        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Миграция UI на BNG, пошаговая навигация, заправки, соцпрофиль и «Оставить у двери»</div><div class="hs-sub">8.9 слов на сообщение — лучший сигнал/шум в команде</div></div>
-        <div class="hs-pair">
-          <div class="hs-box"><div class="hs-k">Спидран (#2!)</div><div class="hs-v" style="color:#b7ff00">23.2 мин</div><div class="hs-sub">Модульный баланс 13.69</div></div>
-          <div class="hs-box"><div class="hs-k">Pixel-Hunt</div><div class="hs-v" style="color:#2cf5ff">Wi-Fi просвет</div><div class="hs-sub">Поймал щель под шторкой</div></div>
-        </div>
-        <div class="hs-box"><div class="hs-k">Цитаты года (♥4)</div><div class="hs-v">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div></div>
+      ${heroWho('РОМАН ВАСИЛЫК', '06')}
+      <div class="split-stats" style="margin:4px 0 8px">
+        <div class="split-box accent" style="padding:9px 11px"><div class="split-v" style="font-size:40px">23.2м</div><div class="split-l">спидран (#2 команды!)</div></div>
+        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:40px;color:#2cf5ff">8.9</div><div class="split-l">слов на смс (топ-сигнал)</div></div>
       </div>
+      <div class="t-card" style="margin-bottom:8px"><div class="t-card-top"><span>Проекты &amp; Pixel-Hunt</span><span class="t-tag cyan">BNG + WI-FI</span></div><div class="t-title">Миграция UI на BNG, заправки, «Оставить у двери» и просвет карты под шторкой от иконки Wi-Fi</div></div>
+      <div class="t-card" style="border-color:#b7ff00;margin-top:auto"><div class="t-card-top"><span>Цитата 12 ноября</span><span class="t-tag lime">♥ 4</span></div><div class="t-title">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div></div>
     `
   },
   { world: HERO_CARDS.roma.world, fx: HERO_CARDS.roma.fx, light: HERO_CARDS.roma.light, track: 'invisible', amb: 'rgba(183,255,0,0.26)', html: renderHeroCard(HERO_CARDS.roma) },
