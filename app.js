@@ -75,22 +75,32 @@ const AudioDirector = (() => {
     }
     try { player.muted = false; player.volume = 0.85; } catch {}
 
+    const startAt = Number(tr.startSec || 0);
+    const applyStart = () => {
+      if (startAt > 0 && player.currentTime < startAt) {
+        try { player.currentTime = startAt; } catch {}
+      }
+    };
+
     const p = player.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
         if (token !== playToken || !enabled) return;
+        applyStart();
         rampIn();
       }).catch(() => {
         // Retry once when metadata is ready if browser interrupted during src swap
         const onReady = () => {
           player.removeEventListener('canplay', onReady);
           if (token === playToken && enabled) {
+            applyStart();
             player.play().then(() => { if (token === playToken && enabled) rampIn(); }).catch(() => {});
           }
         };
         player.addEventListener('canplay', onReady, { once: true });
       });
     } else {
+      applyStart();
       rampIn();
     }
   }
