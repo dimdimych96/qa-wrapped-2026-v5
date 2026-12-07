@@ -131,7 +131,7 @@ html, body {
   z-index: 3;
   opacity: 0.96;
 }
-.shell.light-slide #vizCanvas { opacity: 0.24; mix-blend-mode: multiply; }
+.shell.light-slide #vizCanvas { opacity: 0.44; mix-blend-mode: multiply; }
 
 /* ===== EDITORIAL TOP CHROME ===== */
 .chrome-top {
@@ -2348,9 +2348,103 @@ html, body {
 .slide.active .rg-item:nth-child(4) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.33s both; }
 .slide.active .rg-item:nth-child(5) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
 
+/* 18. GTA 6 / Leonida Vice City World + Magic Move Morph + Editorial Band (v7.0) */
+.w-gta6 {
+  background: linear-gradient(175deg, #0e133a 0%, #3a116c 34%, #b91c68 68%, #ff7b3b 100%);
+  color: #fff;
+}
+.gta-bg-roman {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 270px;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, rgba(255,45,149,0.52) 0%, rgba(255,168,76,0.34) 60%, rgba(44,245,255,0.18) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.22);
+  pointer-events: none;
+  z-index: 1;
+  transform: scale(calc(1 + var(--beat, 0) * 0.03));
+}
+.gta-kicker {
+  color: #2cf5ff;
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 14px rgba(44,245,255,0.55);
+}
+.gta-title {
+  color: #fff;
+  -webkit-text-stroke: 2px #090a0c;
+  text-shadow: 0 4px 0 #090a0c, 0 0 28px rgba(255,45,149,0.75);
+}
+.gta-lead {
+  color: rgba(255,255,255,0.94);
+  text-shadow: 0 2px 10px rgba(9,10,12,0.7);
+}
+.gta-chips .q-chip {
+  background: rgba(14,19,58,0.72);
+  border-color: rgba(44,245,255,0.55);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+/* Editorial Band for Slide 36 (Anti-Slop Swiss Poster) */
+.editorial-band {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #090a0c;
+  box-shadow: 4px 4px 0 #090a0c;
+}
+.eb-left { display: flex; flex-direction: column; justify-content: center; }
+.eb-kicker { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: #e0181f; }
+.eb-big { font-family: var(--font-display); font-size: 58px; font-weight: 900; line-height: 0.84; color: #090a0c; display: flex; align-items: baseline; gap: 5px; }
+.eb-big span { font-size: 16px; letter-spacing: 0.02em; color: #090a0c; }
+.eb-right { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; border-left: 1.5px solid rgba(9,10,12,0.16); padding-left: 10px; }
+.eb-right > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.eb-right b { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: #090a0c; }
+.eb-right span { font-family: var(--font-mono); font-size: 9px; color: rgba(9,10,12,0.68); text-align: right; }
+
+/* Matched-Element Morph Transition (Magic Move) & Exit Choreography */
+.slide.leaving-fwd {
+  opacity: 0;
+  transform: perspective(900px) scale(0.92) translateX(-28px) rotateY(4deg);
+  filter: blur(2px);
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+}
+.slide.leaving-back {
+  opacity: 0;
+  transform: perspective(900px) scale(0.92) translateX(28px) rotateY(-4deg);
+  filter: blur(2px);
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+}
+.morph-ghost {
+  position: absolute;
+  z-index: 46;
+  pointer-events: none;
+  margin: 0 !important;
+  will-change: transform, opacity;
+  transform-origin: top left;
+}
+.morph-hide { opacity: 0 !important; }
+
+/* Subtle beat-reactive glow on key accent badges */
+.np-pill.playing {
+  box-shadow: 0 0 calc(8px + var(--beat, 0) * 18px) rgba(183,255,0,0.38);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide.active * { animation: none !important; transition: none !important; }
-  .cinema-wipe { display: none !important; }
+  .cinema-wipe, .morph-ghost { display: none !important; }
 }
 
 .toast {

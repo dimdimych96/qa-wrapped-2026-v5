@@ -896,17 +896,18 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 27. АКТ III: 6 ГЕРОЕВ (БЕЗ ТЕЛЕПОРТА — ИДЁМ ПО ПОРЯДКУ!) ===================== */
+  /* ===================== 27. АКТ III: GTA VI / LEONIDA EDITION ===================== */
   {
-    world: 'w-rainbow', tr: 'tr-iris', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-gta6', tr: 'tr-iris', fx: 'vicecity', track: 'young', amb: 'rgba(255,45,149,0.36)',
     html: `
-      <div style="margin:auto 0;text-align:center">
-        <div class="eyebrow" style="color:#fff">АКТ III • ШЕСТЬ ИСТОРИЙ</div>
-        <div class="big-title xl type-tilt-prism" style="margin:10px 0 18px">ТЕПЕРЬ ПРО<br>КАЖДОГО<br>ИЗ ШЕСТИ</div>
-        <p class="lead" style="margin:0 auto 20px;opacity:0.9">
-          Листай по порядку — у каждого свои рекорды в Трекере, проекты года, цитаты из чата и личный трек.
+      <div class="gta-bg-roman" aria-hidden="true">VI</div>
+      <div style="margin:auto 0;text-align:center;position:relative;z-index:2">
+        <div class="eyebrow gta-kicker">АКТ III • VICE QA • LEONIDA 2026</div>
+        <div class="big-title xl gta-title" style="margin:8px 0 14px">ШЕСТЬ<br>ЛЕГЕНД<br>ПРОДА</div>
+        <p class="lead gta-lead" style="margin:0 auto 18px">
+          Листай по порядку — у каждого свои рекорды в Трекере, проекты года, цитаты из чата и личный саундтрек.
         </p>
-        <div class="q-chips" style="justify-content:center">
+        <div class="q-chips gta-chips" style="justify-content:center">
           <span class="q-chip">01 Максим</span><span class="q-chip">02 Олег</span><span class="q-chip">03 Дима Б.</span><span class="q-chip">04 Дима П.</span><span class="q-chip">05 Денис</span><span class="q-chip">06 Роман</span>
         </div>
       </div>
@@ -998,19 +999,30 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'bunker', amb: 'rgba(0,229,153,0.24)',
+    world: 'w-paper', tr: 'tr-rise', light: true, track: 'bunker', amb: 'rgba(224,24,31,0.24)',
     html: `
       ${heroWho('ДМИТРИЙ БОРОНА', '03')}
-      <div class="split-stats" style="margin:4px 0 8px">
-        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c;padding:9px 11px"><div class="split-v" style="font-size:40px">58.1м</div><div class="split-l">спидран: фото профиля</div></div>
-        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:40px;color:#e0181f">158д</div><div class="split-l">выдержка: локаль «Денег»</div></div>
+      <div class="editorial-band" style="margin:2px 0 10px">
+        <div class="eb-left">
+          <div class="eb-kicker">РЕКОРД ОХВАТА</div>
+          <div class="eb-big">11<span>ОЧЕРЕДЕЙ</span></div>
+        </div>
+        <div class="eb-right">
+          <div><b>58.1м</b><span>спидран фото</span></div>
+          <div><b>158д</b><span>локаль «Денег»</span></div>
+          <div><b>77×</b><span>Charles / ADB</span></div>
+        </div>
       </div>
-      <div class="q-chips" style="margin:4px 0 8px">
-        <span class="q-chip">Рефералка 2.0</span><span class="q-chip">Яндекс Байки</span><span class="q-chip">Поддержка</span><span class="q-chip">Полка UI</span><span class="q-chip">11 очередей (#1)</span>
+      <div class="t-card" style="background:#090a0c;color:#f4f3ee;border-color:#090a0c;margin-bottom:8px">
+        <div class="t-card-top"><span style="color:#b7ff00">Вайбкодинг &amp; Пруфы</span><span class="t-tag lime">35 ВИДЕО</span></div>
+        <div class="t-title" style="color:#fff">Навайбкодил скрипт выгрузки товаров Лавки, держал Рефералку 2.0, Яндекс Байки и Полку UI</div>
+      </div>
+      <div class="q-chips" style="margin:0 0 8px">
+        <span class="q-chip">Рефералка 2.0</span><span class="q-chip">Яндекс Байки</span><span class="q-chip">Поддержка</span><span class="q-chip">Полка UI</span>
       </div>
       <div class="q-card" style="margin-top:auto">
-        <div class="q-text">2 тестовых тикета «probe» (invalid) + «Смотрю, круто инструкция есть — а это оказывается моя»</div>
-        <div class="q-meta"><span>35 видео-пруфов • 54 «спасибо» команде (#1)</span><strong>♥ 4</strong></div>
+        <div class="q-text">«Смотрю, круто инструкция есть — а это оказывается моя»</div>
+        <div class="q-meta"><span>2 тикета «probe» (invalid) • 54 «спасибо» (#1)</span><strong>♥ 4</strong></div>
       </div>
     `
   },

@@ -317,7 +317,8 @@ const CanvasFX = (() => {
 
   function colRgba(a) {
     const rgb = isLightBg ? '9,10,12' : beatColor;
-    return `rgba(${rgb},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+    const boost = isLightBg ? a * 1.38 : a;
+    return `rgba(${rgb},${Math.max(0, Math.min(1, boost)).toFixed(3)})`;
   }
 
   function drawPulse(bass) {
@@ -615,7 +616,68 @@ const CanvasFX = (() => {
     }
   }
 
-  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar']);
+  // 10. Vice City / GTA 6 (Leonida): sunset scan sun, ocean shimmer & swaying palm silhouettes
+  function drawViceCity(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const sunX = W * 0.5, sunY = H * 0.52, sunR = 116 + b * 22;
+    const sunGrad = g.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+    sunGrad.addColorStop(0, 'rgba(255, 224, 102, 0.36)');
+    sunGrad.addColorStop(0.55, 'rgba(255, 45, 149, 0.28)');
+    sunGrad.addColorStop(1, 'rgba(44, 245, 255, 0.08)');
+    g.save();
+    g.beginPath();
+    g.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    g.clip();
+    g.fillStyle = sunGrad;
+    g.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+    // Retro sunset scan cutouts
+    g.fillStyle = 'rgba(14,19,58,0.45)';
+    for (let y = sunY + 8; y < sunY + sunR; y += 14) {
+      const h = 2 + ((y - sunY) / sunR) * 7;
+      g.fillRect(sunX - sunR, y, sunR * 2, h);
+    }
+    g.restore();
+
+    // Ocean shimmer lines below horizon
+    for (let i = 0; i < 10; i++) {
+      const y = H * 0.66 + i * 16;
+      const w = (140 - i * 8) * (0.7 + Math.sin(t * 2.4 + i) * 0.25 + b * 0.45);
+      g.fillStyle = i % 2 === 0 ? `rgba(255,45,149,${0.16 + b * 0.22})` : `rgba(44,245,255,${0.14 + b * 0.22})`;
+      g.fillRect(sunX - w * 0.5, y, w, 2);
+    }
+
+    // Palm silhouettes framing bottom left & right
+    const sway = Math.sin(t * 1.1) * (4 + b * 9);
+    const drawPalm = (bx, dir) => {
+      g.save();
+      g.strokeStyle = 'rgba(9,10,12,0.58)';
+      g.lineCap = 'round';
+      for (let f = 0; f < 5; f++) {
+        const ang = (-0.8 + f * 0.38) * dir + sway * 0.012;
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(bx, H - 10);
+        g.quadraticCurveTo(bx + Math.cos(ang) * 44 * dir, H - 68, bx + Math.cos(ang) * 86 * dir, H - 52 + f * 8);
+        g.stroke();
+      }
+      g.restore();
+    };
+    drawPalm(14, 1);
+    drawPalm(W - 14, -1);
+
+    // Floating Miami neon motes
+    for (let i = 0; i < 14; i++) {
+      const px = ((i * 67 + Math.sin(t * 0.7 + i) * 22) % W + W) % W;
+      const py = ((i * 83 - t * 18) % H + H) % H;
+      g.beginPath();
+      g.arc(px, py, 1.4 + b * 2.2, 0, Math.PI * 2);
+      g.fillStyle = i % 2 === 0 ? `rgba(44,245,255,${0.24 + b * 0.35})` : `rgba(255,45,149,${0.24 + b * 0.35})`;
+      g.fill();
+    }
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -625,6 +687,7 @@ const CanvasFX = (() => {
     else if (mode === 'halftone') drawHalftone(bass);
     else if (mode === 'rainbow') drawRainbow(bass);
     else if (mode === 'moire') drawMoire(bass);
+    else if (mode === 'vicecity') drawViceCity(bass);
     else if (mode === 'sonar') drawSonar(bass);
     else if (mode === 'speedlines') drawSpeedlines(bass);
     else if (mode === 'spotlight') drawSpotlight(bass);
@@ -1066,6 +1129,60 @@ function wrapText(g, text, x, y, maxW, lh) {
     }
   }
 
+  function findMorphPair(prevNode, nextNode) {
+    if (!prevNode || !nextNode) return null;
+    const pairs = [
+      ['.hero-who-name', '.trophy-name'],
+      ['.hero-who-name', '.hero-who-name'],
+      ['.giant-num', '.giant-num'],
+      ['.giant-num', '.trophy-num'],
+      ['.ls-num', '.giant-num'],
+      ['.big-title', '.big-title'],
+      ['.big-title', '.trophy-name'],
+      ['.pill-cta', '.drill-btn'],
+      ['.drill-btn', '.drill-btn']
+    ];
+    for (const [selA, selB] of pairs) {
+      const a = prevNode.querySelector(selA);
+      const b = nextNode.querySelector(selB);
+      if (a && b) return [a, b];
+    }
+    return null;
+  }
+
+  function runMagicMove(prevNode, nextNode) {
+    const pair = findMorphPair(prevNode, nextNode);
+    if (!pair) return;
+    const [fromEl, toEl] = pair;
+    const shellRect = shell.getBoundingClientRect();
+    const r1 = fromEl.getBoundingClientRect();
+    const r2 = toEl.getBoundingClientRect();
+    if (!r1.width || !r2.width || !r1.height || !r2.height) return;
+
+    const ghost = fromEl.cloneNode(true);
+    ghost.className = fromEl.className + ' morph-ghost';
+    ghost.style.left = (r1.left - shellRect.left) + 'px';
+    ghost.style.top = (r1.top - shellRect.top) + 'px';
+    ghost.style.width = r1.width + 'px';
+    ghost.style.color = getComputedStyle(fromEl).color;
+    shell.appendChild(ghost);
+
+    toEl.classList.add('morph-hide');
+    const dx = r2.left - r1.left;
+    const dy = r2.top - r1.top;
+    const sx = Math.max(0.45, Math.min(2.2, r2.width / r1.width));
+    const sy = Math.max(0.45, Math.min(2.2, r2.height / r1.height));
+
+    const anim = ghost.animate([
+      { transform: 'translate3d(0,0,0) scale(1,1)', opacity: 0.96, filter: 'blur(0px)' },
+      { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 - 10}px, 0) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, opacity: 0.85, filter: 'blur(1px)' },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`, opacity: 0, filter: 'blur(0px)' }
+    ], { duration: 430, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+    setTimeout(() => toEl.classList.remove('morph-hide'), 280);
+    anim.onfinish = () => ghost.remove();
+  }
+
   const cinemaWipe = document.getElementById('cinemaWipe');
   const cwCode = document.getElementById('cwCode');
   let lastTrack = null;
@@ -1078,6 +1195,16 @@ function wrapText(g, text, x, y, maxW, lh) {
 
     const s = SLIDES[cur];
     const tr = TRACKS[s.track] || TRACKS.parallel;
+    const prevNode = prevCur !== cur ? slideNodes[prevCur] : null;
+    const nextNode = slideNodes[cur];
+
+    if (prevNode) {
+      const leaveCls = cur > prevCur ? 'leaving-fwd' : 'leaving-back';
+      prevNode.classList.remove('leaving-fwd', 'leaving-back');
+      prevNode.classList.add(leaveCls);
+      setTimeout(() => prevNode.classList.remove('leaving-fwd', 'leaving-back'), 390);
+    }
+
     if (cinemaWipe && prevCur !== cur) {
       if (cwCode) cwCode.textContent = `SCENE ${String(cur + 1).padStart(2, '0')} // ${tr.label.split('—')[0].trim().toUpperCase().slice(0, 14)}`;
       cinemaWipe.classList.remove('fire');
@@ -1085,6 +1212,7 @@ function wrapText(g, text, x, y, maxW, lh) {
       cinemaWipe.classList.add('fire');
     }
     slideNodes.forEach((n, i) => n.classList.toggle('active', i === cur));
+    if (prevNode) requestAnimationFrame(() => runMagicMove(prevNode, nextNode));
     dashes.forEach((d, i) => {
       d.classList.toggle('done', i < cur);
       d.classList.toggle('active', i === cur);
