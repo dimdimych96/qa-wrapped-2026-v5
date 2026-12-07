@@ -7,18 +7,18 @@
 const TRACKS = {
   parallel:    { file: 'audio/01_parallel.mp3',       label: 'OVERWERK, Pilotpriest — Parallel',        mood: 'electro', bpm: 124 },
   young:       { file: 'audio/14_outro.mp3',          label: 'Vacations — Young',                       mood: 'indie',   bpm: 108 },
-  stagedrop:   { file: 'audio/21_stage_drop.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
-  stagefull:   { file: 'audio/21_stage_full.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
+  stagedrop:   { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
+  stagefull:   { file: 'audio/07_memes.mp3',          label: 'ZXKAI — NO BATIDAO',                      mood: 'phonk',   bpm: 130 },
   f1:          { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
-  shadows:     { file: 'audio/19_in_the_shadows.mp3', label: 'Micki Sobral, Onlap — In the Shadows',    mood: 'rock',    bpm: 136 },
+  shadows:     { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
   crown:       { file: 'audio/03_heavy_crown.mp3',    label: 'Linkin Park — Heavy Is the Crown',        mood: 'rock',    bpm: 132 },
   daylight:    { file: 'audio/04_daylight.mp3',       label: 'Max Richter — On The Nature Of Daylight', mood: 'strings', bpm: 64  },
   night:       { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
-  deadagain:   { file: 'audio/18_dead_again.mp3',     label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
-  giveitall:   { file: 'audio/20_give_it_all.mp3',    label: 'Rise Against — Give It All',              mood: 'punk',    bpm: 175 },
+  deadagain:   { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
+  giveitall:   { file: 'audio/06_nov12.mp3',          label: "Falling In Reverse — I'm Not a Vampire",  mood: 'rock',    bpm: 138 },
   nov12:       { file: 'audio/06_nov12.mp3',          label: "Falling In Reverse — I'm Not a Vampire",  mood: 'rock',    bpm: 138 },
   batidao:     { file: 'audio/07_memes.mp3',          label: 'ZXKAI — NO BATIDAO',                      mood: 'phonk',   bpm: 130 },
-  amok:        { file: 'audio/16_amok.mp3',           label: 'NXVAMANE — AMOK',                         mood: 'phonk',   bpm: 134 },
+  amok:        { file: 'audio/07_memes.mp3',          label: 'ZXKAI — NO BATIDAO',                      mood: 'phonk',   bpm: 130 },
   domino:      { file: 'audio/08_maks.mp3',           label: 'Dimension — Domino',                      mood: 'dnb',     bpm: 172 },
   rush:        { file: 'audio/09_oleg.mp3',           label: 'Dutch Melrose, Benny Mayne — RUSH',       mood: 'rush',    bpm: 128 },
   bunker:      { file: 'audio/10_bunker_boots.mp3',   label: 'ftshsm — Бункер бутс ★ Трек года',       mood: 'phonk',   bpm: 134 },
@@ -304,9 +304,9 @@ const SLIDES = [
   {
     world: 'w-art', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(44,245,255,0.22)',
     html: `
-      ${posterHead('QA ЛАВКА × ЯНДЕКС.ПРО', '04 12<br>2026')}
-      <div style="margin-top:6px">
-        <div class="big-title xl type-prism" style="font-size:66px">QA ИТОГИ<br>2026</div>
+      <div style="margin-top:8px">
+        <div class="eyebrow" style="color:#b7ff00;opacity:0.95">ЛАВКА × ЯНДЕКС.ПРО</div>
+        <div class="big-title xl type-prism" style="font-size:70px;line-height:0.84">QA ИТОГИ<br>2026</div>
       </div>
       <div style="margin-top:auto">
         <button class="pill-cta nd-target interactive" id="btnStart">Погнали →</button>
@@ -314,14 +314,14 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 2. 10 711 (CLEAN POSTER, БЕЗ РАМОК И КРИВОЙ ТАБЛИЦЫ!) ===================== */
+  /* ===================== 2. 10 711 (СОЧНЫЙ ПОП-ЖЁЛТЫЙ 26.12, ЧИСТЫЙ ПОСТЕР!) ===================== */
   {
-    world: 'w-paper', light: true, track: 'parallel', amb: 'rgba(29,59,255,0.16)',
+    world: 'w-pop-yellow', light: true, track: 'parallel', amb: 'rgba(255,214,10,0.28)',
     html: `
-      ${posterHead('ТЕЛЕМОСТ • 26 МАРТА — 4 ДЕКАБРЯ', '2026')}
       <div style="margin:auto 0">
+        <div class="eyebrow" style="color:#090a0c;opacity:0.7">ТЕЛЕМОСТ • 26 МАРТА — 4 ДЕКАБРЯ</div>
         <div class="big-title sm">После переезда из Телеги мы не молчали ни дня</div>
-        <div class="giant-num xl type-cobalt" style="font-size:122px;margin:4px 0 6px" data-count="10711">10 711</div>
+        <div class="giant-num xl" style="font-size:128px;margin:2px 0 4px;text-shadow:4px 4px 0 rgba(224,24,31,0.85)" data-count="10711">10 711</div>
         <div class="marquee"><span>64 439 СЛОВ • 6 БОЕВЫХ QA • 145 РАБОЧИХ ДНЕЙ • 64 439 СЛОВ • 6 БОЕВЫХ QA • 145 РАБОЧИХ ДНЕЙ • </span></div>
         <p class="lead" style="margin-top:12px">
           Объём полноценного романа — только вместо глав про любовь тут «легли сборки», «чей курьер?» и «прод 500тит».
@@ -331,9 +331,9 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 3. ЧЕК ЛАВКИ (ЯРКАЯ КНОПКА РАСШИФРОВКИ!) ===================== */
+  /* ===================== 3. ЧЕК ЛАВКИ (ТЁМНЫЙ МУАР + ЯРКАЯ КНОПКА!) ===================== */
   {
-    world: 'w-moire', fx: 'moire', track: 'young', amb: 'rgba(183,255,0,0.16)',
+    world: 'w-moire', fx: 'moire', track: 'parallel', amb: 'rgba(183,255,0,0.16)',
     html: `
       <div style="margin:auto 0;display:flex;flex-direction:column">
         <div class="receipt" style="margin:0">
@@ -360,12 +360,12 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 4. УГАДАЙКА #1 (ОСТАВЛЯЕМ!) ===================== */
+  /* ===================== 4. УГАДАЙКА #1 (CHAOS ЧЁРНЫЙ + ЛАЙМ) ===================== */
   {
-    world: 'w-chaos', track: 'stagedrop', amb: 'rgba(183,255,0,0.22)',
+    world: 'w-chaos', track: 'f1', amb: 'rgba(183,255,0,0.22)',
     html: `
-      ${posterHead('ИНТЕРАКТИВ • УГАДАЙКА #1', 'Q / 01')}
       <div style="margin:auto 0">
+        <div class="eyebrow">ИНТЕРАКТИВ • УГАДАЙКА #1</div>
         <div class="big-title type-vapor">В какой день недели наш чат буквально горит?</div>
         <div class="nd-badge"><span></span>ТАПНИ ПО ВАРИАНТУ ОТВЕТА</div>
         <div class="quiz-opts interactive nd-zone" data-quiz="q1">
@@ -381,84 +381,89 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 5. 989 ЗАКРЫТЫХ (ДОБАВИЛИ ПОСТЕРНОГО СТИЛЯ!) ===================== */
+  /* ===================== 5. 989 ЗАКРЫТЫХ (СОЧНЫЙ ЭЛЕКТРИК-КОБАЛЬТ + ЛИДЕР + 2-КОЛОНОЧНАЯ СЕТКА!) ===================== */
   {
-    world: 'w-cobalt-blur', light: true, track: 'f1', amb: 'rgba(29,59,255,0.26)',
+    world: 'w-cobalt-full', track: 'f1', amb: 'rgba(33,70,255,0.34)',
     html: `
-      ${posterHead('ТРЕКЕР 2026 • ВСЕ ОЧЕРЕДИ', '04 12<br>26')}
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px">
-        <div class="giant-num md type-cobalt" style="margin:0" data-count="989">989</div>
-        <div style="text-align:right"><div class="big-title sm" style="margin:0;font-size:28px">ЗАКРЫТЫХ<br>ЗАДАЧ</div></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px">
+        <div class="giant-num md" style="margin:0;color:#b7ff00" data-count="989">989</div>
+        <div style="text-align:right"><div class="eyebrow" style="margin:0">ТРЕКЕР 2026</div><div class="big-title sm" style="margin:0;font-size:28px">ЗАКРЫТЫХ<br>ЗАДАЧ</div></div>
       </div>
-      <div class="swiss-list" style="margin-top:6px">
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>01 Максим Казанцев</span><span class="swiss-bar-num" style="color:#1d3bff">476</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill accent-cobalt" style="width:100%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>02 Олег Бабич</span><span class="swiss-bar-num">146</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:48%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>03 Денис Соловьёв</span><span class="swiss-bar-num">116</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:39%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>04 Дмитрий Прокудин</span><span class="swiss-bar-num">109</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:36%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Дмитрий Борона</span><span class="swiss-bar-num">86</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:29%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык (105 в QA)</span><span class="swiss-bar-num">56</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:22%"></div></div></div>
+      <div class="leader-spotlight">
+        <div><div class="eyebrow" style="color:#b7ff00;margin-bottom:2px">#01 АБСОЛЮТНЫЙ ЛИДЕР</div><div class="ls-name">Максим Казанцев</div><div class="ls-sub">Почти половина закрытых тикетов команды</div></div>
+        <div class="ls-num">476</div>
       </div>
-      <button class="drill-btn dark nd-target interactive" data-sheet="tracker_qa"><span class="drill-dot"></span>Подробнее: зачёт по 725 QA-задачам →</button>
+      <div class="rank-grid-5">
+        <div class="rg-item"><div class="rg-who">02 Олег Бабич<small>138 в QA</small></div><div class="rg-val">146</div></div>
+        <div class="rg-item"><div class="rg-who">03 Денис Соловьёв<small>132 в QA</small></div><div class="rg-val">116</div></div>
+        <div class="rg-item"><div class="rg-who">04 Дима Прокудин<small>102 в QA</small></div><div class="rg-val">109</div></div>
+        <div class="rg-item"><div class="rg-who">05 Дима Борона<small>82 в QA</small></div><div class="rg-val">86</div></div>
+        <div class="rg-item wide"><div class="rg-who">06 Роман Василык<small>105 задач в QA-очереди • КПД ×3</small></div><div class="rg-val">56</div></div>
+      </div>
+      <button class="drill-btn nd-target interactive" data-sheet="tracker_qa"><span class="drill-dot"></span>Подробнее: зачёт по 725 QA-задачам →</button>
     `
   },
 
-  /* ===================== 6. 993 СОЗДАНО / 3 466 НА РАДАРЕ (КРУТОЙ МУАР + СПЛИТ-ЗАГОЛОВОК!) ===================== */
+  /* ===================== 6. 993 СОЗДАНО / 3 466 НА РАДАРЕ (СВЕТЛАЯ БУМАГА + ПОЛОСЫ!) ===================== */
   {
-    world: 'w-moire', fx: 'moire', track: 'f1', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-paper', light: true, track: 'f1', amb: 'rgba(29,59,255,0.16)',
     html: `
-      ${posterHead('ОХВАТ ТРЕКЕРА • 2026', 'RADAR')}
-      <div class="split-stats">
-        <div class="split-box accent"><div class="split-v" data-count="993">993</div><div class="split-l">тикетов создано</div></div>
-        <div class="split-box"><div class="split-v type-prism" data-count="3466">3 466</div><div class="split-l">на радаре команды</div></div>
+      ${posterHead('ОХВАТ ТРЕКЕРА • 2026', '04 12<br>26')}
+      <div class="split-stats" style="margin-bottom:8px">
+        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c"><div class="split-v" data-count="993">993</div><div class="split-l">тикетов создано</div></div>
+        <div class="split-box"><div class="split-v type-cobalt" data-count="3466">3 466</div><div class="split-l">на радаре команды</div></div>
       </div>
       <div class="swiss-list" style="margin-top:2px">
-        <div class="swiss-row"><span class="swiss-rank">01</span><div class="swiss-name">Максим Казанцев<span class="swiss-sub">1 612 на радаре • 11 смоуков</span></div><span class="swiss-val" style="color:#b7ff00">615</span></div>
-        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Дмитрий Борона<span class="swiss-sub">363 на радаре • 17 эскалаций</span></div><span class="swiss-val">110</span></div>
-        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Дмитрий Прокудин<span class="swiss-sub">406 на радаре • 10 смоуков</span></div><span class="swiss-val">99</span></div>
-        <div class="swiss-row"><span class="swiss-rank">04</span><div class="swiss-name">Денис Соловьёв<span class="swiss-sub">461 на радаре (#2!) • 8 смоуков</span></div><span class="swiss-val">78</span></div>
-        <div class="swiss-row"><span class="swiss-rank">05</span><div class="swiss-name">Олег Бабич<span class="swiss-sub">451 на радаре (#3!) • 11 смоуков</span></div><span class="swiss-val">58</span></div>
-        <div class="swiss-row"><span class="swiss-rank">06</span><div class="swiss-name">Роман Василык<span class="swiss-sub">173 на радаре • 2 крита</span></div><span class="swiss-val">33</span></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>01 Максим Казанцев <small style="opacity:0.6">• 1 612 на радаре</small></span><span class="swiss-bar-num" style="color:#1d3bff">615</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill accent-cobalt" style="width:100%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>02 Дмитрий Борона <small style="opacity:0.6">• 363 на радаре</small></span><span class="swiss-bar-num">110</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:42%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>03 Дмитрий Прокудин <small style="opacity:0.6">• 406 на радаре</small></span><span class="swiss-bar-num">99</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:38%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>04 Денис Соловьёв <small style="opacity:0.6">• 461 на радаре (#2)</small></span><span class="swiss-bar-num">78</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:32%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Олег Бабич <small style="opacity:0.6">• 451 на радаре (#3)</small></span><span class="swiss-bar-num">58</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:26%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык <small style="opacity:0.6">• 173 на радаре</small></span><span class="swiss-bar-num">33</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:18%"></div></div></div>
       </div>
     `
   },
 
-  /* ===================== 7. 29 НЕДЕЛЬ ДЕЖУРСТВ (СФОКУСИРОВАННЫЙ ФОН БЕЗ ОТВЛЕЧЕНИЯ!) ===================== */
+  /* ===================== 7. 29 НЕДЕЛЬ ДЕЖУРСТВ (АЛЫЙ ANXIETY + ПЛИТКИ ДЕЖУРНЫХ!) ===================== */
   {
-    world: 'w-duty', track: 'shadows', amb: 'rgba(224,24,31,0.28)',
+    world: 'w-crimson-poster', track: 'f1', amb: 'rgba(201,18,26,0.38)',
     html: `
-      ${posterHead('БОЕВЫЕ ДЕЖУРСТВА • МАЙ — ДЕК', '529 /<br>604')}
-      <div class="big-title type-crimson">29 недель на передовой</div>
-      <p class="lead" style="font-size:13px;opacity:0.84;margin-bottom:6px">Закрыли 529 из 604 дьютов стрима (87.6%) и 139 раз лично поставили статус «Закрыт».</p>
-      <div class="swiss-list">
-        <div class="swiss-row"><span class="swiss-rank">01</span><div class="swiss-name">Дмитрий Борона<span class="swiss-sub">40 личных закрытий (#2)</span></div><span class="swiss-val" style="color:#ffce4a">7 нед</span></div>
-        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Олег Бабич<span class="swiss-sub">10 личных закрытий</span></div><span class="swiss-val" style="color:#ffce4a">6 нед</span></div>
-        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Денис Соловьёв<span class="swiss-sub">56 найденных дьютов (#2)</span></div><span class="swiss-val" style="color:#ffce4a">6 нед</span></div>
-        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Максим Казанцев<span class="swiss-sub">71 личное закрытие (#1!)</span></div><span class="swiss-val">5 нед</span></div>
-        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Дмитрий Прокудин<span class="swiss-sub">60 найденных дьютов (#1!)</span></div><span class="swiss-val">5 нед</span></div>
+      <div class="eyebrow" style="color:#fff000;opacity:0.95">БОЕВЫЕ ДЕЖУРСТВА • МАЙ — ДЕКАБРЬ</div>
+      <div class="big-title" style="margin-bottom:4px">29 недель на передовой</div>
+      <div class="tech-spec" style="margin:4px 0 8px"><span>529 / 604 ДЬЮТОВ ЗАКРЫТО (87.6%)</span>${OSC_SVG}</div>
+      <div class="duty-tiles">
+        <div class="dt-card top">
+          <div><div class="dt-who" style="font-size:15px">01 Дмитрий Борона</div><div class="dt-sub">40 личных закрытий (#2)</div></div>
+          <div class="dt-num">7 НЕД</div>
+        </div>
+        <div class="dt-card"><div class="dt-num" style="color:#fff000">6 НЕД</div><div class="dt-who">Олег Бабич</div><div class="dt-sub">10 личных закрытий</div></div>
+        <div class="dt-card"><div class="dt-num" style="color:#fff000">6 НЕД</div><div class="dt-who">Денис Соловьёв</div><div class="dt-sub">56 дьютов найдено</div></div>
+        <div class="dt-card"><div class="dt-num">5 НЕД</div><div class="dt-who">Максим Казанцев</div><div class="dt-sub">71 закрытие (#1!)</div></div>
+        <div class="dt-card"><div class="dt-num">5 НЕД</div><div class="dt-who">Дима Прокудин</div><div class="dt-sub">60 дьютов (#1!)</div></div>
       </div>
-      <button class="drill-btn nd-target interactive" data-sheet="duty_closed"><span class="drill-dot"></span>Кто лично закрыл 139 дьютов →</button>
+      <button class="drill-btn nd-target interactive" style="border-color:#fff;background:rgba(255,255,255,0.16)" data-sheet="duty_closed"><span class="drill-dot"></span>Кто лично закрыл 139 дьютов →</button>
     `
   },
 
-  /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (ГРАФИЧНЫЙ ПОДИУМ ВМЕСТО СКУЧНОГО СПИСКА!) ===================== */
+  /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (СОЧНАЯ МЯТА + ПОДИУМ!) ===================== */
   {
-    world: 'w-vitrium', light: true, track: 'shadows', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-mint-pop', light: true, track: 'f1', amb: 'rgba(0,223,148,0.3)',
     html: `
-      ${posterHead('ОХОТА НА БАГИ • 243 ДЬЮТА', 'PODIUM')}
+      <div class="eyebrow">ОХОТА НА БАГИ • 243 ДЬЮТА</div>
       <div class="big-title">Главные багхантеры года</div>
-      <p class="lead" style="font-size:12.5px;opacity:0.74">Сколько инцидентов и багов каждый лично занёс в очередь дежурства</p>
+      <p class="lead" style="font-size:12.5px;opacity:0.78">Сколько инцидентов и багов каждый лично занёс в очередь дежурства</p>
       <div class="podium-grid">
         <div class="pod-col">
           <div class="pod-num">56</div>
-          <div class="pod-bar" style="height:142px"><span class="pod-rank">#02</span><span class="pod-name">Денис<br>Соловьёв</span></div>
+          <div class="pod-bar" style="height:144px;background:rgba(6,23,16,0.1)"><span class="pod-rank">#02</span><span class="pod-name">Денис<br>Соловьёв</span></div>
         </div>
         <div class="pod-col first">
-          <div class="pod-num" style="color:#e0181f">60</div>
-          <div class="pod-bar" style="height:178px"><span class="pod-rank">#01</span><span class="pod-name">Дмитрий<br>Прокудин</span></div>
+          <div class="pod-num" style="color:#061710">60</div>
+          <div class="pod-bar" style="height:182px"><span class="pod-rank">#01</span><span class="pod-name">Дмитрий<br>Прокудин</span></div>
         </div>
         <div class="pod-col">
           <div class="pod-num">54</div>
-          <div class="pod-bar" style="height:126px"><span class="pod-rank">#03</span><span class="pod-name">Дмитрий<br>Борона</span></div>
+          <div class="pod-bar" style="height:126px;background:rgba(6,23,16,0.1)"><span class="pod-rank">#03</span><span class="pod-name">Дмитрий<br>Борона</span></div>
         </div>
       </div>
       <div class="pod-rest">
@@ -473,8 +478,10 @@ const SLIDES = [
   {
     world: 'w-art', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
     html: `
-      ${posterHead('HEAVY IS THE CROWN • ЗАЩИТА ПРОДА', 'BOSS<br>2026')}
-      <div class="big-title xl type-crimson">БОСС-ФАЙТ</div>
+      <div style="margin-top:4px">
+        <div class="eyebrow" style="color:#ff5a5f;opacity:0.95">HEAVY IS THE CROWN • ЗАЩИТА ПРОДА</div>
+        <div class="big-title xl type-crimson">БОСС-ФАЙТ</div>
+      </div>
       <div style="margin-top:auto">
         <div class="giant-num xl type-crimson" style="margin-bottom:2px" data-count="29">29</div>
         <div class="tech-spec"><span>КРИТОВ И БЛОКЕРОВ ОСТАНОВЛЕНО</span>${OSC_SVG}</div>
@@ -485,12 +492,12 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (ИНЦИДЕНТ-КАРТОЧКИ ВМЕСТО ОДНОТИПНОГО СПИСКА!) ===================== */
+  /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (СИРЕНЕВЫЙ ГЛИТТЕР + НЕОН 26.12!) ===================== */
   {
-    world: 'w-obsidian', track: 'crown', amb: 'rgba(224,24,31,0.24)',
+    world: 'w-glitter-violet', track: 'crown', amb: 'rgba(130,115,255,0.3)',
     html: `
-      ${posterHead('ДОСКА СПАСЁННОГО ПРОДА', 'CRIT<br>LOG')}
-      <div class="big-title sm type-crimson">Главные перехваты года</div>
+      <div class="eyebrow" style="color:#00ff7b;opacity:0.92">ДОСКА СПАСЁННОГО ПРОДА</div>
+      <div class="big-title sm">Главные перехваты года</div>
       <div class="ticket-stack">
         <div class="t-card"><div class="t-card-top"><span>Максим Казанцев</span><span class="t-tag">21× CRIT / BLK</span></div><div class="t-title">Абсолютный #1 по критам и блокерам релизов</div></div>
         <div class="t-card"><div class="t-card-top"><span>Дмитрий Борона</span><span class="t-tag lime">BLOCKER</span></div><div class="t-title">Поймал выброс из заказа при построении маршрута</div></div>

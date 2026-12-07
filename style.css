@@ -433,7 +433,7 @@ html, body {
 
 /* World 10: NEWSPRINT PAPER (Swiss editorial readability) */
 .w-paper {
-  background: #eae9e3;
+  background: #f0eee7;
   color: #090a0c;
 }
 .w-paper::before {
@@ -444,6 +444,64 @@ html, body {
   opacity: 0.045;
   background-image: radial-gradient(#000 0.8px, transparent 0.8px);
   background-size: 10px 10px;
+}
+
+/* World 10B: POP YELLOW (26.12 pop-art yellow pin + high-energy contrast) */
+.w-pop-yellow {
+  background: #ffd60a;
+  color: #090a0c;
+}
+.w-pop-yellow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: radial-gradient(#090a0c 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* World 10C: FULL ELECTRIC COBALT (26.12 blue flame glitter pin + v4 punch) */
+.w-cobalt-full {
+  background: linear-gradient(155deg, #2146ff 0%, #1029c9 60%, #09156e 100%);
+  color: #f6f5ef;
+}
+.w-cobalt-full::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 16%, rgba(183,255,0,0.22), transparent 44%),
+    radial-gradient(circle at 18% 84%, rgba(44,245,255,0.2), transparent 48%);
+}
+
+/* World 10D: FRESH MINT POP (vibrant contrast for Podium) */
+.w-mint-pop {
+  background: #00df94;
+  color: #061710;
+}
+.w-mint-pop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 88% 12%, rgba(255,255,255,0.24), transparent 45%);
+}
+
+/* World 10E: GLITTER INDIGO + NEON GREEN (26.12 purple/silver/green flame pin) */
+.w-glitter-violet {
+  background: linear-gradient(160deg, #252052 0%, #151230 58%, #0a0918 100%);
+  color: #f4f3fa;
+}
+.w-glitter-violet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(0,255,123,0.18), transparent 48%),
+    radial-gradient(circle at 15% 82%, rgba(130,115,255,0.28), transparent 52%);
 }
 
 /* World 11: FULL-BLEED NANO BANANA ART POSTER */
@@ -1628,6 +1686,69 @@ html, body {
 .hs-v { font-size: 13px; font-weight: 700; line-height: 1.32; }
 .hs-sub { font-size: 11px; opacity: 0.72; margin-top: 2px; line-height: 1.3; }
 .hs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* 10. Iteration 1 bespoke non-repetitive layout components */
+.leader-spotlight {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #070914;
+  color: #f6f5ef;
+  border: 1.5px solid rgba(183,255,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.ls-name { font-size: 16px; font-weight: 800; line-height: 1.15; }
+.ls-sub { font-size: 11px; opacity: 0.72; margin-top: 2px; }
+.ls-num { font-family: var(--font-display); font-size: 56px; font-weight: 900; line-height: 0.82; color: var(--acid); }
+
+.rank-grid-5 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.rg-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rg-item.wide { grid-column: 1 / -1; }
+.rg-who { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.rg-who small { display: block; font-size: 10px; opacity: 0.72; font-weight: 500; }
+.rg-val { font-family: var(--font-display); font-size: 30px; font-weight: 900; line-height: 0.85; color: #fff; }
+
+.duty-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+.dt-card {
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(10,4,5,0.44);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+.dt-card.top {
+  grid-column: 1 / -1;
+  background: #fff000;
+  color: #090a0c;
+  border-color: #fff000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dt-num { font-family: var(--font-display); font-size: 34px; font-weight: 900; line-height: 0.86; }
+.dt-card.top .dt-num { font-size: 46px; }
+.dt-who { font-size: 13px; font-weight: 800; margin-top: 2px; }
+.dt-sub { font-size: 10.5px; opacity: 0.76; margin-top: 1px; }
 
 .toast {
   position: fixed;
