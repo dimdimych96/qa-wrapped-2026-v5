@@ -303,21 +303,32 @@ const CanvasFX = (() => {
   const stageEl = document.getElementById('stage');
   let beatColor = '255,255,255';
   let isLightBg = false;
+  let trackName = 'parallel';
+
+  // Deterministic particles for bokeh, sonar, spotlight & radar
+  const bokehDots = Array.from({ length: 12 }, (_, i) => ({
+    x: ((i * 73 + 29) % 100) / 100,
+    y: ((i * 53 + 17) % 100) / 100,
+    r: 28 + (i % 5) * 14,
+    sp: 0.3 + (i % 4) * 0.15,
+    ph: i * 1.1
+  }));
+  const eqPeaks = new Float32Array(32);
+
+  function colRgba(a) {
+    const rgb = isLightBg ? '9,10,12' : beatColor;
+    return `rgba(${rgb},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  }
 
   function drawPulse(bass) {
     g.clearRect(0, 0, W, H);
     const b = bass > 0.01 ? bass : (0.06 + Math.sin(t * 1.6) * 0.03);
     const cx = W * 0.5, cy = H * 0.46;
-    const strokeRgb = isLightBg ? '9,10,12' : beatColor;
-
-    // 1. Subtle radial bass breath behind content
     const halo = g.createRadialGradient(cx, cy, 10, cx, cy, 170 + b * 180);
-    halo.addColorStop(0, `rgba(${strokeRgb},${(isLightBg ? 0.08 : 0.16) * (0.4 + b * 1.4)})`);
+    halo.addColorStop(0, colRgba((isLightBg ? 0.08 : 0.16) * (0.4 + b * 1.4)));
     halo.addColorStop(1, 'transparent');
     g.fillStyle = halo;
     g.fillRect(0, 0, W, H);
-
-    // 2. 4 organic topographic sound rings breathing with the kick
     for (let r = 0; r < 4; r++) {
       const baseR = 68 + r * 56 + b * (38 + r * 14);
       g.beginPath();
@@ -328,21 +339,283 @@ const CanvasFX = (() => {
         a === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
       }
       g.closePath();
-      g.strokeStyle = `rgba(${strokeRgb},${(isLightBg ? 0.22 : 0.20) - r * 0.035})`;
+      g.strokeStyle = colRgba((isLightBg ? 0.22 : 0.20) - r * 0.035);
       g.lineWidth = 1.1 + b * 1.6;
       g.stroke();
     }
+  }
 
-    // 3. Minimal bottom waveform bars right above the Now Playing pill
-    const barCount = 28;
-    const bw = (W - 44) / barCount;
-    for (let i = 0; i < barCount; i++) {
-      const wave = Math.abs(Math.sin(t * 3.4 + i * 0.45)) * 0.65 + Math.abs(Math.cos(t * 2.1 - i * 0.3)) * 0.35;
-      const bh = 3 + wave * (10 + b * 46);
-      g.fillStyle = `rgba(${strokeRgb},${isLightBg ? 0.14 : 0.12})`;
-      g.fillRect(22 + i * bw, H - 48 - bh, Math.max(2, bw - 4), bh);
+  // 1. Sonar: orbital dashed arcs + rotating sweep + beat-synced pings
+  function drawSonar(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    const cx = W * 0.5, cy = H * 0.48;
+    const sweepA = t * 1.15;
+    // Soft sweep cone
+    const cone = g.createRadialGradient(cx, cy, 20, cx, cy, 290);
+    cone.addColorStop(0, colRgba(0.02));
+    cone.addColorStop(1, colRgba(0.08 + b * 0.12));
+    g.save();
+    g.beginPath();
+    g.moveTo(cx, cy);
+    g.arc(cx, cy, 300, sweepA - 0.55, sweepA);
+    g.closePath();
+    g.fillStyle = cone;
+    g.fill();
+    g.restore();
+
+    for (let r = 0; r < 5; r++) {
+      const rad = 58 + r * 52 + b * (10 + r * 4);
+      const start = t * (r % 2 ? -0.4 : 0.5) + r * 1.3;
+      g.beginPath();
+      g.setLineDash([12 + r * 4, 10 + r * 2]);
+      g.arc(cx, cy, rad, start, start + Math.PI * 1.45);
+      g.strokeStyle = colRgba((isLightBg ? 0.22 : 0.20) - r * 0.025);
+      g.lineWidth = 1.1 + b * 1.2;
+      g.stroke();
+    }
+    g.setLineDash([]);
+    for (let i = 0; i < 12; i++) {
+      const a = i * (Math.PI * 2 / 12) + t * 0.22;
+      const rad = 84 + (i % 4) * 52 + b * 16;
+      const px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+      g.beginPath();
+      g.arc(px, py, 2 + b * 3.2, 0, Math.PI * 2);
+      g.fillStyle = colRgba(0.18 + b * 0.35);
+      g.fill();
     }
   }
+
+  // 2. Speedlines (F1): radial velocity streaks outside center + side RPM telemetry
+  function drawSpeedlines(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const cx = W * 0.5, cy = H * 0.44;
+    g.lineCap = 'round';
+    for (let i = 0; i < 32; i++) {
+      const ang = (i / 32) * Math.PI * 2 + Math.sin(t * 0.3 + i) * 0.04;
+      const travel = ((t * (1.4 + b * 1.8) + i * 0.37) % 1);
+      const r1 = 115 + travel * 190;
+      const r2 = r1 + 22 + b * 48;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1 * 1.28);
+      g.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2 * 1.28);
+      g.strokeStyle = colRgba((1 - travel) * (isLightBg ? 0.24 : 0.22 + b * 0.16));
+      g.lineWidth = 1 + b * 1.4;
+      g.stroke();
+    }
+    // Side RPM telemetry ticks
+    const ticks = 22;
+    for (let i = 0; i < ticks; i++) {
+      const y = 76 + i * ((H - 152) / ticks);
+      const active = Math.sin(t * 4 - i * 0.35) * 0.5 + 0.5;
+      const len = 5 + active * (6 + b * 18);
+      g.fillStyle = colRgba(0.10 + active * (0.12 + b * 0.22));
+      g.fillRect(8, y, len, 2);
+      g.fillRect(W - 8 - len, y, len, 2);
+    }
+  }
+
+  // 3. Spotlight (Crown / Actor): twin stage light cones + floating dust motes
+  function drawSpotlight(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const sway1 = Math.sin(t * 0.9) * 55;
+    const sway2 = Math.cos(t * 0.75) * 55;
+    const cones = [
+      { sx: W * 0.18, ex: W * 0.55 + sway1, w: 120 + b * 45 },
+      { sx: W * 0.82, ex: W * 0.45 + sway2, w: 110 + b * 45 }
+    ];
+    for (const c of cones) {
+      const gr = g.createLinearGradient(c.sx, 0, c.ex, H * 0.85);
+      gr.addColorStop(0, colRgba((isLightBg ? 0.12 : 0.18) + b * 0.16));
+      gr.addColorStop(1, 'transparent');
+      g.beginPath();
+      g.moveTo(c.sx - 18, 0);
+      g.lineTo(c.sx + 18, 0);
+      g.lineTo(c.ex + c.w, H);
+      g.lineTo(c.ex - c.w, H);
+      g.closePath();
+      g.fillStyle = gr;
+      g.fill();
+    }
+    // Dust motes in light beams
+    for (let i = 0; i < 16; i++) {
+      const x = ((i * 61 + Math.sin(t * 0.6 + i) * 28) % W + W) % W;
+      const y = ((i * 89 - t * 22 * (1 + (i % 3) * 0.4)) % H + H) % H;
+      g.beginPath();
+      g.arc(x, y, 1.3 + b * 1.8, 0, Math.PI * 2);
+      g.fillStyle = colRgba(0.18 + b * 0.25);
+      g.fill();
+    }
+  }
+
+  // 4. Horizon (Daylight / Night / Propionate): layered oscilloscope waves + night stars
+  function drawHorizon(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    if (trackName === 'night') {
+      for (let i = 0; i < 18; i++) {
+        const sx = (i * 83 + 29) % (W - 40) + 20;
+        const sy = (i * 47 + 64) % (H * 0.45) + 40;
+        const tw = 0.3 + 0.7 * Math.abs(Math.sin(t * 1.8 + i * 1.4));
+        g.beginPath();
+        g.arc(sx, sy, 1 + tw * (1 + b * 2), 0, Math.PI * 2);
+        g.fillStyle = colRgba(0.16 + tw * 0.28);
+        g.fill();
+      }
+    }
+    const baseYs = [H * 0.72, H * 0.76, H * 0.80];
+    for (let l = 0; l < 3; l++) {
+      g.beginPath();
+      for (let x = 0; x <= W; x += 8) {
+        const env = Math.sin((x / W) * Math.PI);
+        const y = baseYs[l] + Math.sin(x * 0.018 + t * (2.1 + l * 0.5) + l) * (12 + b * 48) * env
+          + Math.cos(x * 0.032 - t * 1.5) * (6 + b * 18) * env;
+        x === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.strokeStyle = colRgba((isLightBg ? 0.26 : 0.28) - l * 0.06);
+      g.lineWidth = 1.4 + b * 1.5;
+      g.stroke();
+    }
+  }
+
+  // 5. Seismic (DeadAgain / GiveItAll / StageFull): side seismograph + shockwave ring
+  function drawSeismic(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    for (const side of [-1, 1]) {
+      g.beginPath();
+      const baseX = side === -1 ? 18 : W - 18;
+      for (let y = 70; y <= H - 70; y += 10) {
+        const jag = (Math.sin(y * 0.14 + t * 8) * Math.cos(y * 0.05 - t * 3)) * (5 + b * 26);
+        const x = baseX + side * Math.abs(jag);
+        y === 70 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.strokeStyle = colRgba(isLightBg ? 0.24 : 0.26);
+      g.lineWidth = 1.3 + b * 1.2;
+      g.stroke();
+    }
+    if (b > 0.18) {
+      const r = 90 + (1 - b) * 190;
+      g.beginPath();
+      g.ellipse(W * 0.5, H * 0.48, r, r * 1.28, 0, 0, Math.PI * 2);
+      g.strokeStyle = colRgba(b * 0.28);
+      g.lineWidth = 1.5 + b * 2;
+      g.stroke();
+    }
+  }
+
+  // 6. Bokeh (Amok / Young): soft drifting audio spheres
+  function drawBokeh(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    for (const d of bokehDots) {
+      const x = ((d.x * W + Math.sin(t * d.sp + d.ph) * 28) % W + W) % W;
+      const y = ((d.y * H + Math.cos(t * d.sp * 0.8 + d.ph) * 32) % H + H) % H;
+      const rad = d.r * (0.9 + b * 0.48);
+      const gr = g.createRadialGradient(x, y, rad * 0.1, x, y, rad);
+      gr.addColorStop(0, colRgba((isLightBg ? 0.10 : 0.14) + b * 0.12));
+      gr.addColorStop(0.7, colRgba(0.04 + b * 0.06));
+      gr.addColorStop(1, 'transparent');
+      g.fillStyle = gr;
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+
+  // 7. Equalizer (Domino / Maxim): symmetric top/bottom peak-hold bars
+  function drawEqualizer(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const n = 32;
+    const bw = (W - 40) / n;
+    for (let i = 0; i < n; i++) {
+      const distMid = 1 - Math.abs(i - n / 2) / (n / 2);
+      const v = (Math.abs(Math.sin(t * 4.2 + i * 0.5)) * 0.6 + Math.abs(Math.cos(t * 2.7 - i * 0.3)) * 0.4) * (0.45 + 0.55 * distMid);
+      const bh = 2 + v * (6 + b * 24);
+      eqPeaks[i] = Math.max(eqPeaks[i] - 0.55, bh + 3);
+      const x = 20 + i * bw;
+      g.fillStyle = colRgba(isLightBg ? 0.16 : 0.14 + b * 0.14);
+      g.fillRect(x, H - 14 - bh, Math.max(2, bw - 3), bh);
+      g.fillRect(x, 12, Math.max(2, bw - 3), bh * 0.55);
+      // Peak-hold dot
+      g.fillStyle = colRgba(isLightBg ? 0.28 : 0.34);
+      g.fillRect(x, H - 14 - eqPeaks[i], Math.max(2, bw - 3), 2);
+    }
+  }
+
+  // 8. Kaleido (Rush / LetItHappen): nested rotating geometric diamonds
+  function drawKaleido(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    const cx = W * 0.5, cy = H * 0.48;
+    for (let k = 0; k < 4; k++) {
+      const r = 90 + k * 56 + b * (24 + k * 10);
+      const rot = t * (k % 2 ? -0.45 : 0.55) + k * 0.38 + b * 0.22;
+      g.save();
+      g.translate(cx, cy);
+      g.rotate(rot);
+      g.beginPath();
+      const sides = k % 2 === 0 ? 4 : 6;
+      for (let s = 0; s <= sides; s++) {
+        const a = (s / sides) * Math.PI * 2;
+        const px = Math.cos(a) * r, py = Math.sin(a) * r * 1.15;
+        s === 0 ? g.moveTo(px, py) : g.lineTo(px, py);
+      }
+      g.closePath();
+      g.strokeStyle = colRgba((isLightBg ? 0.22 : 0.22) - k * 0.035);
+      g.lineWidth = 1.2 + b * 1.4;
+      g.stroke();
+      g.restore();
+    }
+  }
+
+  // 9. Radar (Bunker / Denis): tactical grid + blips + crosshairs
+  function drawRadar(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    const cx = W * 0.5, cy = H * 0.48;
+    // Crosshair lines (broken in center so text stays clean)
+    g.strokeStyle = colRgba(isLightBg ? 0.14 : 0.15);
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(cx, 54); g.lineTo(cx, cy - 130);
+    g.moveTo(cx, cy + 130); g.lineTo(cx, H - 54);
+    g.moveTo(16, cy); g.lineTo(cx - 110, cy);
+    g.moveTo(cx + 110, cy); g.lineTo(W - 16, cy);
+    g.stroke();
+
+    for (let r = 1; r <= 3; r++) {
+      g.beginPath();
+      g.setLineDash([4, 8]);
+      g.arc(cx, cy, 75 * r + b * 12, 0, Math.PI * 2);
+      g.strokeStyle = colRgba((isLightBg ? 0.20 : 0.20) - r * 0.03);
+      g.stroke();
+    }
+    g.setLineDash([]);
+    // Rotating scanner line
+    const sa = t * 1.4;
+    g.beginPath();
+    g.moveTo(cx + Math.cos(sa) * 75, cy + Math.sin(sa) * 75);
+    g.lineTo(cx + Math.cos(sa) * (230 + b * 30), cy + Math.sin(sa) * (230 + b * 30));
+    g.strokeStyle = colRgba(0.28 + b * 0.3);
+    g.lineWidth = 1.5;
+    g.stroke();
+    // Target blips
+    for (let i = 0; i < 6; i++) {
+      const ba = i * 1.05 + 0.4;
+      const br = 110 + (i % 3) * 48;
+      const ping = Math.max(0, 1 - (((sa - ba) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) / 2.2);
+      g.beginPath();
+      g.arc(cx + Math.cos(ba) * br, cy + Math.sin(ba) * br, 2.5 + ping * (3 + b * 4), 0, Math.PI * 2);
+      g.fillStyle = colRgba(0.12 + ping * (0.35 + b * 0.3));
+      g.fill();
+    }
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -352,6 +625,15 @@ const CanvasFX = (() => {
     else if (mode === 'halftone') drawHalftone(bass);
     else if (mode === 'rainbow') drawRainbow(bass);
     else if (mode === 'moire') drawMoire(bass);
+    else if (mode === 'sonar') drawSonar(bass);
+    else if (mode === 'speedlines') drawSpeedlines(bass);
+    else if (mode === 'spotlight') drawSpotlight(bass);
+    else if (mode === 'horizon') drawHorizon(bass);
+    else if (mode === 'seismic') drawSeismic(bass);
+    else if (mode === 'bokeh') drawBokeh(bass);
+    else if (mode === 'equalizer') drawEqualizer(bass);
+    else if (mode === 'kaleido') drawKaleido(bass);
+    else if (mode === 'radar') drawRadar(bass);
     else if (mode === 'pulse') drawPulse(bass);
     else g.clearRect(0, 0, W, H);
     requestAnimationFrame(frame);
@@ -359,10 +641,11 @@ const CanvasFX = (() => {
   requestAnimationFrame(frame);
 
   return {
-    setMode: (m, ambStr, lightFlag) => {
+    setMode: (m, ambStr, lightFlag, trk) => {
       mode = m || 'pulse';
       isLightBg = !!lightFlag;
-      canvas.style.zIndex = mode === 'pulse' ? '7' : '3';
+      trackName = trk || 'parallel';
+      canvas.style.zIndex = BG_MODES.has(mode) ? '7' : '3';
       const match = (ambStr || '').match(/rgba?\((\d+\s*,\s*\d+\s*,\s*\d+)/);
       beatColor = match ? match[1] : '183,255,0';
     }
@@ -798,7 +1081,17 @@ function wrapText(g, text, x, y, maxW, lh) {
     });
     shell.classList.toggle('light-slide', !!s.light);
     shell.classList.toggle('gate-slide', !!s.gate);
-    CanvasFX.setMode(s.fx || 'pulse', s.amb, !!s.light);
+    const TRACK_FX = {
+      parallel: 'sonar', f1: 'speedlines', crown: 'spotlight',
+      daylight: 'horizon', night: 'horizon',
+      deadagain: 'seismic', giveitall: 'seismic', stagefull: 'seismic',
+      amok: 'bokeh', young: 'bokeh',
+      domino: 'equalizer', rush: 'kaleido', bunker: 'radar',
+      actor: 'spotlight', propionate: 'horizon', invisible: 'sonar',
+      letithappen: 'kaleido'
+    };
+    const resolvedFx = (s.fx && s.fx !== 'none') ? s.fx : (TRACK_FX[s.track] || 'pulse');
+    CanvasFX.setMode(resolvedFx, s.amb, !!s.light, s.track);
     stage.style.setProperty('--amb', s.amb || 'rgba(183,255,0,0.16)');
 
     slideNumTag.textContent = `${cur + 1}/${TOTAL}`;
