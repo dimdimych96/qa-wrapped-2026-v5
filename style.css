@@ -2324,7 +2324,9 @@ html, body {
   animation: cChromaticPunch 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 .slide.active .art-bg {
-  animation: cArtZoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform: scale(calc(1.02 + var(--beat, 0) * 0.045));
+  filter: brightness(calc(0.95 + var(--beat, 0) * 0.42)) contrast(calc(1.04 + var(--beat, 0) * 0.16));
+  transition: transform 0.08s linear, filter 0.08s linear;
 }
 .slide.active .pill-cta,
 .slide.active .drill-btn {
@@ -2599,6 +2601,9 @@ html, body {
 .q-card.dark-fame .q-text { color: #fff; }
 .q-card.dark-fame .q-meta { color: rgba(255,255,255,0.62); }
 .q-card.dark-fame .q-meta strong { color: #ff2d55; }
+.slide.active .ticket-stack .t-card {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18), 0 0 calc(2px + var(--beat, 0) * 14px) rgba(255,30,45,0.22);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .slide.active * { animation: none !important; transition: none !important; }

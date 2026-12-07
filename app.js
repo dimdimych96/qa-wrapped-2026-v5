@@ -859,7 +859,43 @@ const CanvasFX = (() => {
     }
   }
 
-  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo', 'eclipse', 'nebula', 'prism', 'crt', 'riso', 'kinetic']);
+  // 18. Boss Shockwave (Slide 10: fiery radial bursts + flying embers around the crown)
+  function drawBossShock(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const cx = W * 0.5, cy = H * 0.45;
+    // Bottom & top crimson stage rim glow
+    const bot = g.createLinearGradient(0, H * 0.55, 0, H);
+    bot.addColorStop(0, 'transparent');
+    bot.addColorStop(1, `rgba(255,30,45,${0.18 + b * 0.42})`);
+    g.fillStyle = bot;
+    g.fillRect(0, H * 0.55, W, H * 0.45);
+
+    // Expanding fiery shock rings on kick
+    for (let k = 0; k < 3; k++) {
+      const r = 70 + ((t * 95 + k * 90) % 240) + b * 24;
+      const alpha = Math.max(0, (1 - (r - 70) / 240) * (0.28 + b * 0.45));
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.strokeStyle = k === 0 ? `rgba(255,206,74,${alpha})` : `rgba(255,36,48,${alpha})`;
+      g.lineWidth = 1.4 + b * 2.4;
+      g.stroke();
+    }
+
+    // Flying embers from the crown
+    for (let i = 0; i < 20; i++) {
+      const ang = i * 0.314 + Math.sin(t * 0.6 + i) * 0.2;
+      const dist = 40 + ((t * (75 + (i % 4) * 20) + i * 33) % 260);
+      const px = cx + Math.cos(ang) * dist;
+      const py = cy + Math.sin(ang) * dist * 1.15;
+      g.beginPath();
+      g.arc(px, py, 1.4 + b * 2.8, 0, Math.PI * 2);
+      g.fillStyle = i % 3 === 0 ? `rgba(255,220,90,${0.3 + b * 0.5})` : `rgba(255,48,40,${0.28 + b * 0.45})`;
+      g.fill();
+    }
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo', 'eclipse', 'nebula', 'prism', 'crt', 'riso', 'kinetic', 'bossshock']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -872,6 +908,7 @@ const CanvasFX = (() => {
     else if (mode === 'vicecity') drawViceCity(bass);
     else if (mode === 'slowmo') drawSlowMo(bass);
     else if (mode === 'eclipse') drawEclipse(bass);
+    else if (mode === 'bossshock') drawBossShock(bass);
     else if (mode === 'nebula') drawNebula(bass);
     else if (mode === 'prism') drawPrism(bass);
     else if (mode === 'crt') drawCRT(bass);
@@ -1396,7 +1433,7 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   // Unique per-slide FX choreography (zero adjacent repeats, radar used once on Slide 11)
   const SLIDE_FX_48 = [
-    'vortex', 'sonar', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'eclipse',
+    'vortex', 'sonar', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'bossshock',
     'radar', 'nebula', 'vortex', 'horizon', 'crt', 'slowmo', 'horizon', 'seismic', 'spotlight', 'rainbow',
     'bokeh', 'vortex', 'riso', 'prism', 'moire', 'kinetic', 'nebula', 'vicecity', 'equalizer', 'prism',
     'equalizer', 'kaleido', 'moire', 'kinetic', 'halftone', 'eclipse', 'halftone', 'spotlight', 'riso', 'crt',
