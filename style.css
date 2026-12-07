@@ -2044,6 +2044,117 @@ html, body {
 .thb-sub { font-family: var(--font-mono); font-size: 9.5px; color: #00ff7b; margin-top: 2px; }
 .thb-num { font-family: var(--font-display); font-size: 38px; font-weight: 900; line-height: 0.85; color: #00ff7b; }
 
+/* 15. Yandex Lavka (#00ADFF) x Yandex Pro (#FFCC00) Trophy Share Cards */
+.cobrand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.cobrand-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 5px;
+  border-radius: 99px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.brand-pill.lavka {
+  background: #00ADFF;
+  color: #fff;
+}
+.brand-pill.pro {
+  background: #FFCC00;
+  color: #090a0c;
+}
+.cobrand-x {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+.cobrand-year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.trophy-stage {
+  margin: auto 0;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trophy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--hc, #b7ff00);
+  color: #090a0c;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.trophy-num {
+  font-family: var(--font-display);
+  font-size: 124px;
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+}
+.trophy-ribbon {
+  margin-top: -14px;
+  padding: 7px 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(0,173,255,0.22), rgba(255,204,0,0.18));
+  backdrop-filter: blur(8px) saturate(1.4);
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  border-top: 1px solid rgba(255,255,255,0.42);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+.hero-poster-light .trophy-ribbon {
+  background: linear-gradient(90deg, rgba(255,255,255,0.72), rgba(0,173,255,0.18), rgba(255,204,0,0.25));
+  border-top: 1px solid rgba(9,10,12,0.25);
+  border-bottom: 1px solid rgba(9,10,12,0.25);
+  color: #090a0c;
+}
+
+/* Punchy 2nd Hero Slide (Slide 30 etc.) — big lead card + stat strip + quote */
+.hero-pride-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+  margin: 6px 0 10px;
+}
+.hpc-k { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.68; text-transform: uppercase; margin-bottom: 4px; }
+.hpc-v { font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 0.94; text-transform: uppercase; }
+.hpc-sub { font-size: 12px; opacity: 0.78; margin-top: 5px; line-height: 1.35; }
+
 .toast {
   position: fixed;
   bottom: 56px;

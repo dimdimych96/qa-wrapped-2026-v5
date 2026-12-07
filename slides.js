@@ -231,10 +231,24 @@ function renderHeroCard(h) {
   const lightCls = h.light ? 'hero-poster-light' : '';
   return `
     <div class="hero-poster-card ${lightCls}" style="--hc:${h.color}">
-      ${posterHead('КОЛЛЕКЦИОННАЯ КАРТОЧКА • QA 26.12', h.badge.split(' • ')[0])}
-      <div style="margin:auto 0">
-        <div class="hero-poster-label">${h.heroNumLabel}</div>
-        <div class="hero-poster-num ${h.numClass}">${h.heroNum}</div>
+      <div class="cobrand-bar">
+        <div class="cobrand-logos">
+          <span class="brand-pill lavka">
+            <svg width="11" height="10" viewBox="0 0 24 22" fill="#fff" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Яндекс Лавка
+          </span>
+          <span class="cobrand-x">×</span>
+          <span class="brand-pill pro">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="#090a0c" aria-hidden="true"><path d="M2 2h12v12h-3V5H5v9H2V2z"/></svg>
+            Яндекс Про
+          </span>
+        </div>
+        <span class="cobrand-year">QA 2026</span>
+      </div>
+      <div class="trophy-stage">
+        <div class="trophy-pill">${h.badge}</div>
+        <div class="trophy-num ${h.numClass} glint-host">${h.heroNum}</div>
+        <div class="trophy-ribbon"><span>${h.heroNumLabel}</span></div>
       </div>
       <div class="hero-overlay-bottom" style="margin-top:0">
         <div>
@@ -920,16 +934,19 @@ const SLIDES = [
     world: 'w-vitrium', light: true, track: 'domino', amb: 'rgba(255,204,0,0.22)',
     html: `
       ${heroWho('МАКСИМ КАЗАНЦЕВ', '01')}
-      <div class="serif-title" style="font-size:28px;margin-bottom:6px">Что Максим тащил в 2026</div>
-      <div class="swiss-list" style="margin-top:4px">
-        <div class="swiss-row"><span class="swiss-rank">CI</span><div class="swiss-name">Full_mock CI, Autoheal и AI-агенты<span class="swiss-sub">Перевёл автотесты и рутину на новый рельс</span></div></div>
-        <div class="swiss-row"><span class="swiss-rank">#1</span><div class="swiss-name">Лично закрыл 71 дьют и 38 эскалаций</div><span class="swiss-val">71</span></div>
-        <div class="swiss-row"><span class="swiss-rank">⚡</span><div class="swiss-name">Спидран: починка iOS test setup</div><span class="swiss-val" style="color:#1d3bff">63.6м</span></div>
-        <div class="swiss-row"><span class="swiss-rank">95%</span><div class="swiss-name">Проходимость багов в фикс<span class="swiss-sub">Всего 1 won'tFix за весь год</span></div></div>
+      <div class="hero-pride-card" style="background:#090a0c;color:#b7ff00;border-color:#090a0c">
+        <div class="hpc-k" style="color:#fff">ГЛАВНЫЙ ПРОРЫВ ГОДА</div>
+        <div class="hpc-v">FULL_MOCK CI + AUTOHEAL + АГЕНТЫ</div>
+        <div class="hpc-sub" style="color:rgba(244,243,238,0.8)">Перевёл автотесты и ночные прогоны Лавки на новый рельс — пока остальные спят.</div>
       </div>
-      <p class="lead" style="margin-top:auto;font-size:12.5px;border-left:2.5px solid #090a0c;padding-left:10px">
-        «Я буквально не могу курсором двигать)) мешаю агенту» — а 18 мая выдал монолог из 10 сообщений за 6 минут.
-      </p>
+      <div class="split-stats" style="margin:2px 0 8px">
+        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:38px;color:#1d3bff">71</div><div class="split-l">дьютов закрыл лично (#1)</div></div>
+        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:38px;color:#e0181f">95%+</div><div class="split-l">багов уходят в фикс</div></div>
+      </div>
+      <div class="q-card" style="margin-top:auto">
+        <div class="q-text">«Я буквально не могу курсором двигать)) мешаю агенту»</div>
+        <div class="q-meta"><span>Спидран iOS setup: 63.6 мин • 38 эскалаций (#1)</span><strong>06:00 ПИК</strong></div>
+      </div>
     `
   },
   { world: HERO_CARDS.maks.world, fx: HERO_CARDS.maks.fx, light: HERO_CARDS.maks.light, track: 'domino', amb: 'rgba(183,255,0,0.28)', html: renderHeroCard(HERO_CARDS.maks) },

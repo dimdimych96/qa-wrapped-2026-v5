@@ -375,29 +375,58 @@ function exportHeroPNG(heroId) {
     }
   }
 
-  // Swiss poster header
+  // Co-brand header: Яндекс Лавка (#00ADFF) x Яндекс Про (#FFCC00)
+  g.fillStyle = '#00ADFF';
+  roundRect(g, 76, 86, 232, 54, 27);
+  g.fill();
+  g.fillStyle = '#ffffff';
+  g.font = '700 26px "Golos Text", sans-serif';
+  g.fillText('♥  Яндекс Лавка', 98, 122);
+
   g.fillStyle = muted;
   g.font = '700 24px "JetBrains Mono", monospace';
-  g.fillText('✸ РАСПАКОВКА • QA 26.12', 76, 118);
+  g.fillText('×', 324, 122);
+
+  g.fillStyle = '#FFCC00';
+  roundRect(g, 354, 86, 224, 54, 27);
+  g.fill();
+  g.fillStyle = '#090a0c';
+  g.font = '800 26px "Golos Text", sans-serif';
+  g.fillText('П  Яндекс Про', 376, 122);
+
+  g.fillStyle = muted;
+  g.font = '700 22px "JetBrains Mono", monospace';
   g.textAlign = 'right';
-  g.fillText(h.badge.split(' • ')[0], W - 76, 118);
+  g.fillText('QA • 2026', W - 76, 122);
   g.textAlign = 'left';
+
   g.strokeStyle = isLight ? 'rgba(9,10,12,0.22)' : 'rgba(255,255,255,0.22)';
   g.lineWidth = 2;
-  g.beginPath(); g.moveTo(76, 148); g.lineTo(W - 76, 148); g.stroke();
+  g.beginPath(); g.moveTo(76, 166); g.lineTo(W - 76, 166); g.stroke();
+
+  // Trophy Badge Pill
+  g.fillStyle = h.color;
+  roundRect(g, 76, 408, 490, 52, 26);
+  g.fill();
+  g.fillStyle = '#090a0c';
+  g.font = '700 22px "JetBrains Mono", monospace';
+  g.fillText(h.badge, 102, 442);
 
   // Giant hero number with chromatic offset
-  g.fillStyle = muted;
-  g.font = '700 24px "JetBrains Mono", monospace';
-  g.fillText(h.heroNumLabel, 76, 480);
-
-  g.font = '900 360px "Sofia Sans Extra Condensed", sans-serif';
-  g.fillStyle = isLight ? 'rgba(29,59,255,0.45)' : 'rgba(44,245,255,0.45)';
-  g.fillText(h.heroNum, 92, 822);
-  g.fillStyle = isLight ? 'rgba(255,55,95,0.3)' : 'rgba(255,52,24,0.42)';
-  g.fillText(h.heroNum, 64, 796);
+  g.font = '900 370px "Sofia Sans Extra Condensed", sans-serif';
+  g.fillStyle = isLight ? 'rgba(0,173,255,0.42)' : 'rgba(0,173,255,0.45)';
+  g.fillText(h.heroNum, 92, 810);
+  g.fillStyle = isLight ? 'rgba(255,204,0,0.45)' : 'rgba(255,52,24,0.42)';
+  g.fillText(h.heroNum, 64, 784);
   g.fillStyle = ink;
-  g.fillText(h.heroNum, 76, 808);
+  g.fillText(h.heroNum, 76, 796);
+
+  // Frosted Achievement Ribbon
+  g.fillStyle = isLight ? 'rgba(9,10,12,0.08)' : 'rgba(255,255,255,0.14)';
+  g.fillRect(76, 828, W - 152, 54);
+  g.fillStyle = ink;
+  g.font = '700 22px "JetBrains Mono", monospace';
+  g.fillText(h.heroNumLabel, 96, 862);
 
   // Hero Name & honest Role
   g.fillStyle = ink;
