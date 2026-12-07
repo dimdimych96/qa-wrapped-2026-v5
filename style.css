@@ -2508,6 +2508,48 @@ html, body {
 .bento-box.dark-amber .bb-v { color: #ffce4a; }
 .bb-s { font-size: 10.5px; line-height: 1.25; opacity: 0.84; }
 
+/* 20. Slow-Mo Cinema & Pinterest 26.12 / type26.12 Editorial Plates (v8.0) */
+.w-slowmo {
+  background: radial-gradient(circle at 78% 24%, rgba(225,6,30,0.22) 0%, #050b16 48%, #040507 100%);
+  color: #f4f3ee;
+}
+.slide.tr-slowdrag {
+  opacity: 0;
+  transform: scale(1.06) translateY(18px);
+  filter: blur(6px) contrast(1.25);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease-out;
+}
+.slide.tr-slowdrag.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0px) contrast(1);
+}
+@keyframes slowmoKenBurns {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.045) translate3d(0, -6px, 0); }
+}
+.slide.active .slowmo-drift {
+  animation: slowmoKenBurns 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.zine-plate {
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 0px;
+  padding: 12px 13px;
+  background: rgba(5,11,22,0.72);
+  backdrop-filter: blur(8px);
+}
+.zine-plate .msg {
+  border-radius: 0px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.03);
+}
+.zine-plate .msg.highlight {
+  border-radius: 0px;
+  border: 1px solid #ff1e2d;
+  background: rgba(225,6,30,0.18);
+  color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide.active * { animation: none !important; transition: none !important; }
   .cinema-wipe, .morph-ghost { display: none !important; }

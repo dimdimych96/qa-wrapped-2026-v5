@@ -640,33 +640,36 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 15. НОЧНАЯ СМЕНА 04:11 (ДОБАВИЛИ ЖИВОЙ КОНТЕКСТ!) ===================== */
+  /* ===================== 15. НОЧНАЯ СМЕНА 04:11 (SLOW-MO CINEMA • PINTEREST 26.12) ===================== */
   {
-    world: 'w-chat', tr: 'tr-curtain', track: 'night', amb: 'rgba(44,245,255,0.16)',
+    world: 'w-slowmo', tr: 'tr-slowdrag', fx: 'slowmo', track: 'night', amb: 'rgba(255,30,45,0.28)',
     html: `
-      <div class="chat-hdr">
-        <div class="chat-ava" style="background:#2cf5ff;color:#060708">04</div>
-        <div><div style="font-weight:700;font-size:14px">Ночная смена • 29 мая</div><div style="font-size:11px;opacity:0.55">Самый ранний диалог 2026 года</div></div>
-      </div>
-      <div class="chat-context">
-        29 мая в 4 утра МСК Максим скинул в чат рабочий токен — а Роман неожиданно оказался онлайн и решил выяснить, спит ли Макс вообще дома:
-      </div>
-      <div class="chat-stream" style="margin:auto 0">
-        <div class="msg">
-          <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:11</span></div>
-          Токен в 3 ночи — это как игра на опережение?)
+      <div class="slowmo-drift" style="display:flex;flex-direction:column;flex:1">
+        <div class="poster-head" style="border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:6px;margin:12px 0 8px">
+          <span style="color:#ff1e2d;letter-spacing:0.16em">● REC 04:11 МСК • 29 МАЯ</span>
+          <span class="poster-date">SLOW-MO<br>SCENE 16</span>
         </div>
-        <div class="msg">
-          <div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">04:13</span></div>
-          )) Спи давай)<br>это у вас 3 ночи, скинул как получил)
-        </div>
-        <div class="msg">
-          <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:16</span></div>
-          А ты в офисе спишь?
-        </div>
-        <div class="msg highlight" style="background:#b7ff00;color:#060708">
-          <div class="msg-who"><span>Максим Казанцев</span><span class="msg-time">04:21</span></div>
-          Дома пытаюсь)
+        <div class="big-title sm" style="margin-bottom:6px">Ночная смена</div>
+        <p class="lead" style="font-size:11.5px;opacity:0.74;margin-bottom:10px">
+          В 4 утра Максим скинул рабочий токен — а Роман оказался онлайн и решил выяснить, спит ли Макс вообще дома:
+        </p>
+        <div class="chat-stream zine-plate" style="margin:auto 0">
+          <div class="msg">
+            <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:11</span></div>
+            Токен в 3 ночи — это как игра на опережение?)
+          </div>
+          <div class="msg">
+            <div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">04:13</span></div>
+            )) Спи давай)<br>это у вас 3 ночи, скинул как получил)
+          </div>
+          <div class="msg">
+            <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:16</span></div>
+            А ты в офисе спишь?
+          </div>
+          <div class="msg highlight">
+            <div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">04:21</span></div>
+            Дома пытаюсь)
+          </div>
         </div>
       </div>
     `
@@ -674,7 +677,7 @@ const SLIDES = [
 
   /* ===================== 16. КАК ЖИЛА КОМАНДА (ПЕРЕДЕЛАЛИ СМЫСЛ И КОНТЕКСТ!) ===================== */
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'deadagain', amb: 'rgba(29,59,255,0.18)',
+    world: 'w-paper', tr: 'tr-rise', light: true, track: 'deadagain', amb: 'rgba(224,24,31,0.22)',
     html: `
       ${posterHead('ПУЛЬС ГОДА • КОГДА МЫ ГОРЕЛИ', '×2<br>ОСЕНЬ')}
       <div class="big-title sm">Как жила команда в 2026</div>

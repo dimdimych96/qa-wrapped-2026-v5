@@ -142,9 +142,18 @@ const AudioDirector = (() => {
       const idlePhase = (idleT * (tr.bpm / 60)) % 1;
       return 0.05 + Math.pow(Math.max(0, 1 - idlePhase * 2.2), 2) * 0.14;
     }
-    const t = player.currentTime || (performance.now() / 1000);
+    const t = player.currentTime || 0;
+    // Use real pre-baked 10Hz low-pass RMS envelope if available
+    if (typeof AUDIO_PEAKS !== 'undefined' && AUDIO_PEAKS[tr.file] && AUDIO_PEAKS[tr.file].length) {
+      const arr = AUDIO_PEAKS[tr.file];
+      const fIdx = Math.max(0, t * 10) % arr.length;
+      const i0 = Math.floor(fIdx) % arr.length;
+      const i1 = (i0 + 1) % arr.length;
+      const frac = fIdx - Math.floor(fIdx);
+      const raw = (arr[i0] + (arr[i1] - arr[i0]) * frac) / 99;
+      return 0.06 + Math.pow(raw, 1.35) * 0.88;
+    }
     const beatPhase = (t * (tr.bpm / 60)) % 1;
-    // Snappy kick-drum attack + exponential decay
     const kick = Math.pow(Math.max(0, 1 - beatPhase * 2.0), 2.4);
     const groove = 0.5 + 0.5 * Math.sin(t * (tr.bpm / 60) * Math.PI);
     return 0.08 + kick * 0.78 + groove * 0.12;
@@ -692,7 +701,50 @@ const CanvasFX = (() => {
     }
   }
 
-  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity']);
+  // 11. Slow-Mo Cinema (Pinterest 26.12 / Night Tower Beacon / Flash & Fog)
+  function drawSlowMo(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    // Crimson aviation beacon glow in upper-right distance
+    const bx = W * 0.78 + Math.sin(t * 0.25) * 8;
+    const by = H * 0.24 + Math.cos(t * 0.2) * 6;
+    const beaconR = 95 + b * 110;
+    const beacon = g.createRadialGradient(bx, by, 2, bx, by, beaconR);
+    beacon.addColorStop(0, `rgba(255,30,45,${0.32 + b * 0.45})`);
+    beacon.addColorStop(0.35, `rgba(225,6,30,${0.12 + b * 0.20})`);
+    beacon.addColorStop(1, 'transparent');
+    g.fillStyle = beacon;
+    g.fillRect(0, 0, W, H);
+
+    // Cool cyan on-camera flash rim on bottom-left
+    const flash = g.createRadialGradient(W * 0.15, H * 0.85, 10, W * 0.15, H * 0.85, 180 + b * 70);
+    flash.addColorStop(0, `rgba(44,245,255,${0.08 + b * 0.14})`);
+    flash.addColorStop(1, 'transparent');
+    g.fillStyle = flash;
+    g.fillRect(0, 0, W, H);
+
+    // 1px corner technical crosshairs (+)
+    g.strokeStyle = `rgba(255,255,255,${0.18 + b * 0.18})`;
+    g.lineWidth = 1;
+    for (const [cx, cy] of [[24, 72], [W - 24, 72], [24, H - 56], [W - 24, H - 56]]) {
+      g.beginPath();
+      g.moveTo(cx - 5, cy); g.lineTo(cx + 5, cy);
+      g.moveTo(cx, cy - 5); g.lineTo(cx, cy + 5);
+      g.stroke();
+    }
+
+    // Slow-drifting 35mm mist motes
+    for (let i = 0; i < 16; i++) {
+      const px = ((i * 71 + t * (6 + (i % 3) * 2)) % W + W) % W;
+      const py = ((i * 97 + Math.sin(t * 0.35 + i) * 18) % H + H) % H;
+      g.beginPath();
+      g.arc(px, py, 1.1 + (i % 2) * 0.6 + b * 1.4, 0, Math.PI * 2);
+      g.fillStyle = i % 4 === 0 ? `rgba(255,30,45,${0.25 + b * 0.35})` : `rgba(255,255,255,${0.12 + b * 0.22})`;
+      g.fill();
+    }
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -703,6 +755,7 @@ const CanvasFX = (() => {
     else if (mode === 'rainbow') drawRainbow(bass);
     else if (mode === 'moire') drawMoire(bass);
     else if (mode === 'vicecity') drawViceCity(bass);
+    else if (mode === 'slowmo') drawSlowMo(bass);
     else if (mode === 'sonar') drawSonar(bass);
     else if (mode === 'speedlines') drawSpeedlines(bass);
     else if (mode === 'spotlight') drawSpotlight(bass);
