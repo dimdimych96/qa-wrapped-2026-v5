@@ -280,23 +280,29 @@ function heroWho(name, num) {
 }
 
 function renderHeroGrid(attrName) {
-  const tags = {
-    max: '#1 ЗАДАЧИ', oleg: '#1 СКОРОСТЬ', dimab: '#1 ДЕЖУРСТВА',
-    dimap: '#1 БАГХАНТЕР', denis: '#1 WMS & AI', roma: '#2 СПИДРАН'
+  const palette = {
+    max:   { bg: '#b7ff00', fg: '#090a0c', num: '#090a0c', tag: '01 / ЗАДАЧИ' },
+    oleg:  { bg: '#1d3bff', fg: '#ffffff', num: '#ffffff', tag: '02 / СКОРОСТЬ' },
+    dimab: { bg: '#eceae2', fg: '#090a0c', num: '#d91e18', tag: '03 / ДЕЖУРСТВА' },
+    dimap: { bg: '#d91e18', fg: '#fff4c2', num: '#fff4c2', tag: '04 / БАГХАНТЕР' },
+    denis: { bg: '#111317', fg: '#ffffff', num: '#2cf5ff', tag: '05 / WMS & AI' },
+    roma:  { bg: '#eceae2', fg: '#090a0c', num: '#090a0c', tag: '06 / СПИДРАН' }
   };
-  return `<div class="deck-grid interactive nd-zone" style="margin-top:6px">
-    ${Object.values(HERO_CARDS).map(h => `
-      <button class="deck-card nd-target" style="--dc:${h.color};--dbg:${h.bgHex}" ${attrName}="${h.id}">
-        <span class="deck-wm" aria-hidden="true">${h.badge.split(' ')[0]}</span>
-        <div class="deck-top">
-          <span class="deck-tag">${tags[h.id] || h.badge}</span>
-          <span class="deck-num">${h.heroNum}</span>
+  return `<div class="cb-grid interactive nd-zone" style="margin-top:6px">
+    ${Object.values(HERO_CARDS).map(h => {
+      const p = palette[h.id] || { bg: '#111317', fg: '#fff', num: '#b7ff00', tag: h.badge };
+      const parts = h.name.split(' ');
+      return `<button class="cb-tile nd-target" style="--tbg:${p.bg};--tfg:${p.fg};--tnum:${p.num}" ${attrName}="${h.id}">
+        <div class="cb-top">
+          <span class="cb-idx">${p.tag}</span>
+          <span class="cb-num">${h.heroNum}</span>
         </div>
-        <div class="deck-bot">
-          <div class="deck-name">${h.name}</div>
-          <div class="deck-sub">${h.role}</div>
+        <div class="cb-bot">
+          <div class="cb-name">${parts[0]}<br>${parts[1] || ''}</div>
+          <div class="cb-sub">${h.role}</div>
         </div>
-      </button>`).join('')}
+      </button>`;
+    }).join('')}
   </div>`;
 }
 
@@ -1140,11 +1146,11 @@ const SLIDES = [
 
   /* ===================== АКТ IV: ГРАНД-ФИНАЛ (46–47) ===================== */
   {
-    world: 'w-obsidian', tr: 'tr-rise', track: 'letithappen', amb: 'rgba(183,255,0,0.26)',
+    world: 'w-paper', tr: 'tr-rise', light: true, track: 'letithappen', amb: 'rgba(29,59,255,0.22)',
     html: `
-      ${posterHead('КОМАНДА 2026 • ALL-STARS DECK', '06 /<br>06')}
-      <div class="big-title sm" style="margin-bottom:4px">6 человек, которые держали прод</div>
-      <div class="nd-badge" style="margin-bottom:4px"><span></span>ТАПНИ ПО КАРТОЧКЕ ДЛЯ PNG 9:16</div>
+      ${posterHead('КОМАНДА 2026 • ЛАВКА × ЯНДЕКС.ПРО', '06 /<br>06')}
+      <div class="big-title sm" style="margin-bottom:2px">6 человек, которые держали прод</div>
+      <div class="nd-badge dark" style="margin-bottom:4px"><span></span>ТАПНИ ПО КАРТОЧКЕ ДЛЯ PNG 9:16</div>
       ${renderHeroGrid('data-jump-hero')}
     `
   },
