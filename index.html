@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>✸ РАСПАКОВКА QA 2026 [26.12 EDITION] — Лавка × Яндекс.Про</title>
+<meta name="description" content="45 слайдов итогов 2026 года команды QA Лавки в Яндекс.Про в эстетике 26.12 / type26.12: оптическая типографика, гальфтон, вихри частиц и 20 треков." />
+<meta property="og:title" content="✸ РАСПАКОВКА QA 2026 [26.12 EDITION]" />
+<meta property="og:description" content="989 закрытых задач, 29 критов, 10 711 сообщений и 6 коллекционных карточек героев." />
+<meta name="theme-color" content="#050608" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=502" />
+</head>
+<body>
+<div class="stage" id="stage">
+  <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Назад">←</button>
+  <button class="nav-arrow nav-next" id="btnNext" aria-label="Вперёд">→</button>
+
+  <div class="shell" id="shell">
+    <!-- Generative 26.12 Canvas FX Layer (Particle Vortex / Halftone Wave / Rainbow Pixel / Optical Moire) -->
+    <canvas id="vizCanvas"></canvas>
+    <!-- Subtle tactile analog film grain overlay -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Top Chrome -->
+    <div class="chrome-top">
+      <div class="dash-bar" id="dashBar"></div>
+      <div class="chrome-row">
+        <button class="circle-btn" id="btnSound" title="Включить / выключить звук">🔇</button>
+        <div class="brand-mark">
+          <svg class="brand-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 1L18.6 10.6L27.5 5.4L21.5 13.7L31 16L21.5 18.3L27.5 26.6L18.6 21.4L16 31L13.4 21.4L4.5 26.6L10.5 18.3L1 16L10.5 13.7L4.5 5.4L13.4 10.6L16 1Z" fill="#B7FF00"/>
+          </svg>
+          <span>РАСПАКОВКА 26.12</span>
+        </div>
+        <div class="chrome-right">
+          <span class="slide-num-tag" id="slideNumTag">1/45</span>
+          <button class="circle-btn" id="btnClean" title="Чистый режим для скрина">📷</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="clean-notice" id="cleanNotice">Чистый режим • тапни, чтобы вернуть меню</div>
+    <div class="tap-cue left" id="cueLeft">‹</div>
+    <div class="tap-cue right" id="cueRight">›</div>
+    <div class="namedrop-bloom" id="ndBloom"></div>
+
+    <div class="slides" id="slides"></div>
+
+    <!-- Bottom Now Playing Track Cue -->
+    <div class="now-playing">
+      <div class="np-pill" id="npPill">
+        <span class="np-eq"><span></span><span></span><span></span></span>
+        <span id="npText">OVERWERK, Pilotpriest — Parallel</span>
+      </div>
+    </div>
+
+    <!-- iOS-style Interactive Detail Bottom Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-hdr">
+        <div>
+          <div class="sheet-kicker" id="sheetKicker">ПОДРОБНАЯ СТАТИСТИКА</div>
+          <div class="sheet-title" id="sheetTitle">Топ-6 команды</div>
+        </div>
+        <button class="sheet-close" id="sheetClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Desktop review scrubber -->
+  <div class="desktop-scrubber">
+    <span id="scrubLbl">Слайд 1 / 45</span>
+    <input type="range" class="scrub-range" id="scrubber" min="1" max="45" value="1" />
+  </div>
+
+  <div class="toast" id="toast">Готово!</div>
+  <audio id="storyPlayer" playsinline webkit-playsinline loop preload="auto"></audio>
+</div>
+
+<script src="slides.js?v=502"></script>
+<script src="app.js?v=502"></script>
+</body>
+</html>

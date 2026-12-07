@@ -1,0 +1,1085 @@
+/* ==========================================================================
+   QA WRAPPED 2026 [26.12 EDITION v5.2]
+   48 slides • 26.12 & type26.12 visual language • 20 cue-matched tracks
+   Deep Yandex Tracker 2026 mining • Zero AI-slop roles
+   ========================================================================== */
+
+const TRACKS = {
+  parallel:    { file: 'audio/01_parallel.mp3',       label: 'OVERWERK, Pilotpriest — Parallel',        mood: 'electro', bpm: 124 },
+  young:       { file: 'audio/14_outro.mp3',          label: 'Vacations — Young',                       mood: 'indie',   bpm: 108 },
+  stagedrop:   { file: 'audio/21_stage_drop.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
+  stagefull:   { file: 'audio/21_stage_full.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
+  f1:          { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
+  shadows:     { file: 'audio/19_in_the_shadows.mp3', label: 'Micki Sobral, Onlap — In the Shadows',    mood: 'rock',    bpm: 136 },
+  crown:       { file: 'audio/03_heavy_crown.mp3',    label: 'Linkin Park — Heavy Is the Crown',        mood: 'rock',    bpm: 132 },
+  daylight:    { file: 'audio/04_daylight.mp3',       label: 'Max Richter — On The Nature Of Daylight', mood: 'strings', bpm: 64  },
+  night:       { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
+  deadagain:   { file: 'audio/18_dead_again.mp3',     label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
+  giveitall:   { file: 'audio/20_give_it_all.mp3',    label: 'Rise Against — Give It All',              mood: 'punk',    bpm: 175 },
+  nov12:       { file: 'audio/06_nov12.mp3',          label: "Falling In Reverse — I'm Not a Vampire",  mood: 'rock',    bpm: 138 },
+  batidao:     { file: 'audio/07_memes.mp3',          label: 'ZXKAI — NO BATIDAO',                      mood: 'phonk',   bpm: 130 },
+  amok:        { file: 'audio/16_amok.mp3',           label: 'NXVAMANE — AMOK',                         mood: 'phonk',   bpm: 134 },
+  domino:      { file: 'audio/08_maks.mp3',           label: 'Dimension — Domino',                      mood: 'dnb',     bpm: 172 },
+  rush:        { file: 'audio/09_oleg.mp3',           label: 'Dutch Melrose, Benny Mayne — RUSH',       mood: 'rush',    bpm: 128 },
+  bunker:      { file: 'audio/10_bunker_boots.mp3',   label: 'ftshsm — Бункер бутс ★ Трек года',       mood: 'phonk',   bpm: 134 },
+  actor:       { file: 'audio/11_dimap.mp3',          label: 'HUSSVRX, $werve — HALLUCINATION',         mood: 'slowed',  bpm: 92  },
+  propionate:  { file: 'audio/12_denis.mp3',          label: 'HELLBLADE — PROPIONATE',                  mood: 'phonk',   bpm: 132 },
+  invisible:   { file: 'audio/13_roma.mp3',           label: 'Duran Duran — INVISIBLE',                 mood: 'synth',   bpm: 118 },
+  letithappen: { file: 'audio/15_let_it_happen.mp3',  label: 'Tame Impala — Let It Happen ★',          mood: 'synth',   bpm: 125 }
+};
+
+const HERO_CARDS = {
+  maks: {
+    id: 'maks', arcIdx: 28, slideIdx: 30,
+    world: 'w-chaos', fx: 'none', light: false, numClass: 'type-vapor',
+    bgHex: '#060708', color: '#b7ff00',
+    heroNum: '476', heroNumLabel: 'ЗАДАЧ ЗАКРЫТО • ПИК В 06:00 МСК',
+    name: 'Максим Казанцев', role: 'Релизы, автохилл и тикеты в 6 утра',
+    badge: '01 / 06 • #1 ПО ЗАДАЧАМ',
+    metrics: [['476', 'задач закрыто'], ['615', 'создано + 21 крит'], ['06:00', 'пик в Трекере']],
+    quote: '«Я буквально не могу курсором двигать)) мешаю агенту»',
+    footer: '#1 ЗАДАЧИ • #1 КРИТЫ • 06:00 МСК',
+    dossier: {
+      partner: 'Олег Бабич (868 быстрых диалогов)',
+      words: '«release / beta» (95%), «агент / MCP» (#1 — 28)',
+      kvs: [['476', 'закрыто (#1)'], ['615', 'создано (#1)'], ['7', 'очередей Яндекса'], ['63.6 мин', 'спидран закрытия'], ['34 дня', 'макс. выдержка'], ['95%+', 'багов уходят в фикс']],
+      note: 'Пик создания тикетов — 06:00 МСК (16 тикетов, пока Москва спит!). Поднял full_mock CI и Autoheal, поймал OOM в Allure и 21 крит/блокер.'
+    }
+  },
+  oleg: {
+    id: 'oleg', arcIdx: 31, slideIdx: 33,
+    world: 'w-cobalt-blur', fx: 'none', light: true, numClass: 'type-cobalt',
+    bgHex: '#ecebe5', color: '#1d3bff',
+    heroNum: '18с', heroNumLabel: 'МЕДИАНА ОТВЕТА • СПИДРАН 19.9 МИН',
+    name: 'Олег Бабич', role: '18 секунд на ответ и конфиги до багрепорта',
+    badge: '02 / 06 • #1 СКОРОСТЬ',
+    metrics: [['18 сек', 'медиана ответа'], ['19.9м', 'спидран Трекера'], ['81 дн', '«Написать ТК»']],
+    quote: '«Конфиги я еще до багрепорта нашел все и проверил (тестинг/прод)»',
+    footer: '#1 СКОРОСТЬ • #1 СПИДРАН • #1 ЮМОР',
+    dossier: {
+      partner: 'Максим Казанцев (868 диалогов) & Дима Б. (542)',
+      words: '«пупупу» (90%!), «ваще» (100%!), «500/упал» (#1 — 31)',
+      kvs: [['19.9 мин', 'спидран года (#1!)'], ['81 день', '«Написать ТК»'], ['146', 'задач закрыто (#2)'], ['114', '«хаха/ору» (#1)'], ['36×', 'вечерний страж (#1)'], ['11', 'смоуков прода (#1)']],
+      note: 'Быстрее всех в команде отвечает в чате (18 сек) и быстрее всех закрыл задачу в Трекере (19.9 мин). При этом «Написать ТК на смены в кладанах» зрела 81 день — вечная классика QA.'
+    }
+  },
+  dimab: {
+    id: 'dimab', arcIdx: 34, slideIdx: 36,
+    world: 'w-halftone', fx: 'halftone', light: false, numClass: 'type-prism',
+    bgHex: '#070506', color: '#ffce4a',
+    heroNum: '11', heroNumLabel: 'ОЧЕРЕДЕЙ ЯНДЕКСА • 7 НЕДЕЛЬ ДЕЖУРСТВ',
+    name: 'Дмитрий Борона', role: '7 недель дежурств, 11 очередей и вайбкодинг',
+    badge: '03 / 06 • #1 ДЕЖУРСТВА',
+    metrics: [['7 нед.', 'дежурств (#1)'], ['11', 'очередей (#1)'], ['158 дн', 'рекорд выдержки']],
+    quote: '«Смотрю, круто инструкция есть. А это оказывается моя»',
+    footer: '#1 ДЕЖУРСТВА • #1 ОХВАТ ОЧЕРЕДЕЙ • 67× БУНКЕР БУТС',
+    dossier: {
+      partner: 'Олег Бабич (542 диалога) & Максим (421)',
+      words: '«пжста» (100%!), «благодарю» (83%), «лавка/склад» (#1 — 46)',
+      kvs: [['11', 'очередей Яндекса (#1)'], ['7 нед.', 'дежурств (#1)'], ['158 дн.', 'выдержка года (#1)'], ['58.1 мин', 'спидран закрытия'], ['145 дн.', 'в чате (#1)'], ['54', '«спасибо» команде (#1)']],
+      note: 'Проник в 11 разных очередей Яндекса, выдержал тикет про локализацию «Денег» 158 дней, завёл 2 легендарных тикета «probe» и навайбкодил скрипт для товаров Лавки.'
+    }
+  },
+  dimap: {
+    id: 'dimap', arcIdx: 37, slideIdx: 39,
+    world: 'w-crimson-poster', fx: 'none', light: false, numClass: 'type-prism',
+    bgHex: '#9e0a10', color: '#ffe033',
+    heroNum: '60', heroNumLabel: 'ДЬЮТОВ ПОЙМАНО • 266 ОТВЕТОВ НА «?»',
+    name: 'Дмитрий Прокудин', role: '60 дьютов, 266 ответов и 0 лишних слов',
+    badge: '04 / 06 • #1 БАГХАНТЕР',
+    metrics: [['60', 'дьютов поймано'], ['266', 'ответов (#1)'], ['37×', '«спасибо» (#1)']],
+    quote: '«на тикет посмотрел вроде ок — протестировано»',
+    footer: '#1 БАГХАНТЕР • #1 ОТВЕТЫ • 12:00 ПИК',
+    dossier: {
+      partner: 'Максим Казанцев (582 диалога) & Олег (421)',
+      words: '«походу» (52%), «прикол» (50%), «спасиб» (61%)',
+      kvs: [['60', 'дьютов поймал (#1)'], ['266', 'быстрых ответов (#1)'], ['37', '«спасибо» (#1)'], ['12:00', '27 тикетов в полдень'], ['91 день', 'интеграция с пакетами'], ['26.7', 'симв/смс (лаконизм)']],
+      note: 'Поймал баг, где фото термосумки улетало в ФК Селфи, нашёл «пасхалку на карте аренды», написал доку по MCP и выручал команду чаще всех (37 «спасибо»).'
+    }
+  },
+  denis: {
+    id: 'denis', arcIdx: 40, slideIdx: 42,
+    world: 'w-moire', fx: 'moire', light: false, numClass: 'type-prism',
+    bgHex: '#050608', color: '#2cf5ff',
+    heroNum: '316', heroNumLabel: 'ТРЕДОВ WMS И ЗАКАЗЫ • 6 ОЧЕРЕДЕЙ',
+    name: 'Денис Соловьёв', role: 'WMS, заказы и «погружение в ии»',
+    badge: '05 / 06 • #1 WMS & ЗАКАЗЫ',
+    metrics: [['316', 'WMS & заказы'], ['56 / 6', 'дьютов и недель'], ['6×', '«Не воспр.» (#1)']],
+    quote: '«я себе всех курьеров заказами заблочил)»',
+    footer: '#1 WMS & ЗАКАЗЫ • #2 БАГХАНТЕР • 17:00 ПИК',
+    dossier: {
+      partner: 'Максим Казанцев (564 диалога) & Олег (433)',
+      words: '«заказ» (#1 — 104!), «слот/смена» (#1 — 37!), «отображается» (77%)',
+      kvs: [['316', 'тредов WMS+заказы (#1)'], ['461', 'на радаре (#2)'], ['6', 'очередей Яндекса (#3)'], ['71 день', 'отказ от старой вёрстки'], ['6×', '«Не воспроизводится»'], ['144 дн.', 'в чате (#2)']],
+      note: 'Автор легендарного тикета «погружение в ии», поймал исчезновение модалки «Вы точно отдали заказ?» и крит автопринятия, а под закрытие дня (17–18 МСК) приносит свежие баги.'
+    }
+  },
+  roma: {
+    id: 'roma', arcIdx: 43, slideIdx: 45,
+    world: 'w-vortex', fx: 'vortex', light: false, numClass: 'type-vapor',
+    bgHex: '#040507', color: '#b7ff00',
+    heroNum: '×3', heroNumLabel: 'КПД 18/100 • СПИДРАН 23.2 МИН',
+    name: 'Роман Василык', role: 'КПД ×3 и самые точные реплики в чате',
+    badge: '06 / 06 • #1 КПД ГОДА',
+    metrics: [['18/100', 'КПД задач (#1)'], ['23.2м', 'спидран (#2)'], ['105', 'QA-задач за год']],
+    quote: '«Симулятор скачивания сборок (в моем случае еще и прода)»',
+    footer: '#1 КПД ×3 • #2 СПИДРАН • INVISIBLE',
+    dossier: {
+      partner: 'Точечные ответы (68 раз по делу)',
+      words: '«прост», «токен», лучшая плотность текста (8.9 слов/смс)',
+      kvs: [['18 / 100', 'задач на 100 смс (#1)'], ['23.2 мин', 'спидран ретеста (#2)'], ['105', 'QA-задач за год'], ['21', 'дьют поймано'], ['47 дней', 'макс. выдержка'], ['18:00', 'пик создания тикетов']],
+      note: 'Заметил просвет карты под шторкой после тапа по иконке Wi-Fi, остановил блокер логина, разнёс ретест модульного баланса за 23 минуты и выдал лучшую шутку 12 ноября про пиво и будильник.'
+    }
+  }
+};
+
+const BUZZ_TOPS = {
+  'заказ': [['Денис', 104], ['Дима Б.', 94], ['Олег', 69], ['Дима П.', 57], ['Максим', 51], ['Роман', 43]],
+  'прод': [['Максим', 65], ['Олег', 49], ['Дима Б.', 27], ['Денис', 22], ['Дима П.', 21], ['Роман', 12]],
+  'курьер / кура': [['Максим', 44], ['Олег', 33], ['Дима Б.', 31], ['Денис', 27], ['Дима П.', 27], ['Роман', 18]],
+  'лавка / склад': [['Дима Б.', 46], ['Олег', 39], ['Денис', 28], ['Максим', 21], ['Дима П.', 20], ['Роман', 9]],
+  'дьют': [['Максим', 38], ['Дима Б.', 35], ['Олег', 28], ['Денис', 26], ['Дима П.', 7], ['Роман', 5]],
+  'слот / смена': [['Денис', 37], ['Олег', 28], ['Дима П.', 22], ['Дима Б.', 22], ['Максим', 18], ['Роман', 9]],
+  '500 / упал': [['Олег', 31], ['Дима Б.', 24], ['Максим', 22], ['Денис', 21], ['Дима П.', 16], ['Роман', 11]],
+  'тестинг': [['Олег', 26], ['Максим', 24], ['Дима Б.', 24], ['Дима П.', 16], ['Роман', 9], ['Денис', 7]],
+  'ИИ / MCP / агент': [['Максим', 28], ['Олег', 21], ['Дима Б.', 20], ['Дима П.', 20], ['Роман', 6], ['Денис', 1]],
+  'аллюр / автотест': [['Максим', 21], ['Дима Б.', 19], ['Олег', 18], ['Денис', 8], ['Дима П.', 2], ['Роман', 2]]
+};
+
+const SHEETS = {
+  chat_tops: {
+    kicker: 'ТОП-6 ЧАТА • 10 711 СООБЩЕНИЙ',
+    title: 'Кто держал пульс Телемоста',
+    tabs: [
+      { id: 'msgs', label: 'Сообщения', rows: [['Максим Казанцев', 2535, '23.7%'], ['Олег Бабич', 2236, '20.9%'], ['Дмитрий Борона', 1872, '17.5%'], ['Дмитрий Прокудин', 1764, '16.5%'], ['Денис Соловьёв', 1678, '15.7%'], ['Роман Василык', 582, '5.4%']] },
+      { id: 'words', label: 'Слова', rows: [['Максим Казанцев', 17570, '58.2 симв/смс'], ['Олег Бабич', 13338, '33.5 симв/смс'], ['Дмитрий Борона', 12399, '47.1 симв/смс'], ['Дмитрий Прокудин', 7902, '26.7 симв/смс'], ['Денис Соловьёв', 7894, '35.6 симв/смс'], ['Роман Василык', 5211, '56.9 симв/смс']] },
+      { id: 'laugh', label: 'Смех', rows: [['Олег Бабич', 120, 'король юмора'], ['Дмитрий Борона', 26, ''], ['Денис Соловьёв', 21, ''], ['Максим Казанцев', 15, ''], ['Роман Василык', 15, ''], ['Дмитрий Прокудин', 13, '']] },
+      { id: 'links', label: 'Ссылки', rows: [['Максим Казанцев', 173, '1 024 реплая'], ['Дмитрий Борона', 151, '458 реплаев'], ['Денис Соловьёв', 127, '245 реплаев'], ['Дмитрий Прокудин', 51, '240 реплаев'], ['Олег Бабич', 27, '634 реплая'], ['Роман Василык', 18, '109 реплаев']] }
+    ],
+    note: 'Рекорд стабильности в чате: Дима Борона писал 145 дней из ~150 рабочих, Максим и Денис — по 144 дня.'
+  },
+  receipt_tops: {
+    kicker: 'РАСШИФРОВКА ЧЕКА №2026',
+    title: 'Смоуки прода и дни в строю',
+    tabs: [
+      { id: 'smokes', label: 'Смоуки и регрессы (48)', rows: [['Максим Казанцев', 11, ''], ['Олег Бабич', 11, ''], ['Дмитрий Прокудин', 10, ''], ['Денис Соловьёв', 8, ''], ['Дмитрий Борона', 5, ''], ['Роман Василык', 3, '']] },
+      { id: 'days', label: 'Активные дни в чате', rows: [['Дмитрий Борона', 145, '#1'], ['Максим Казанцев', 144, '#2'], ['Денис Соловьёв', 144, '#2'], ['Олег Бабич', 137, ''], ['Дмитрий Прокудин', 137, ''], ['Роман Василык', 102, '']] }
+    ],
+    note: 'Все цифры сверены по Трекеру за 2026 год и полной выгрузке Телемоста с 26 марта по 4 декабря.'
+  },
+  tracker_qa: {
+    kicker: 'ТРЕКЕР • ОЧЕРЕДЬ QA (725 ЗАДАЧ)',
+    title: 'Детализация по QA-задачам',
+    tabs: [
+      { id: 'qa725', label: 'QA-задачи (725)', rows: [['Максим Казанцев', 166, '22.9%'], ['Олег Бабич', 138, '19.0%'], ['Денис Соловьёв', 132, '18.2%'], ['Роман Василык', 105, '14.5%'], ['Дмитрий Прокудин', 102, '14.1%'], ['Дмитрий Борона', 82, '11.3%']] },
+      { id: 'all989', label: 'Все закрытые (989)', rows: [['Максим Казанцев', 476, 'вкл. автохилл'], ['Олег Бабич', 146, ''], ['Денис Соловьёв', 116, ''], ['Дмитрий Прокудин', 109, ''], ['Дмитрий Борона', 86, ''], ['Роман Василык', 56, '']] }
+    ],
+    note: 'Почти по 2 проверенные задачи каждый календарный день года — на команду из 6 человек.'
+  },
+  duty_closed: {
+    kicker: 'ДЕЖУРСТВА • ФИНАЛЬНЫЕ ЗАКРЫТИЯ',
+    title: 'Кто лично закрыл 139 дьютов',
+    tabs: [
+      { id: 'closed139', label: 'Закрыто лично (139)', rows: [['Максим Казанцев', 71, '51%'], ['Дмитрий Борона', 40, '29%'], ['Олег Бабич', 10, ''], ['Дмитрий Прокудин', 10, ''], ['Денис Соловьёв', 5, ''], ['Роман Василык', 3, '']] },
+      { id: 'weeks29', label: 'Недели дежурств (29)', rows: [['Дмитрий Борона', 7, '#1'], ['Олег Бабич', 6, '#2'], ['Денис Соловьёв', 6, '#2'], ['Максим Казанцев', 5, '#3'], ['Дмитрий Прокудин', 5, '#3']] }
+    ],
+    note: 'Всего за 2026 год по стриму «Курьеры и order-flow» прилетело 604 дьюта — 529 уже закрыто (87.6%).'
+  },
+  tracker_queues: {
+    kicker: 'ТРЕКЕР • ОХВАТ И РЕЗОЛЮЦИИ',
+    title: 'Очереди Яндекса и «Не воспроизводится»',
+    tabs: [
+      { id: 'queues', label: 'Разных очередей', rows: [['Дмитрий Борона', 11, 'Такси, Еда, Байки, Поддержка, Безоп.'], ['Максим Казанцев', 7, 'Автотесты, Байки, Такси, Про'], ['Денис Соловьёв', 6, 'Такси, QC, Про'], ['Дмитрий Прокудин', 5, 'Такси, Поддержка, Про'], ['Олег Бабич', 4, 'Такси, Про'], ['Роман Василык', 2, 'Лазерный фокус']] },
+      { id: 'wontfix', label: '«Не воспр.» + Won’t Fix', rows: [['Дмитрий Прокудин', 12, '4 не воспр. + 8 won’t fix'], ['Дмитрий Борона', 9, '5 не воспр. + 4 won’t fix'], ['Денис Соловьёв', 9, '6 не воспр. (#1!) + 3 won’t fix'], ['Олег Бабич', 4, '72% уходят в фикс'], ['Роман Василык', 3, '1 не воспр. + 2 won’t fix'], ['Максим Казанцев', 1, '95%+ берут в работу!']] }
+    ],
+    note: 'Дима Б. за 2026 год успел побывать в 11 разных очередях Яндекса, а Денис собрал больше всего резолюций «Не воспроизводится» (6×).'
+  },
+  morning_night: {
+    kicker: 'БИОРИТМЫ • КТО ПЕРВЫЙ И ПОСЛЕДНИЙ',
+    title: 'Жаворонки vs Вечерние стражи',
+    tabs: [
+      { id: 'morn', label: 'Утренние стартеры', rows: [['Максим Казанцев', 74, 'почти каждый 2-й день'], ['Дмитрий Борона', 45, ''], ['Олег Бабич', 16, ''], ['Денис Соловьёв', 13, ''], ['Дмитрий Прокудин', 11, ''], ['Роман Василык', 3, '']] },
+      { id: 'eve', label: 'Вечерние стражи', rows: [['Олег Бабич', 36, '#1'], ['Дмитрий Борона', 35, '#2'], ['Дмитрий Прокудин', 31, '#3'], ['Денис Соловьёв', 27, ''], ['Максим Казанцев', 24, ''], ['Роман Василык', 9, '']] }
+    ],
+    note: 'Максим открывает смену, Олег и Дима Б. закрывают свет в чате вечером.'
+  },
+  helpers_thanks: {
+    kicker: 'ВЗАИМОВЫРУЧКА • СКОРАЯ QA-ПОМОЩЬ',
+    title: 'Главные решалы чата',
+    tabs: [
+      { id: 'fast', label: 'Ответы на «?»', rows: [['Дмитрий Прокудин', 266, '#1'], ['Максим Казанцев', 247, '#2'], ['Олег Бабич', 238, '#3'], ['Денис Соловьёв', 205, ''], ['Дмитрий Борона', 202, ''], ['Роман Василык', 68, '']] },
+      { id: 'rcvd', label: '«Спасибо» получено', rows: [['Дмитрий Прокудин', 37, '#1 Решала'], ['Дмитрий Борона', 25, '#2'], ['Олег Бабич', 25, '#2'], ['Денис Соловьёв', 21, ''], ['Максим Казанцев', 19, ''], ['Роман Василык', 11, '']] },
+      { id: 'given', label: '«Спасибо» сказано', rows: [['Дмитрий Борона', 54, '#1 благодарный'], ['Максим Казанцев', 33, '#2'], ['Денис Соловьёв', 16, ''], ['Дмитрий Прокудин', 16, ''], ['Олег Бабич', 15, ''], ['Роман Василык', 11, '']] }
+    ],
+    note: 'Посчитано по реальным быстрым ответам на вопросы в пределах 10 минут и благодарностям коллег сразу после ответа.'
+  }
+};
+
+function renderInlineTop(rows, accentClass) {
+  const max = Math.max(...rows.map(r => r[1]), 1);
+  return `<div class="swiss-list">${rows.map(([name, val, sub], idx) => `
+    <div class="swiss-bar-wrap">
+      <div class="swiss-bar-head">
+        <span>0${idx + 1} ${name}${sub ? ` <small style="opacity:0.6;font-weight:500">• ${sub}</small>` : ''}</span>
+        <span class="swiss-bar-num">${typeof val === 'number' ? val.toLocaleString('ru-RU') : val}</span>
+      </div>
+      <div class="swiss-bar-track"><div class="swiss-bar-fill ${idx === 0 ? accentClass : ''}" style="width:${Math.max(10, Math.round((typeof val === 'number' ? val : 50) / max * 100))}%"></div></div>
+    </div>`).join('')}</div>`;
+}
+
+function renderHeroCard(h) {
+  const lightCls = h.light ? 'hero-poster-light' : '';
+  return `
+    <div class="hero-poster-card ${lightCls}" style="--hc:${h.color}">
+      ${posterHead('КОЛЛЕКЦИОННАЯ КАРТОЧКА • QA 26.12', h.badge.split(' • ')[0])}
+      <div style="margin:auto 0">
+        <div class="hero-poster-label">${h.heroNumLabel}</div>
+        <div class="hero-poster-num ${h.numClass}">${h.heroNum}</div>
+      </div>
+      <div class="hero-overlay-bottom" style="margin-top:0">
+        <div>
+          <div class="hero-name-xl">${h.name}</div>
+          <div class="hero-role-xl">${h.role}</div>
+        </div>
+        <div class="hero-metrics-strip">
+          ${h.metrics.map(([v, l]) => `<div><div class="hm-v">${v}</div><div class="hm-l">${l}</div></div>`).join('')}
+        </div>
+        <div class="hero-quote-line">${h.quote}</div>
+        <div class="card-actions interactive">
+          <button class="card-btn nd-target" data-png="${h.id}">PNG 9:16</button>
+          <button class="card-btn sec nd-target" data-dossier="${h.id}">Досье</button>
+          <button class="card-btn sec" data-link="${h.id}">Ссылка</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const OSC_SVG = `<svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><line x1="0" y1="12" x2="120" y2="12" stroke-opacity="0.35"/><path d="M0 12 Q8 2 16 12 T32 12 T48 12 T64 12 T80 12 T96 12 T112 12 T120 12"/></svg>`;
+
+function posterHead(left, dateLines) {
+  return `<div class="poster-head"><span>${left}</span><span class="poster-date">${dateLines}</span></div>`;
+}
+
+function renderHeroGrid(attrName) {
+  return `<div class="art-grid interactive nd-zone" style="margin-top:6px">
+    ${Object.values(HERO_CARDS).map(h => `
+      <button class="art-tile nd-target" style="background:${h.bgHex};border-color:${h.color}55;padding:11px;justify-content:space-between;color:${h.light ? '#090a0c' : '#fff'}" ${attrName}="${h.id}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;width:100%">
+          <span style="font-family:var(--font-mono);font-size:9px;opacity:0.65">${h.badge.split(' • ')[0]}</span>
+          <span style="font-family:var(--font-display);font-size:32px;font-weight:900;line-height:0.8;color:${h.color}">${h.heroNum}</span>
+        </div>
+        <div>
+          <div class="at-name" style="color:${h.light ? '#090a0c' : '#fff'}">${h.name.split(' ')[0]}</div>
+          <div class="at-role" style="color:${h.light ? '#1d3bff' : h.color};font-family:var(--font-body);font-size:10px;line-height:1.15">${h.role}</div>
+        </div>
+      </button>`).join('')}
+  </div>`;
+}
+
+const SLIDES = [
+  /* ===================== 0. 26.12 VORTEX SOUND GATE (КАЙФ!) ===================== */
+  {
+    world: 'w-gate', gate: true, fx: 'vortex', track: 'parallel', amb: 'rgba(183,255,0,0.08)',
+    html: `
+      <div class="gate-wrap">
+        <div class="gate-icon">
+          <div class="gate-ring"></div>
+          <div class="gate-ring r2"></div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B7FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <div class="gate-title type-vapor">Включи звук</div>
+        <p class="gate-sub">У каждой главы свой трек и свой ритм — со звуком эта история раскрывается совсем иначе.</p>
+        <button class="gate-btn nd-target interactive" id="btnGateStart">Смотреть со звуком</button>
+        <div class="gate-meta">QA ЛАВКА × ЯНДЕКС.ПРО • 26.12 EDITION</div>
+      </div>
+    `
+  },
+
+  /* ===================== 1. CLEAN MINIMAL COVER (БЕЗ ЛИШНЕГО!) ===================== */
+  {
+    world: 'w-art', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(44,245,255,0.22)',
+    html: `
+      ${posterHead('QA ЛАВКА × ЯНДЕКС.ПРО', '04 12<br>2026')}
+      <div style="margin-top:6px">
+        <div class="big-title xl type-prism" style="font-size:66px">QA ИТОГИ<br>2026</div>
+      </div>
+      <div style="margin-top:auto">
+        <button class="pill-cta nd-target interactive" id="btnStart">Погнали →</button>
+      </div>
+    `
+  },
+
+  /* ===================== 2. 10 711 (CLEAN POSTER, БЕЗ РАМОК И КРИВОЙ ТАБЛИЦЫ!) ===================== */
+  {
+    world: 'w-paper', light: true, track: 'parallel', amb: 'rgba(29,59,255,0.16)',
+    html: `
+      ${posterHead('ТЕЛЕМОСТ • 26 МАРТА — 4 ДЕКАБРЯ', '2026')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">После переезда из Телеги мы не молчали ни дня</div>
+        <div class="giant-num xl type-cobalt" style="font-size:122px;margin:4px 0 6px" data-count="10711">10 711</div>
+        <div class="marquee"><span>64 439 СЛОВ • 6 БОЕВЫХ QA • 145 РАБОЧИХ ДНЕЙ • 64 439 СЛОВ • 6 БОЕВЫХ QA • 145 РАБОЧИХ ДНЕЙ • </span></div>
+        <p class="lead" style="margin-top:12px">
+          Объём полноценного романа — только вместо глав про любовь тут «легли сборки», «чей курьер?» и «прод 500тит».
+        </p>
+        <button class="drill-btn dark nd-target interactive" data-sheet="chat_tops"><span class="drill-dot"></span>Топ-6 чата: сообщения, слова, смех →</button>
+      </div>
+    `
+  },
+
+  /* ===================== 3. ЧЕК ЛАВКИ (ЯРКАЯ КНОПКА РАСШИФРОВКИ!) ===================== */
+  {
+    world: 'w-moire', fx: 'moire', track: 'young', amb: 'rgba(183,255,0,0.16)',
+    html: `
+      <div style="margin:auto 0;display:flex;flex-direction:column">
+        <div class="receipt" style="margin:0">
+          <div class="rcp-head">
+            <div class="rcp-logo">ЯНДЕКС ЛАВКА • QA</div>
+            <div class="rcp-meta">ЧЕК ЗА 2026 ГОД • КАССА #06-PRO</div>
+            <div class="rcp-meta">01.01.2026 — 04.12.2026</div>
+          </div>
+          <div class="rcp-row"><span>ЗАКРЫТО ЗАДАЧ В ТРЕКЕРЕ</span><strong>989 шт</strong></div>
+          <div class="rcp-row"><span>СОЗДАНО ТИКЕТОВ И БАГОВ</span><strong>993 шт</strong></div>
+          <div class="rcp-row"><span>ТИКЕТОВ НА РАДАРЕ</span><strong>3 466 шт</strong></div>
+          <div class="rcp-row"><span>ЗАКРЫТО ДЬЮТОВ СТРИМА</span><strong>529 / 604</strong></div>
+          <div class="rcp-row"><span>СМОУКОВ И РЕГРЕССОВ ПРОДА</span><strong>48 шт</strong></div>
+          <div class="rcp-row"><span>НЕДЕЛЬ ДЕЖУРСТВ PRO</span><strong>29 нед</strong></div>
+          <div class="rcp-row"><span>КРИТОВ И БЛОКЕРОВ ПОЙМАНО</span><strong>29 шт</strong></div>
+          <div class="rcp-row"><span>ЭСКАЛАЦИЙ СМЕЖНИКАМ</span><strong>76 шт</strong></div>
+          <div class="rcp-row"><span>СООБЩЕНИЙ В ВЫХОДНЫЕ</span><strong>1 шт</strong></div>
+          <div class="rcp-total"><span>ИТОГО ЗА ГОД</span><span>0% ХАЛТУРЫ</span></div>
+          <div class="barcode"></div>
+          <div class="rcp-foot">СПАСИБО ЗА СМЕНУ • УВИДИМСЯ В 2027</div>
+        </div>
+        <button class="drill-btn loud nd-target interactive" style="align-self:center;margin-top:11px" data-sheet="receipt_tops"><span class="drill-dot"></span>Расшифровка чека: смоуки и дни →</button>
+      </div>
+    `
+  },
+
+  /* ===================== 4. УГАДАЙКА #1 (ОСТАВЛЯЕМ!) ===================== */
+  {
+    world: 'w-chaos', track: 'stagedrop', amb: 'rgba(183,255,0,0.22)',
+    html: `
+      ${posterHead('ИНТЕРАКТИВ • УГАДАЙКА #1', 'Q / 01')}
+      <div style="margin:auto 0">
+        <div class="big-title type-vapor">В какой день недели наш чат буквально горит?</div>
+        <div class="nd-badge"><span></span>ТАПНИ ПО ВАРИАНТУ ОТВЕТА</div>
+        <div class="quiz-opts interactive nd-zone" data-quiz="q1">
+          <button class="quiz-btn nd-target" data-ok="0"><span>Понедельник — все проснулись</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="0"><span>Среда — маленькая пятница</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="1"><span>Пятница — регресс и релиз!</span><span>→</span></button>
+        </div>
+        <div class="quiz-reveal" id="rev-q1">
+          <b>В точку — ПЯТНИЦА (2 676 сообщений)!</b> На втором месте четверг (2 498), а самый тихий день недели — среда (1 517).
+          <div class="quiz-next-hint">Тапни, чтобы листать дальше →</div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===================== 5. 989 ЗАКРЫТЫХ (ДОБАВИЛИ ПОСТЕРНОГО СТИЛЯ!) ===================== */
+  {
+    world: 'w-cobalt-blur', light: true, track: 'f1', amb: 'rgba(29,59,255,0.26)',
+    html: `
+      ${posterHead('ТРЕКЕР 2026 • ВСЕ ОЧЕРЕДИ', '04 12<br>26')}
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px">
+        <div class="giant-num md type-cobalt" style="margin:0" data-count="989">989</div>
+        <div style="text-align:right"><div class="big-title sm" style="margin:0;font-size:28px">ЗАКРЫТЫХ<br>ЗАДАЧ</div></div>
+      </div>
+      <div class="swiss-list" style="margin-top:6px">
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>01 Максим Казанцев</span><span class="swiss-bar-num" style="color:#1d3bff">476</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill accent-cobalt" style="width:100%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>02 Олег Бабич</span><span class="swiss-bar-num">146</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:48%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>03 Денис Соловьёв</span><span class="swiss-bar-num">116</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:39%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>04 Дмитрий Прокудин</span><span class="swiss-bar-num">109</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:36%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Дмитрий Борона</span><span class="swiss-bar-num">86</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:29%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык (105 в QA)</span><span class="swiss-bar-num">56</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:22%"></div></div></div>
+      </div>
+      <button class="drill-btn dark nd-target interactive" data-sheet="tracker_qa"><span class="drill-dot"></span>Подробнее: зачёт по 725 QA-задачам →</button>
+    `
+  },
+
+  /* ===================== 6. 993 СОЗДАНО / 3 466 НА РАДАРЕ (КРУТОЙ МУАР + СПЛИТ-ЗАГОЛОВОК!) ===================== */
+  {
+    world: 'w-moire', fx: 'moire', track: 'f1', amb: 'rgba(44,245,255,0.2)',
+    html: `
+      ${posterHead('ОХВАТ ТРЕКЕРА • 2026', 'RADAR')}
+      <div class="split-stats">
+        <div class="split-box accent"><div class="split-v" data-count="993">993</div><div class="split-l">тикетов создано</div></div>
+        <div class="split-box"><div class="split-v type-prism" data-count="3466">3 466</div><div class="split-l">на радаре команды</div></div>
+      </div>
+      <div class="swiss-list" style="margin-top:2px">
+        <div class="swiss-row"><span class="swiss-rank">01</span><div class="swiss-name">Максим Казанцев<span class="swiss-sub">1 612 на радаре • 11 смоуков</span></div><span class="swiss-val" style="color:#b7ff00">615</span></div>
+        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Дмитрий Борона<span class="swiss-sub">363 на радаре • 17 эскалаций</span></div><span class="swiss-val">110</span></div>
+        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Дмитрий Прокудин<span class="swiss-sub">406 на радаре • 10 смоуков</span></div><span class="swiss-val">99</span></div>
+        <div class="swiss-row"><span class="swiss-rank">04</span><div class="swiss-name">Денис Соловьёв<span class="swiss-sub">461 на радаре (#2!) • 8 смоуков</span></div><span class="swiss-val">78</span></div>
+        <div class="swiss-row"><span class="swiss-rank">05</span><div class="swiss-name">Олег Бабич<span class="swiss-sub">451 на радаре (#3!) • 11 смоуков</span></div><span class="swiss-val">58</span></div>
+        <div class="swiss-row"><span class="swiss-rank">06</span><div class="swiss-name">Роман Василык<span class="swiss-sub">173 на радаре • 2 крита</span></div><span class="swiss-val">33</span></div>
+      </div>
+    `
+  },
+
+  /* ===================== 7. 29 НЕДЕЛЬ ДЕЖУРСТВ (СФОКУСИРОВАННЫЙ ФОН БЕЗ ОТВЛЕЧЕНИЯ!) ===================== */
+  {
+    world: 'w-duty', track: 'shadows', amb: 'rgba(224,24,31,0.28)',
+    html: `
+      ${posterHead('БОЕВЫЕ ДЕЖУРСТВА • МАЙ — ДЕК', '529 /<br>604')}
+      <div class="big-title type-crimson">29 недель на передовой</div>
+      <p class="lead" style="font-size:13px;opacity:0.84;margin-bottom:6px">Закрыли 529 из 604 дьютов стрима (87.6%) и 139 раз лично поставили статус «Закрыт».</p>
+      <div class="swiss-list">
+        <div class="swiss-row"><span class="swiss-rank">01</span><div class="swiss-name">Дмитрий Борона<span class="swiss-sub">40 личных закрытий (#2)</span></div><span class="swiss-val" style="color:#ffce4a">7 нед</span></div>
+        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Олег Бабич<span class="swiss-sub">10 личных закрытий</span></div><span class="swiss-val" style="color:#ffce4a">6 нед</span></div>
+        <div class="swiss-row"><span class="swiss-rank">02</span><div class="swiss-name">Денис Соловьёв<span class="swiss-sub">56 найденных дьютов (#2)</span></div><span class="swiss-val" style="color:#ffce4a">6 нед</span></div>
+        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Максим Казанцев<span class="swiss-sub">71 личное закрытие (#1!)</span></div><span class="swiss-val">5 нед</span></div>
+        <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Дмитрий Прокудин<span class="swiss-sub">60 найденных дьютов (#1!)</span></div><span class="swiss-val">5 нед</span></div>
+      </div>
+      <button class="drill-btn nd-target interactive" data-sheet="duty_closed"><span class="drill-dot"></span>Кто лично закрыл 139 дьютов →</button>
+    `
+  },
+
+  /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (ГРАФИЧНЫЙ ПОДИУМ ВМЕСТО СКУЧНОГО СПИСКА!) ===================== */
+  {
+    world: 'w-vitrium', light: true, track: 'shadows', amb: 'rgba(183,255,0,0.2)',
+    html: `
+      ${posterHead('ОХОТА НА БАГИ • 243 ДЬЮТА', 'PODIUM')}
+      <div class="big-title">Главные багхантеры года</div>
+      <p class="lead" style="font-size:12.5px;opacity:0.74">Сколько инцидентов и багов каждый лично занёс в очередь дежурства</p>
+      <div class="podium-grid">
+        <div class="pod-col">
+          <div class="pod-num">56</div>
+          <div class="pod-bar" style="height:142px"><span class="pod-rank">#02</span><span class="pod-name">Денис<br>Соловьёв</span></div>
+        </div>
+        <div class="pod-col first">
+          <div class="pod-num" style="color:#e0181f">60</div>
+          <div class="pod-bar" style="height:178px"><span class="pod-rank">#01</span><span class="pod-name">Дмитрий<br>Прокудин</span></div>
+        </div>
+        <div class="pod-col">
+          <div class="pod-num">54</div>
+          <div class="pod-bar" style="height:126px"><span class="pod-rank">#03</span><span class="pod-name">Дмитрий<br>Борона</span></div>
+        </div>
+      </div>
+      <div class="pod-rest">
+        <div class="pod-mini"><b>27</b><span>04 Олег</span></div>
+        <div class="pod-mini"><b>25</b><span>05 Максим</span></div>
+        <div class="pod-mini"><b>21</b><span>06 Роман</span></div>
+      </div>
+    `
+  },
+
+  /* ===================== 9. БОСС-ФАЙТ 2026 ===================== */
+  {
+    world: 'w-art', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
+    html: `
+      ${posterHead('HEAVY IS THE CROWN • ЗАЩИТА ПРОДА', 'BOSS<br>2026')}
+      <div class="big-title xl type-crimson">БОСС-ФАЙТ</div>
+      <div style="margin-top:auto">
+        <div class="giant-num xl type-crimson" style="margin-bottom:2px" data-count="29">29</div>
+        <div class="tech-spec"><span>КРИТОВ И БЛОКЕРОВ ОСТАНОВЛЕНО</span>${OSC_SVG}</div>
+        <p class="lead" style="font-size:13px;opacity:0.88">
+          Те самые баги, которые могли положить логин, сломать маршруты курьеров или оборвать поддержку — но не доехали до прода.
+        </p>
+      </div>
+    `
+  },
+
+  /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (ИНЦИДЕНТ-КАРТОЧКИ ВМЕСТО ОДНОТИПНОГО СПИСКА!) ===================== */
+  {
+    world: 'w-obsidian', track: 'crown', amb: 'rgba(224,24,31,0.24)',
+    html: `
+      ${posterHead('ДОСКА СПАСЁННОГО ПРОДА', 'CRIT<br>LOG')}
+      <div class="big-title sm type-crimson">Главные перехваты года</div>
+      <div class="ticket-stack">
+        <div class="t-card"><div class="t-card-top"><span>Максим Казанцев</span><span class="t-tag">21× CRIT / BLK</span></div><div class="t-title">Абсолютный #1 по критам и блокерам релизов</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Дмитрий Борона</span><span class="t-tag lime">BLOCKER</span></div><div class="t-title">Поймал выброс из заказа при построении маршрута</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Роман Василык</span><span class="t-tag cyan">BLOCKER</span></div><div class="t-title">Остановил зависание Про при логине в рабочий парк</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Олег Бабич</span><span class="t-tag cobalt">CRITICAL</span></div><div class="t-title">Дожал фикс вложений в чате поддержки у смежников</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Денис Соловьёв</span><span class="t-tag">CRITICAL</span></div><div class="t-title">Поймал неразворачивание Про при автопринятии заказа</div></div>
+      </div>
+    `
+  },
+
+  /* ===================== 11. ГЕОГРАФИЯ ТРЕКЕРА: 76 ЭСКАЛАЦИЙ + 11 ОЧЕРЕДЕЙ! ===================== */
+  {
+    world: 'w-cobalt-blur', light: true, track: 'crown', amb: 'rgba(29,59,255,0.24)',
+    html: `
+      ${posterHead('КРОСС-КОМАНДНЫЙ ОХВАТ • ТРЕКЕР', '11<br>TEAMS')}
+      <div class="big-title sm type-cobalt">Всюду свои люди</div>
+      <div class="split-stats">
+        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c"><div class="split-v" data-count="76">76</div><div class="split-l">эскалаций смежникам</div></div>
+        <div class="split-box"><div class="split-v" style="color:#1d3bff">11</div><div class="split-l">разных очередей (#1 Дима Б.)</div></div>
+      </div>
+      <div class="q-chips">
+        <span class="q-chip">Такси</span><span class="q-chip">Еда</span><span class="q-chip">Яндекс Байки</span><span class="q-chip">Поддержка</span><span class="q-chip">Фотоконтроль</span><span class="q-chip">Безопасность</span><span class="q-chip">Платформа Про</span>
+      </div>
+      <p class="lead" style="font-size:12.5px;opacity:0.8;margin-top:4px">
+        Лидер по числу эскалаций — <b>Максим (38)</b> и <b>Дима Б. (17)</b>. По числу разных команд Яндекса, куда удалось достучаться — <b>Дима Б. (11)</b>, <b>Максим (7)</b>, <b>Денис (6)</b>.
+      </p>
+      <button class="drill-btn dark nd-target interactive" data-sheet="tracker_queues"><span class="drill-dot"></span>Топ очередей и «Не воспроизводится» →</button>
+    `
+  },
+
+  /* ===================== 12. 1 СООБЩЕНИЕ В ВЫХОДНЫЕ (ОК!) ===================== */
+  {
+    world: 'w-vortex', fx: 'vortex', track: 'daylight', amb: 'rgba(255,255,255,0.08)',
+    html: `
+      ${posterHead('ДРАМА ГОДА • ВЫХОДНЫЕ', 'SAT /<br>SUN')}
+      <div style="margin:auto 0;text-align:center">
+        <p class="lead" style="margin:0 auto 10px;opacity:0.78">
+          Среди 10 711 сообщений в Телемосте за субботы и воскресенья команда написала ровно...
+        </p>
+        <div class="giant-num xl type-prism" style="font-size:152px;margin:8px 0">1</div>
+        <div class="serif-title" style="font-size:32px;color:#f4f3ee">одно сообщение.</div>
+        <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;opacity:0.5;margin-top:14px">ТАПНИ СПРАВА, ЧТОБЫ УВИДЕТЬ КАКОЕ →</p>
+      </div>
+    `
+  },
+
+  /* ===================== 13. ЗДРАВСТВУЙТЕ (ОК!) ===================== */
+  {
+    world: 'w-chat', track: 'daylight', amb: 'rgba(183,255,0,0.12)',
+    html: `
+      <div class="chat-hdr">
+        <div class="chat-ava" style="background:#b7ff00;color:#060708">QA</div>
+        <div><div style="font-weight:700;font-size:14px">QA Лавка • Телемост</div><div style="font-size:11px;opacity:0.55">Суббота, 28 марта 2026</div></div>
+      </div>
+      <div style="margin:auto 0">
+        <div class="chat-stream">
+          <div class="msg own" style="font-size:18px;padding:14px 18px;background:#b7ff00;color:#060708">
+            <div class="msg-who" style="color:rgba(6,7,8,0.68)"><span>Дмитрий Борона</span><span class="msg-time">05:41 МСК</span></div>
+            Здравствуйте
+          </div>
+        </div>
+        <div style="margin-top:28px;border-top:1px solid rgba(255,255,255,0.14);padding-top:16px">
+          <div class="big-title sm" style="color:#b7ff00">И всё. Тишина до понедельника.</div>
+          <p class="lead" style="font-size:13.5px;opacity:0.78">
+            99.99% сообщений — строго в будни. Официально самый здоровый work-life balance во всём Яндексе.
+          </p>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===================== 14. УГАДАЙКА #2 (ОК!) ===================== */
+  {
+    world: 'w-chaos', track: 'night', amb: 'rgba(183,255,0,0.2)',
+    html: `
+      ${posterHead('ИНТЕРАКТИВ • УГАДАЙКА #2', '04:11<br>МСК')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">29 мая, 04:11 утра. Кто написал:</div>
+        <div style="background:#b7ff00;color:#060708;padding:13px 15px;border-radius:10px;font-size:15px;font-weight:700;margin:8px 0">
+          «Токен в 3 ночи — это как игра на опережение?)»
+        </div>
+        <div class="nd-badge"><span></span>НАЖМИ, ЧТОБЫ УГАДАТЬ АВТОРА</div>
+        <div class="quiz-opts interactive nd-zone" data-quiz="q2">
+          <button class="quiz-btn nd-target" data-ok="0"><span>Олег Бабич</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="1"><span>Роман Василык</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="0"><span>Дмитрий Прокудин</span><span>→</span></button>
+        </div>
+        <div class="quiz-reveal" id="rev-q2">
+          <b>Это Роман Василык!</b> Поймал Максима с поличным в 4 утра — дальше легендарное продолжение диалога!
+          <div class="quiz-next-hint">Тапни, чтобы открыть диалог →</div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===================== 15. НОЧНАЯ СМЕНА 04:11 (ДОБАВИЛИ ЖИВОЙ КОНТЕКСТ!) ===================== */
+  {
+    world: 'w-chat', track: 'night', amb: 'rgba(44,245,255,0.16)',
+    html: `
+      <div class="chat-hdr">
+        <div class="chat-ava" style="background:#2cf5ff;color:#060708">04</div>
+        <div><div style="font-weight:700;font-size:14px">Ночная смена • 29 мая</div><div style="font-size:11px;opacity:0.55">Самый ранний диалог 2026 года</div></div>
+      </div>
+      <div class="chat-context">
+        29 мая в 4 утра МСК Максим скинул в чат рабочий токен — а Роман неожиданно оказался онлайн и решил выяснить, спит ли Макс вообще дома:
+      </div>
+      <div class="chat-stream" style="margin:auto 0">
+        <div class="msg">
+          <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:11</span></div>
+          Токен в 3 ночи — это как игра на опережение?)
+        </div>
+        <div class="msg">
+          <div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">04:13</span></div>
+          )) Спи давай)<br>это у вас 3 ночи, скинул как получил)
+        </div>
+        <div class="msg">
+          <div class="msg-who"><span>Роман Василык</span><span class="msg-time">04:16</span></div>
+          А ты в офисе спишь?
+        </div>
+        <div class="msg highlight" style="background:#b7ff00;color:#060708">
+          <div class="msg-who"><span>Максим Казанцев</span><span class="msg-time">04:21</span></div>
+          Дома пытаюсь)
+        </div>
+      </div>
+    `
+  },
+
+  /* ===================== 16. КАК ЖИЛА КОМАНДА (ПЕРЕДЕЛАЛИ СМЫСЛ И КОНТЕКСТ!) ===================== */
+  {
+    world: 'w-vitrium', light: true, track: 'deadagain', amb: 'rgba(29,59,255,0.18)',
+    html: `
+      ${posterHead('ПУЛЬС ГОДА • КОГДА МЫ ГОРЕЛИ', '×2<br>ОСЕНЬ')}
+      <div class="big-title sm">Как жила команда в 2026</div>
+      <p class="lead" style="font-size:12px;opacity:0.78;margin-bottom:6px">
+        Два графика из реального чата: видно священный обед в 13:00 и момент, когда осенью нагрузка выросла вдвое.
+      </p>
+      <div class="chart-block" style="margin:6px 0 10px">
+        <div class="chart-cap"><span>ПО ЧАСАМ ДНЯ (МСК)</span><span style="color:#e0181f">ОБЕДНЫЙ ПРОВАЛ 13–14</span></div>
+        <div class="vbars" id="chartHours" style="height:88px"></div>
+      </div>
+      <div class="chart-block" style="margin:6px 0 10px">
+        <div class="chart-cap"><span>ПО МЕСЯЦАМ (2026)</span><span style="color:#e0181f">ОКТ–НОЯ: 4 391 СМС!</span></div>
+        <div class="vbars" id="chartMonths" style="height:88px"></div>
+      </div>
+      <button class="drill-btn dark nd-target interactive" data-sheet="morning_night"><span class="drill-dot"></span>Кто открывал и закрывал день →</button>
+    `
+  },
+
+  /* ===================== 17. 12 НОЯБРЯ • 329 (КАЙФ!) ===================== */
+  {
+    world: 'w-crimson-poster', track: 'giveitall', amb: 'rgba(224,24,31,0.38)',
+    html: `
+      ${posterHead('ЭКСТРЕННЫЙ ВЫПУСК • ЧЕТВЕРГ', '12 11<br>2026')}
+      <div style="margin:auto 0">
+        <div class="big-title xl type-crimson">12 НОЯБРЯ</div>
+        <div class="giant-num xl type-prism" data-count="329">329</div>
+        <div class="tech-spec"><span>СООБЩЕНИЙ ЗА ОДИН ДЕНЬ • РЕКОРД</span>${OSC_SVG}</div>
+        <p class="lead" style="font-size:13.5px;opacity:0.92;margin-top:8px">
+          Легли тестовые сборки, все ушли регрессить на прод, бета качалась 26 минут, а в поддержке завелся ANR.
+        </p>
+      </div>
+    `
+  },
+
+  /* ===================== 18. ХРОНИКА 12 НОЯБРЯ (ДОБАВИЛИ КОНТЕКСТ!) ===================== */
+  {
+    world: 'w-chat', track: 'giveitall', amb: 'rgba(224,24,31,0.24)',
+    html: `
+      <div class="chat-hdr">
+        <div class="chat-ava" style="background:#e0181f;color:#fff">12</div>
+        <div><div style="font-weight:700;font-size:14px">Хроника 12 ноября</div><div style="font-size:11px;opacity:0.55">329 сообщений за день • реальный чат</div></div>
+      </div>
+      <div class="chat-context" style="border-left-color:#e0181f">
+        Утро самого горячего дня года: в 9:15 легли тестовые сборки, команда пошла регрессить прямо на прод, а в поддержке вылез ANR:
+      </div>
+      <div class="chat-stream">
+        <div class="msg"><div class="msg-who"><span>Олег Бабич</span><span class="msg-time">09:18</span></div>а кинь плиз апк тестинга беты... снова на проде сидеть получается?</div>
+        <div class="msg"><div class="msg-who" style="color:#ff8a65"><span>Дмитрий Прокудин</span><span class="msg-time">09:30</span></div>а там тестовые сборки легли походу</div>
+        <div class="msg own" style="background:#b7ff00;color:#060708"><div class="msg-who"><span>Дмитрий Борона</span><span class="msg-time">09:42</span></div>повзаимодействуйте с чатом поддержки, у меня аппка зависает (ANR)</div>
+        <div class="msg"><div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">10:01</span></div>чарлик наготове держи чтоб записать. Кто поймает — обязательно говорим</div>
+        <div class="msg highlight" style="background:#e0181f;color:#fff"><div class="msg-who" style="color:rgba(255,255,255,0.75)"><span>Денис Соловьёв</span><span class="msg-time">10:33</span></div>попробовал, не крашнуло (но у меня и чат не загрузился)</div>
+      </div>
+    `
+  },
+
+  /* ===================== 19. ЗОЛОТЫЕ ДУЭТЫ (РАДУЖНЫЙ ФОН + ПАРНЫЕ КАРТОЧКИ ВМЕСТО СПИСКА!) ===================== */
+  {
+    world: 'w-rainbow', fx: 'rainbow', track: 'batidao', amb: 'rgba(227,28,88,0.28)',
+    html: `
+      ${posterHead('ХИМИЯ КОМАНДЫ • ДИАЛОГИ < 3 МИН', 'TOP<br>DUOS')}
+      <div class="big-title sm type-prism">Золотые дуэты чата</div>
+      <div class="duo-stack">
+        <div class="duo-card top"><div class="duo-pair">Максим ⇄ Олег<small>Главный тандем года</small></div><div class="duo-num">868</div></div>
+        <div class="duo-card"><div class="duo-pair">Дима П. ⇄ Максим<small>Релизы и багхантинг</small></div><div class="duo-num" style="color:#fff">582</div></div>
+        <div class="duo-card"><div class="duo-pair">Денис ⇄ Максим<small>Заказы и регресс</small></div><div class="duo-num" style="color:#fff">564</div></div>
+        <div class="duo-card"><div class="duo-pair">Дима Б. ⇄ Олег<small>Дежурства и дебаг</small></div><div class="duo-num" style="color:#fff">542</div></div>
+        <div class="duo-card"><div class="duo-pair">Денис ⇄ Олег<small>Смены и смоуки</small></div><div class="duo-num" style="color:#fff">433</div></div>
+      </div>
+      <button class="drill-btn loud nd-target interactive" data-sheet="helpers_thanks"><span class="drill-dot"></span>Топ-6: Решалы на «?» и «Спасибо» →</button>
+    `
+  },
+
+  /* ===================== 20. ТОП-6 ЧАТА (ДОБАВИЛИ ЯСНЫЙ КОНТЕКСТ В КАЖДУЮ ВКЛАДКУ!) ===================== */
+  {
+    world: 'w-chaos', track: 'amok', amb: 'rgba(183,255,0,0.22)',
+    html: `
+      ${posterHead('ТЕЛЕМОСТ 2026 • ПОЛНЫЙ ЗАЧЁТ', 'TOP<br>06')}
+      <div class="big-title sm">Рейтинги нашего чата</div>
+      <p class="lead" style="font-size:12px;color:rgba(244,243,238,0.72);margin-bottom:6px">Кто писал чаще, смешил команду, отвечал на вопросы и кидал больше всех ссылок:</p>
+      <div class="top-tabs interactive" data-top-group="chat-top">
+        <button class="top-tab nd-target active" data-tab="t-msgs">Сообщения</button>
+        <button class="top-tab nd-target" data-tab="t-laugh">Смех</button>
+        <button class="top-tab nd-target" data-tab="t-help">Решалы «?»</button>
+        <button class="top-tab nd-target" data-tab="t-links">Ссылки</button>
+      </div>
+      <div class="top-panel active" id="t-msgs">
+        ${renderInlineTop([['Максим', 2535, '23.7%'], ['Олег', 2236, '20.9%'], ['Дима Б.', 1872, '17.5%'], ['Дима П.', 1764, '16.5%'], ['Денис', 1678, '15.7%'], ['Роман', 582, '5.4%']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-laugh">
+        ${renderInlineTop([['Олег', 120, '«хаха / ору»'], ['Дима Б.', 26, ''], ['Денис', 21, ''], ['Максим', 15, ''], ['Роман', 15, ''], ['Дима П.', 13, '']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-help">
+        ${renderInlineTop([['Дима П.', 266, '37 «спасибо»'], ['Максим', 247, '19 «спасибо»'], ['Олег', 238, '25 «спасибо»'], ['Денис', 205, '21 «спасибо»'], ['Дима Б.', 202, '25 «спасибо»'], ['Роман', 68, '11 «спасибо»']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-links">
+        ${renderInlineTop([['Максим', 173, '1 024 реплая'], ['Дима Б.', 151, '458 реплаев'], ['Денис', 127, '245 реплаев'], ['Дима П.', 51, '240 реплаев'], ['Олег', 27, '634 реплая'], ['Роман', 18, '109 реплаев']], 'accent-yellow')}
+      </div>
+    `
+  },
+
+  /* ===================== 21. ЖАВОРОНКИ VS ВЕЧЕРНИЕ СТРАЖИ (ОК!) ===================== */
+  {
+    world: 'w-cobalt-blur', light: true, track: 'amok', amb: 'rgba(29,59,255,0.22)',
+    html: `
+      ${posterHead('ИНТЕРАКТИВНЫЕ ТОПЫ • РЕЖИМ ДНЯ', 'AM /<br>PM')}
+      <div class="big-title sm type-cobalt">Жаворонки vs Вечерние стражи</div>
+      <div class="nd-badge dark"><span></span>ПЕРЕКЛЮЧИ УТРО И ВЕЧЕР</div>
+      <div class="top-tabs interactive" data-top-group="day-top">
+        <button class="top-tab nd-target active" data-tab="t-morn">Утро (первый в чате)</button>
+        <button class="top-tab nd-target" data-tab="t-eve">Вечер (последний)</button>
+      </div>
+      <div class="top-panel active" id="t-morn">
+        ${renderInlineTop([['Максим', 74, 'почти каждый 2-й день'], ['Дима Б.', 45, ''], ['Олег', 16, ''], ['Денис', 13, ''], ['Дима П.', 11, ''], ['Роман', 3, '']], 'accent-cobalt')}
+      </div>
+      <div class="top-panel" id="t-eve">
+        ${renderInlineTop([['Олег', 36, '#1 страж вечера'], ['Дима Б.', 35, 'в шаге от #1'], ['Дима П.', 31, ''], ['Денис', 27, ''], ['Максим', 24, ''], ['Роман', 9, '']], 'accent-cobalt')}
+      </div>
+      <p class="lead" style="font-size:12px;opacity:0.74;margin-top:auto">
+        Максим открывает смену, Олег и Дима Б. закрывают свет в чате.
+      </p>
+    `
+  },
+
+  /* ===================== 22. СЛОВАРЬ ГОДА (ОК!) ===================== */
+  {
+    world: 'w-chaos', track: 'stagefull', amb: 'rgba(183,255,0,0.24)',
+    html: `
+      ${posterHead('СЛОВАРЬ ГОДА • ИНТЕРАКТИВНЫЙ ТОП-6', 'LEX<br>026')}
+      <div class="big-title">О чём мы говорили</div>
+      <div class="nd-badge"><span></span>ТАПНИ НА ЛЮБОЕ СЛОВО — УВИДИШЬ ТОП-6</div>
+      <div class="word-wall interactive">
+        <button class="ww-tag btn nd-target solid" data-word="заказ">заказ <small>419</small></button>
+        <button class="ww-tag btn nd-target" data-word="прод">прод <small>197</small></button>
+        <button class="ww-tag btn nd-target" data-word="курьер / кура">курьер / кура <small>180</small></button>
+        <button class="ww-tag btn nd-target" data-word="лавка / склад">лавка / склад <small>163</small></button>
+        <button class="ww-tag btn nd-target solid" data-word="дьют">дьют <small>139</small></button>
+        <button class="ww-tag btn nd-target" data-word="слот / смена">слот / смена <small>136</small></button>
+        <button class="ww-tag btn nd-target" data-word="500 / упал">500 / упал <small>126</small></button>
+        <button class="ww-tag btn nd-target" data-word="тестинг">тестинг <small>106</small></button>
+        <button class="ww-tag btn nd-target solid" data-word="ИИ / MCP / агент">ИИ / MCP / агент <small>96</small></button>
+        <button class="ww-tag btn nd-target" data-word="аллюр / автотест">аллюр / автотест <small>70</small></button>
+      </div>
+      <p class="lead" style="font-size:12.5px;color:rgba(244,243,238,0.82);margin-top:auto">
+        Главный тренд осени — <b style="color:#b7ff00">ИИ, MCP и агенты (96)</b>. Тапни на слово выше, чтобы увидеть кто писал его чаще всех.
+      </p>
+    `
+  },
+
+  /* ===================== 23. ЗАЛ СЛАВЫ (ДОБАВИЛИ КОНТЕКСТ + КАРТОЧКИ ЦИТАТ!) ===================== */
+  {
+    world: 'w-vitrium', light: true, track: 'young', amb: 'rgba(224,24,31,0.16)',
+    html: `
+      ${posterHead('ЗАЛ СЛАВЫ • РЕАКЦИИ КОМАНДЫ', 'HALL<br>FAME')}
+      <div class="big-title sm">Самые залайканные фразы года</div>
+      <p class="lead" style="font-size:12px;opacity:0.74;margin-bottom:4px">Реальные сообщения из Телемоста, собравшие больше всего реакций коллег:</p>
+      <div class="quote-cards">
+        <div class="q-card"><div class="q-text">«а такую причину можно написать в задачу почему я не могу ее делать?)))»</div><div class="q-meta"><span>Олег Бабич • 09.11</span><strong>♥ 5</strong></div></div>
+        <div class="q-card"><div class="q-text">«смотрю, круто инструкция есть. а это оказывается моя»</div><div class="q-meta"><span>Дмитрий Борона • 14.10</span><strong>♥ 4</strong></div></div>
+        <div class="q-card"><div class="q-text">«на тикет посмотрел вроде ок — протестировано»</div><div class="q-meta"><span>Дмитрий Прокудин • 23.10</span><strong>♥ 4</strong></div></div>
+        <div class="q-card"><div class="q-text">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div><div class="q-meta"><span>Роман Василык • 12.11</span><strong>♥ 4</strong></div></div>
+        <div class="q-card"><div class="q-text">«бюджетной иишкой подрабатываю»</div><div class="q-meta"><span>Денис Соловьёв • 28.09</span><strong>♥ 3</strong></div></div>
+      </div>
+    `
+  },
+
+  /* ===================== 24. NEW! КУНСТКАМЕРА БАГОВ 2026 (ТРЕКЕР) ===================== */
+  {
+    world: 'w-moire', fx: 'moire', track: 'stagefull', amb: 'rgba(44,245,255,0.2)',
+    html: `
+      ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕАЛЬНЫЕ НАХОДКИ', 'BUG<br>ZOO')}
+      <div class="big-title sm type-prism">Кунсткамера багов 2026</div>
+      <div class="ticket-stack">
+        <div class="t-card"><div class="t-card-top"><span>Дмитрий Прокудин</span><span class="t-tag">ФОТОКОНТРОЛЬ</span></div><div class="t-title">Фото термосумки отправляется в ФК Селфи</div><div class="t-sub">Курьер фоткает сумку, а Про принимает её за лицо</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Денис Соловьёв</span><span class="t-tag lime">ЛИЧНЫЙ ТИКЕТ</span></div><div class="t-title">«погружение в ии» и пропавшая модалка «Вы точно отдали заказ?»</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Дмитрий Борона</span><span class="t-tag cyan">2× INVALID</span></div><div class="t-title">Два тестовых тикета «probe» + скидка на байк откатилась с 1 ₽ на 3 891 ₽</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Роман Василык</span><span class="t-tag cobalt">PIXEL HUNT</span></div><div class="t-title">Просвет карты под шторкой после нажатия на иконку Wi-Fi (iOS)</div></div>
+        <div class="t-card"><div class="t-card-top"><span>Олег Бабич</span><span class="t-tag">ЭМУЛЯТОР</span></div><div class="t-title">На эмуляторном складе заказ за наличку зависает в ожидании платежа</div></div>
+      </div>
+    `
+  },
+
+  /* ===================== 25. NEW! СПИДРАН VS ВЫДЕРЖКА ГОДА (ТРЕКЕР) ===================== */
+  {
+    world: 'w-vitrium', light: true, track: 'young', amb: 'rgba(183,255,0,0.2)',
+    html: `
+      ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕКОРДЫ СКОРОСТИ', 'MIN /<br>DAYS')}
+      <div class="big-title sm">Спидран vs Выдержка года</div>
+      <div class="nd-badge dark"><span></span>ПЕРЕКЛЮЧИ: САМЫЕ БЫСТРЫЕ И САМЫЕ ДОЛГИЕ ТИКЕТЫ</div>
+      <div class="top-tabs interactive" data-top-group="speed-top">
+        <button class="top-tab nd-target active" data-tab="t-fast">⚡ Спидран (мин)</button>
+        <button class="top-tab nd-target" data-tab="t-long">🍷 Выдержка (дни)</button>
+      </div>
+      <div class="top-panel active" id="t-fast">
+        <div class="ticket-stack">
+          <div class="t-card"><div class="t-card-top"><span>01 Олег Бабич</span><span class="t-tag lime">19.9 МИН</span></div><div class="t-title">Миграция навигации Shifts Eats на yx_navigation</div></div>
+          <div class="t-card"><div class="t-card-top"><span>02 Роман Василык</span><span class="t-tag cyan">23.2 МИН</span></div><div class="t-title">Ретест по модульному балансу на версии 13.69</div></div>
+          <div class="t-card"><div class="t-card-top"><span>03 Дмитрий Борона</span><span class="t-tag cobalt">58.1 МИН</span></div><div class="t-title">Серый экран при открытии фото профиля курьера</div></div>
+          <div class="t-card"><div class="t-card-top"><span>04 Максим Казанцев</span><span class="t-tag">63.6 МИН</span></div><div class="t-title">Восстановление компиляции iOS test setup</div></div>
+        </div>
+      </div>
+      <div class="top-panel" id="t-long">
+        <div class="ticket-stack">
+          <div class="t-card"><div class="t-card-top"><span>01 Дмитрий Борона</span><span class="t-tag">158 ДНЕЙ</span></div><div class="t-title">В «Деньгах» не обновляется локализация после смены языка</div></div>
+          <div class="t-card"><div class="t-card-top"><span>02 Дмитрий Прокудин</span><span class="t-tag cobalt">91 ДЕНЬ</span></div><div class="t-title">Протестировать интеграцию с пакетами</div></div>
+          <div class="t-card"><div class="t-card-top"><span>03 Олег Бабич</span><span class="t-tag lime">81 ДЕНЬ</span></div><div class="t-title">Написать ТК на смены в кладанах (вечная классика QA!)</div></div>
+          <div class="t-card"><div class="t-card-top"><span>04 Денис Соловьёв</span><span class="t-tag cyan">71 ДЕНЬ</span></div><div class="t-title">Отказ от старой вёрстки yx_ui_constructor</div></div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===================== 26. NEW! ЧАСЫ ПИК В ТРЕКЕРЕ (КТО КОГДА ЗАВОДИТ ТИКЕТЫ!) ===================== */
+  {
+    world: 'w-chaos', track: 'amok', amb: 'rgba(183,255,0,0.22)',
+    html: `
+      ${posterHead('ЯНДЕКС.ТРЕКЕР • БИОРИТМЫ СОЗДАНИЯ', '06:00<br>18:00')}
+      <div class="big-title sm">Во сколько мы заводим тикеты</div>
+      <div class="clock-list">
+        <div class="clock-row" style="border-color:#b7ff00"><div class="clock-time" style="color:#b7ff00">06:00</div><div class="clock-info">Максим Казанцев<small>Пик в 6 утра МСК (16 тикетов), рекорд — 04:00!</small></div></div>
+        <div class="clock-row"><div class="clock-time">08:00</div><div class="clock-info">Дмитрий Борона<small>Утренний и вечерний пики (08:00 и 16:00), рекорд — 23:00</small></div></div>
+        <div class="clock-row"><div class="clock-time">12:00</div><div class="clock-info">Дмитрий Прокудин<small>27 тикетов ровно в полдень — главный обеденный охотник</small></div></div>
+        <div class="clock-row"><div class="clock-time">12–16</div><div class="clock-info">Олег Бабич<small>Стабильно в рабочие часы, ни одного ночного тикета</small></div></div>
+        <div class="clock-row"><div class="clock-time">17:00</div><div class="clock-info">Денис Соловьёв & Роман (18:00)<small>Приносят финальные баги ровно под закрытие дня</small></div></div>
+      </div>
+      <button class="drill-btn nd-target interactive" data-sheet="tracker_queues"><span class="drill-dot"></span>Кто чаще ловил «Не воспроизводится» →</button>
+    `
+  },
+
+  /* ===================== 27. АКТ III: 6 ГЕРОЕВ (ТИПОГРАФИЧЕСКАЯ СЕТКА БЕЗ НЕЙРОСЛОПА!) ===================== */
+  {
+    world: 'w-rainbow', fx: 'rainbow', track: 'parallel', amb: 'rgba(183,255,0,0.2)',
+    html: `
+      ${posterHead('АКТ III • ИМЕННЫЕ РАЗДЕЛЫ', '01 —<br>06')}
+      <div class="big-title sm type-prism">Теперь про каждого из шести</div>
+      <div class="nd-badge"><span></span>ТАПНИ НА ЛЮБОГО ИЛИ ЛИСТАЙ ДАЛЬШЕ</div>
+      ${renderHeroGrid('data-jump-arc')}
+    `
+  },
+
+  /* ===================== АКТ III: 6 ГЕРОЕВ × 3 СЛАЙДА (28–45) ===================== */
+
+  /* --- 1. МАКСИМ КАЗАНЦЕВ (28–30) --- */
+  {
+    world: 'w-chaos', track: 'domino', amb: 'rgba(183,255,0,0.28)',
+    html: `
+      ${posterHead('01 / 06 • МАКСИМ КАЗАНЦЕВ', '06:00<br>МСК')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">С него начинается рабочий день команды</div>
+        <div class="giant-num xl type-vapor" style="margin:2px 0" data-count="476">476</div>
+        <div class="tech-spec"><span>ЗАКРЫТЫХ ЗАДАЧ • 615 СОЗДАНО • 21 КРИТ</span>${OSC_SVG}</div>
+        <p class="lead" style="color:rgba(244,243,238,0.88);margin-top:8px">
+          #1 по закрытым задачам, #1 по сообщениям (2 535), 74 утра первым в чате и пик создания тикетов в <b style="color:#b7ff00">6 утра МСК</b>.
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-vitrium', light: true, track: 'domino', amb: 'rgba(255,204,0,0.22)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • МАКСИМ КАЗАНЦЕВ', '01 /<br>06')}
+      <div class="big-title sm">Что Максим тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Перевод CI Лавки на full_mock, Autoheal и AI-агенты</div><div class="hs-sub">Плюс личное закрытие 71 дьюта (#1) и 38 эскалаций (#1)</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">63.6 мин</div><div class="hs-sub">Починка iOS test setup</div></div>
+          <div class="hs-box"><div class="hs-k">Проходимость</div><div class="hs-v" style="color:#e0181f">95%+ в фикс</div><div class="hs-sub">Всего 1 won'tFix за год</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Момент года</div><div class="hs-v">«Я буквально не могу курсором двигать)) мешаю агенту»</div><div class="hs-sub">А ещё монолог из 10 сообщений за 6 минут 18 мая</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.maks.world, fx: HERO_CARDS.maks.fx, light: HERO_CARDS.maks.light, track: 'domino', amb: 'rgba(183,255,0,0.28)', html: renderHeroCard(HERO_CARDS.maks) },
+
+  /* --- 2. ОЛЕГ БАБИЧ (31–33) --- */
+  {
+    world: 'w-cobalt-blur', light: true, track: 'rush', amb: 'rgba(29,59,255,0.32)',
+    html: `
+      ${posterHead('02 / 06 • ОЛЕГ БАБИЧ', '18<br>SEC')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">Молниеносная реакция команды</div>
+        <div class="giant-num xl type-cobalt" style="margin:2px 0">18<span style="font-size:58px">СЕК</span></div>
+        <div class="tech-spec"><span>МЕДИАНА ОТВЕТА • 1 157 ОТВЕТОВ &lt; 1 МИН</span>${OSC_SVG}</div>
+        <p class="lead" style="margin-top:8px">
+          Пока остальные только открывают тред, Олег уже проверил конфиги на тесте и проде — и успел закрыть задачу за <b>19.9 минуты</b> (#1 спидран года!).
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-moire', fx: 'moire', track: 'rush', amb: 'rgba(56,189,248,0.22)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ОЛЕГ БАБИЧ', '02 /<br>06')}
+      <div class="big-title sm type-prism">Что Олег тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Слоты и навигация, BNGScaffold, командные цели и 11 смоуков прода (#1)</div><div class="hs-sub">Плюс 146 закрытых задач (#2) и 6 недель дежурств</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Спидран (#1!)</div><div class="hs-v" style="color:#b7ff00">19.9 мин</div><div class="hs-sub">Миграция Shifts Eats</div></div>
+          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#ffce4a">81 день</div><div class="hs-sub">«Написать ТК на смены»</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Фирменный стиль</div><div class="hs-v">90% всех «пупупу», 100% «ваще», 114 «хаха/ору» (#1) и 36 закрытых вечеров</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.oleg.world, fx: HERO_CARDS.oleg.fx, light: HERO_CARDS.oleg.light, track: 'rush', amb: 'rgba(29,59,255,0.28)', html: renderHeroCard(HERO_CARDS.oleg) },
+
+  /* --- 3. ДМИТРИЙ БОРОНА (34–36) — HALFTONE WAVE + БУНКЕР БУТС --- */
+  {
+    world: 'w-halftone', fx: 'halftone', track: 'bunker', amb: 'rgba(232,52,20,0.42)',
+    html: `
+      ${posterHead('03 / 06 • ДМИТРИЙ БОРОНА', '67×<br>PLAY')}
+      <div style="margin:auto 0;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:#ffce4a;margin-bottom:4px">FTSHSM • ТРЕК ГОДА</div>
+        <div class="big-title xl type-prism" style="margin-bottom:2px">БУНКЕР БУТС</div>
+        <div class="giant-num xl type-crimson" style="margin:2px 0">7<span style="font-size:48px">НЕД</span></div>
+        <div class="tech-spec"><span>#1 ПО ДЕЖУРСТВАМ • 11 ОЧЕРЕДЕЙ ЯНДЕКСА</span>${OSC_SVG}</div>
+        <p class="lead" style="margin:6px auto 0;font-size:13px;opacity:0.92">
+          <b>145 дней в чате (#1)</b>, <b>40 лично закрытых дьютов (#2)</b>, <b>77 разборов Charles/ADB</b> и рекорд выдержки Трекера — <b>158 дней</b>.
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-vitrium', light: true, track: 'bunker', amb: 'rgba(0,229,153,0.24)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДМИТРИЙ БОРОНА', '03 /<br>06')}
+      <div class="big-title sm">Что Дима Б. тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Рефералка 2.0, Яндекс Байки, Мессенджер/Поддержка, Полка UIConstructor</div><div class="hs-sub">Пробрался в 11 разных очередей Яндекса (#1) и сдал 35 видео-пруфов</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">58.1 мин</div><div class="hs-sub">Серый экран фото профиля</div></div>
+          <div class="hs-box"><div class="hs-k">Выдержка (#1!)</div><div class="hs-v" style="color:#e0181f">158 дней</div><div class="hs-sub">Локализация «Денег»</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">2 тестовых тикета «probe» (invalid) + «Смотрю, круто инструкция есть — а это моя»</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.dimab.world, fx: HERO_CARDS.dimab.fx, light: HERO_CARDS.dimab.light, track: 'bunker', amb: 'rgba(232,52,20,0.36)', html: renderHeroCard(HERO_CARDS.dimab) },
+
+  /* --- 4. ДМИТРИЙ ПРОКУДИН (37–39) --- */
+  {
+    world: 'w-crimson-poster', track: 'actor', amb: 'rgba(224,24,31,0.36)',
+    html: `
+      ${posterHead('04 / 06 • ДМИТРИЙ ПРОКУДИН', '12:00<br>МСК')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">Главный охотник на баги 2026</div>
+        <div class="giant-num xl type-prism" style="margin:2px 0" data-count="60">60</div>
+        <div class="tech-spec"><span>ДЬЮТОВ ПОЙМАНО (#1) • 266 ОТВЕТОВ (#1)</span>${OSC_SVG}</div>
+        <p class="lead" style="margin-top:8px;opacity:0.92">
+          Плюс <b>37 «спасибо» от коллег (#1)</b>, <b>109 закрытых задач</b>, <b>10 смоуков</b> и абсолютный лаконизм — в среднем 26.7 символа на сообщение.
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-paper', light: true, track: 'actor', amb: 'rgba(255,90,54,0.22)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДМИТРИЙ ПРОКУДИН', '04 /<br>06')}
+      <div class="big-title sm">Что Дима П. тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">ProQc / Камера, КИС АРТ (Дептранс), доверительная выдача и дока по MCP</div><div class="hs-sub">Пик создания тикетов — ровно 12:00 МСК (27 штук в полдень!)</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Спидран</div><div class="hs-v" style="color:#1d3bff">86.6 мин</div><div class="hs-sub">Юридический раздел</div></div>
+          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#e0181f">91 день</div><div class="hs-sub">Интеграция с пакетами</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">«Фото термосумки отправляется в ФК Селфи» и «Пасхалка на карте аренды»</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.dimap.world, fx: HERO_CARDS.dimap.fx, light: HERO_CARDS.dimap.light, track: 'actor', amb: 'rgba(224,24,31,0.34)', html: renderHeroCard(HERO_CARDS.dimap) },
+
+  /* --- 5. ДЕНИС СОЛОВЬЁВ (40–42) --- */
+  {
+    world: 'w-moire', fx: 'moire', track: 'propionate', amb: 'rgba(44,245,255,0.24)',
+    html: `
+      ${posterHead('05 / 06 • ДЕНИС СОЛОВЬЁВ', '17:00<br>МСК')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">Энциклопедия заказов и WMS</div>
+        <div class="giant-num xl type-prism" style="margin:2px 0" data-count="316">316</div>
+        <div class="tech-spec"><span>ТРЕДОВ ПО WMS И ЗАКАЗАМ (#1)</span>${OSC_SVG}</div>
+        <p class="lead" style="margin-top:8px;opacity:0.9">
+          159 по дарксторам + 157 по заказам/слотам, <b>461 тикет на радаре (#2)</b>, <b>56 дьютов (#2)</b> и 6 недель дежурств.
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-vitrium', light: true, track: 'propionate', amb: 'rgba(251,146,60,0.24)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • ДЕНИС СОЛОВЬЁВ', '05 /<br>06')}
+      <div class="big-title sm">Что Денис тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Слотовые бонусы, QC-пуши, EdgeToEdge, фильтрация диплинков и лидерборды</div><div class="hs-sub">116 закрытых задач (#3), 144 дня в чате (#2) и крит автопринятия</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Выдержка</div><div class="hs-v" style="color:#1d3bff">71 день</div><div class="hs-sub">Отказ от старой вёрстки</div></div>
+          <div class="hs-box"><div class="hs-k">Резолюция года</div><div class="hs-v" style="color:#e0181f">6× Не воспр.</div><div class="hs-sub">«Само починилось)»</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Приколы из Трекера</div><div class="hs-v">Личный тикет «погружение в ии» и пропавшая модалка «Вы точно отдали заказ?»</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.denis.world, fx: HERO_CARDS.denis.fx, light: HERO_CARDS.denis.light, track: 'propionate', amb: 'rgba(44,245,255,0.26)', html: renderHeroCard(HERO_CARDS.denis) },
+
+  /* --- 6. РОМАН ВАСИЛЫК (43–45) --- */
+  {
+    world: 'w-chaos', track: 'invisible', amb: 'rgba(183,255,0,0.3)',
+    html: `
+      ${posterHead('06 / 06 • РОМАН ВАСИЛЫК', '18:00<br>МСК')}
+      <div style="margin:auto 0">
+        <div class="big-title sm">Минимум шума. Максимум попаданий.</div>
+        <div class="giant-num xl type-vapor" style="margin:2px 0">18<span style="font-size:52px">/100</span></div>
+        <div class="tech-spec"><span>ЗАДАЧ НА 100 СМС • КПД ×3 (#1)</span>${OSC_SVG}</div>
+        <p class="lead" style="color:rgba(244,243,238,0.88);margin-top:8px">
+          Почти в <b style="color:#b7ff00">3 раза выше среднего по команде</b>: 105 QA-задач, 21 дьют, спидран за 23.2 минуты и блокер логина.
+        </p>
+      </div>
+    `
+  },
+  {
+    world: 'w-vortex', fx: 'vortex', track: 'invisible', amb: 'rgba(183,255,0,0.2)',
+    html: `
+      ${posterHead('ТРЕКЕР И ПРОЕКТЫ • РОМАН ВАСИЛЫК', '06 /<br>06')}
+      <div class="big-title sm type-vapor">Что Роман тащил в 2026</div>
+      <div class="hero-story-grid">
+        <div class="hs-box"><div class="hs-k">Главные проекты года</div><div class="hs-v">Миграция UI на BNG, пошаговая навигация, заправки, соцпрофиль и «Оставить у двери»</div><div class="hs-sub">8.9 слов на сообщение — лучший сигнал/шум в команде</div></div>
+        <div class="hs-pair">
+          <div class="hs-box"><div class="hs-k">Спидран (#2!)</div><div class="hs-v" style="color:#b7ff00">23.2 мин</div><div class="hs-sub">Модульный баланс 13.69</div></div>
+          <div class="hs-box"><div class="hs-k">Pixel-Hunt</div><div class="hs-v" style="color:#2cf5ff">Wi-Fi просвет</div><div class="hs-sub">Поймал щель под шторкой</div></div>
+        </div>
+        <div class="hs-box"><div class="hs-k">Цитаты года (♥4)</div><div class="hs-v">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div></div>
+      </div>
+    `
+  },
+  { world: HERO_CARDS.roma.world, fx: HERO_CARDS.roma.fx, light: HERO_CARDS.roma.light, track: 'invisible', amb: 'rgba(183,255,0,0.26)', html: renderHeroCard(HERO_CARDS.roma) },
+
+  /* ===================== АКТ IV: ГРАНД-ФИНАЛ (46–47) ===================== */
+  {
+    world: 'w-vitrium', light: true, track: 'letithappen', amb: 'rgba(44,245,255,0.2)',
+    html: `
+      ${posterHead('КОМАНДА 2026 • ВСЁ В СБОРЕ', '06 /<br>06')}
+      <div class="big-title sm">6 человек, которые держали прод</div>
+      <div class="nd-badge dark"><span></span>ТАПНИ НА ЛЮБУЮ КАРТОЧКУ ДЛЯ PNG</div>
+      ${renderHeroGrid('data-jump-hero')}
+    `
+  },
+  {
+    world: 'w-rainbow', fx: 'rainbow', track: 'letithappen', amb: 'rgba(227,28,88,0.34)',
+    html: `
+      ${posterHead('2026 → 2027 • РАСПАКОВКА ЗАВЕРШЕНА', '26.12<br>END')}
+      <div style="margin:auto 0;text-align:center">
+        <div class="big-title xl type-prism">ЛЕГЕНДАРНЫЙ<br>ГОД, КОМАНДА!</div>
+        <p class="lead" style="margin:12px auto 22px;font-size:13.5px;opacity:0.9">
+          Пусть в 2027-м тестинг не падает, сборки качаются за 3 секунды, 500-ки обходят стороной, а агенты делают всю рутину за нас.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <button class="pill-cta interactive" id="btnShareAll">Скопировать тизер со ссылкой</button>
+          <button class="pill-cta ghost interactive" id="btnToHeroes">К коллекционным карточкам</button>
+          <button class="pill-cta ghost interactive" id="btnRestart">Смотреть с 1-го слайда</button>
+        </div>
+      </div>
+    `
+  }
+];
