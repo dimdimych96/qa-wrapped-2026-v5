@@ -859,43 +859,95 @@ const CanvasFX = (() => {
     }
   }
 
-  // 18. Boss Shockwave (Slide 10: fiery radial bursts + flying embers around the crown)
+  // 18. Boss Shockwave + Tilted Crown Orbit Sprite (Slide 10: -24deg orbit around the crown)
   function drawBossShock(bass) {
     g.clearRect(0, 0, W, H);
     const b = bass > 0.01 ? bass : 0.06;
-    const cx = W * 0.5, cy = H * 0.45;
-    // Bottom & top crimson stage rim glow
+    const cx = W * 0.5, cy = H * 0.49;
     const bot = g.createLinearGradient(0, H * 0.55, 0, H);
     bot.addColorStop(0, 'transparent');
     bot.addColorStop(1, `rgba(255,30,45,${0.18 + b * 0.42})`);
     g.fillStyle = bot;
     g.fillRect(0, H * 0.55, W, H * 0.45);
 
+    // Tilted 3D elliptical orbit matching the crown's drawn ring (-24 deg)
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(0.39); // ~ +22 deg matching the crown's jagged ring
+    const rx = 148 + b * 14, ry = 44 + b * 8;
+    g.beginPath();
+    g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    g.strokeStyle = `rgba(255,48,48,${0.28 + b * 0.48})`;
+    g.lineWidth = 1.4 + b * 2.2;
+    g.stroke();
+
+    // Glowing comet sprite & trailing shards orbiting around the crown on the beat
+    const orbAng = t * 2.1;
+    for (let s = 0; s < 14; s++) {
+      const a = orbAng - s * 0.14;
+      const sx = Math.cos(a) * rx;
+      const sy = Math.sin(a) * ry;
+      const fade = 1 - s / 14;
+      g.beginPath();
+      g.arc(sx, sy, (s === 0 ? 4.2 : 2.6 * fade) + b * 3.0 * fade, 0, Math.PI * 2);
+      g.fillStyle = s === 0
+        ? `rgba(255,255,255,${0.85 + b * 0.15})`
+        : `rgba(255,${120 + Math.floor(fade * 100)},60,${fade * (0.45 + b * 0.45)})`;
+      g.fill();
+    }
+    // Opposite counter-orbiting crimson shard
+    const a2 = orbAng + Math.PI;
+    g.beginPath();
+    g.arc(Math.cos(a2) * rx, Math.sin(a2) * ry, 3.2 + b * 2.8, 0, Math.PI * 2);
+    g.fillStyle = `rgba(255,214,74,${0.75 + b * 0.25})`;
+    g.fill();
+    g.restore();
+
     // Expanding fiery shock rings on kick
-    for (let k = 0; k < 3; k++) {
-      const r = 70 + ((t * 95 + k * 90) % 240) + b * 24;
-      const alpha = Math.max(0, (1 - (r - 70) / 240) * (0.28 + b * 0.45));
+    for (let k = 0; k < 2; k++) {
+      const r = 75 + ((t * 95 + k * 120) % 220) + b * 24;
+      const alpha = Math.max(0, (1 - (r - 75) / 220) * (0.24 + b * 0.40));
       g.beginPath();
       g.arc(cx, cy, r, 0, Math.PI * 2);
       g.strokeStyle = k === 0 ? `rgba(255,206,74,${alpha})` : `rgba(255,36,48,${alpha})`;
-      g.lineWidth = 1.4 + b * 2.4;
+      g.lineWidth = 1.3 + b * 2.0;
       g.stroke();
-    }
-
-    // Flying embers from the crown
-    for (let i = 0; i < 20; i++) {
-      const ang = i * 0.314 + Math.sin(t * 0.6 + i) * 0.2;
-      const dist = 40 + ((t * (75 + (i % 4) * 20) + i * 33) % 260);
-      const px = cx + Math.cos(ang) * dist;
-      const py = cy + Math.sin(ang) * dist * 1.15;
-      g.beginPath();
-      g.arc(px, py, 1.4 + b * 2.8, 0, Math.PI * 2);
-      g.fillStyle = i % 3 === 0 ? `rgba(255,220,90,${0.3 + b * 0.5})` : `rgba(255,48,40,${0.28 + b * 0.45})`;
-      g.fill();
     }
   }
 
-  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo', 'eclipse', 'nebula', 'prism', 'crt', 'riso', 'kinetic', 'bossshock']);
+  // 19. Cover Vinyl Orbit Sprite (Slide 2: +34deg glowing lime/cyan orbit sprites around vinyl)
+  function drawCoverOrbit(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const cx = W * 0.5, cy = H * 0.53;
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(0.59); // ~ +34 deg matching cover_2026.jpg vinyl rings
+    for (let r = 0; r < 2; r++) {
+      const rx = 128 + r * 34 + b * 12;
+      const ry = 46 + r * 14 + b * 6;
+      g.beginPath();
+      g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      g.strokeStyle = r === 0 ? `rgba(183,255,0,${0.26 + b * 0.45})` : `rgba(44,245,255,${0.20 + b * 0.38})`;
+      g.lineWidth = 1.2 + b * 1.8;
+      g.stroke();
+
+      const baseA = t * (r === 0 ? 1.9 : -1.5) + r * 2.1;
+      for (let s = 0; s < 10; s++) {
+        const a = baseA - s * 0.14;
+        const fade = 1 - s / 10;
+        g.beginPath();
+        g.arc(Math.cos(a) * rx, Math.sin(a) * ry, (s === 0 ? 3.8 : 2.2 * fade) + b * 2.6 * fade, 0, Math.PI * 2);
+        g.fillStyle = r === 0
+          ? `rgba(183,255,0,${fade * (0.5 + b * 0.48)})`
+          : `rgba(44,245,255,${fade * (0.45 + b * 0.48)})`;
+        g.fill();
+      }
+    }
+    g.restore();
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo', 'eclipse', 'nebula', 'prism', 'crt', 'riso', 'kinetic', 'bossshock', 'coverorbit']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -909,6 +961,7 @@ const CanvasFX = (() => {
     else if (mode === 'slowmo') drawSlowMo(bass);
     else if (mode === 'eclipse') drawEclipse(bass);
     else if (mode === 'bossshock') drawBossShock(bass);
+    else if (mode === 'coverorbit') drawCoverOrbit(bass);
     else if (mode === 'nebula') drawNebula(bass);
     else if (mode === 'prism') drawPrism(bass);
     else if (mode === 'crt') drawCRT(bass);
@@ -1433,7 +1486,7 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   // Unique per-slide FX choreography (zero adjacent repeats, radar used once on Slide 11)
   const SLIDE_FX_48 = [
-    'vortex', 'sonar', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'bossshock',
+    'vortex', 'coverorbit', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'bossshock',
     'radar', 'nebula', 'vortex', 'horizon', 'crt', 'slowmo', 'horizon', 'seismic', 'spotlight', 'rainbow',
     'bokeh', 'vortex', 'riso', 'prism', 'moire', 'kinetic', 'nebula', 'rainbow', 'equalizer', 'prism',
     'equalizer', 'kaleido', 'moire', 'kinetic', 'halftone', 'eclipse', 'halftone', 'spotlight', 'riso', 'crt',

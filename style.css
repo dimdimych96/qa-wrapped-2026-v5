@@ -2590,6 +2590,7 @@ html, body {
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid rgba(255,255,255,0.35);
+  box-shadow: 0 0 calc(4px + var(--beat, 0) * 14px) rgba(255,45,85,0.45);
   flex-shrink: 0;
 }
 .q-card.dark-fame {
