@@ -2247,12 +2247,110 @@ html, body {
 .slide.active .clock-row:nth-child(5),
 .slide.active .dt-card:nth-child(5) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
 
-/* Receipt rows print sequentially */
-.slide.active .rcp-row:nth-child(odd)  { animation: mRibbonSlide 0.28s ease-out 0.10s both; }
-.slide.active .rcp-row:nth-child(even) { animation: mRibbonSlide 0.28s ease-out 0.18s both; }
+/* 17. Cinema Showreel Motion Pack (v6.3) */
+.cinema-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(125deg, transparent 0%, rgba(183,255,0,0.22) 45%, rgba(44,245,255,0.26) 55%, transparent 100%);
+  transform: translateX(-110%) skewX(-12deg);
+}
+.cinema-wipe.fire {
+  animation: cWipeSweep 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.cw-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fff;
+  background: rgba(5,6,8,0.82);
+  border: 1px solid rgba(183,255,0,0.6);
+  padding: 5px 12px;
+  border-radius: 99px;
+  box-shadow: 0 0 24px rgba(183,255,0,0.35);
+}
+@keyframes cWipeSweep {
+  0%   { opacity: 0; transform: translateX(-105%) skewX(-12deg); }
+  28%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(105%) skewX(-12deg); }
+}
+
+@keyframes cMaskReveal {
+  0%   { opacity: 0; clip-path: inset(100% 0 0 0); transform: perspective(900px) translateY(28px) rotateX(14deg); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: perspective(900px) translateY(0) rotateX(0deg); }
+}
+@keyframes cChromaticPunch {
+  0%   { opacity: 0; transform: scale(1.24) translateY(10px); filter: blur(4px); text-shadow: -8px 0 #2cf5ff, 8px 0 #ff2a55; }
+  65%  { opacity: 1; transform: scale(0.98) translateY(0); filter: blur(0px); text-shadow: -2px 0 #2cf5ff, 2px 0 #ff2a55; }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+}
+@keyframes cArtZoom {
+  0%   { transform: scale(1.11); filter: brightness(1.35) contrast(1.1); }
+  100% { transform: scale(1); filter: brightness(1) contrast(1); }
+}
+@keyframes cReceiptPrint {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); transform: perspective(800px) rotateX(-12deg) translateY(-18px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: perspective(800px) rotateX(0deg) translateY(0); }
+}
+@keyframes cQuizPop {
+  0%   { opacity: 0; transform: translateX(-34px) skewX(-6deg) scale(0.95); }
+  70%  { opacity: 1; transform: translateX(4px) skewX(0deg) scale(1.01); }
+  100% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); }
+}
+@keyframes cCardPop3D {
+  0%   { opacity: 0; transform: perspective(700px) translateY(20px) rotateX(12deg) scale(0.94); }
+  100% { opacity: 1; transform: perspective(700px) translateY(0) rotateX(0deg) scale(1); }
+}
+
+.slide.active .big-title,
+.slide.active .serif-title,
+.slide.active .wave-stack {
+  animation: cMaskReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.slide.active .giant-num,
+.slide.active .trophy-num {
+  animation: cChromaticPunch 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+.slide.active .art-bg {
+  animation: cArtZoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slide.active .pill-cta,
+.slide.active .drill-btn {
+  animation: cCardPop3D 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+.slide.active .receipt {
+  animation: cReceiptPrint 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.slide.active .rcp-row:nth-child(2)  { animation: mRibbonSlide 0.28s ease-out 0.14s both; }
+.slide.active .rcp-row:nth-child(3)  { animation: mRibbonSlide 0.28s ease-out 0.18s both; }
+.slide.active .rcp-row:nth-child(4)  { animation: mRibbonSlide 0.28s ease-out 0.22s both; }
+.slide.active .rcp-row:nth-child(5)  { animation: mRibbonSlide 0.28s ease-out 0.26s both; }
+.slide.active .rcp-row:nth-child(6)  { animation: mRibbonSlide 0.28s ease-out 0.30s both; }
+.slide.active .rcp-row:nth-child(7)  { animation: mRibbonSlide 0.28s ease-out 0.34s both; }
+.slide.active .rcp-row:nth-child(8)  { animation: mRibbonSlide 0.28s ease-out 0.38s both; }
+.slide.active .rcp-row:nth-child(9)  { animation: mRibbonSlide 0.28s ease-out 0.42s both; }
+.slide.active .rcp-row:nth-child(10) { animation: mRibbonSlide 0.28s ease-out 0.46s both; }
+
+.slide.active .quiz-btn:nth-child(1) { animation: cQuizPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.slide.active .quiz-btn:nth-child(2) { animation: cQuizPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.slide.active .quiz-btn:nth-child(3) { animation: cQuizPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+
+.slide.active .leader-spotlight { animation: cCardPop3D 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.slide.active .rg-item:nth-child(1) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.slide.active .rg-item:nth-child(2) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both; }
+.slide.active .rg-item:nth-child(3) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.slide.active .rg-item:nth-child(4) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.33s both; }
+.slide.active .rg-item:nth-child(5) { animation: cCardPop3D 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .slide.active * { animation: none !important; transition: none !important; }
+  .cinema-wipe { display: none !important; }
 }
 
 .toast {

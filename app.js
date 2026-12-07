@@ -1066,14 +1066,24 @@ function wrapText(g, text, x, y, maxW, lh) {
     }
   }
 
+  const cinemaWipe = document.getElementById('cinemaWipe');
+  const cwCode = document.getElementById('cwCode');
   let lastTrack = null;
   function goTo(idx) {
     closeSheet();
     idx = Math.max(0, Math.min(TOTAL - 1, idx));
+    const prevCur = cur;
     cur = idx;
     if (cur > 0) interacted = true;
 
     const s = SLIDES[cur];
+    const tr = TRACKS[s.track] || TRACKS.parallel;
+    if (cinemaWipe && prevCur !== cur) {
+      if (cwCode) cwCode.textContent = `SCENE ${String(cur + 1).padStart(2, '0')} // ${tr.label.split('—')[0].trim().toUpperCase().slice(0, 14)}`;
+      cinemaWipe.classList.remove('fire');
+      void cinemaWipe.offsetWidth;
+      cinemaWipe.classList.add('fire');
+    }
     slideNodes.forEach((n, i) => n.classList.toggle('active', i === cur));
     dashes.forEach((d, i) => {
       d.classList.toggle('done', i < cur);
@@ -1100,7 +1110,6 @@ function wrapText(g, text, x, y, maxW, lh) {
     btnPrev.disabled = cur === 0;
     btnNext.disabled = cur === TOTAL - 1;
 
-    const tr = TRACKS[s.track] || TRACKS.parallel;
     npText.textContent = tr.label;
     lastTrack = s.track;
     AudioDirector.playTrack(s.track);
