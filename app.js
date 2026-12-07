@@ -8,6 +8,7 @@ const AudioDirector = (() => {
   let enabled = false;
   let userMuted = false;
   let currentKey = null;
+  let currentFile = null;
   let playToken = 0;
   let fadeRaf = null;
   const blobCache = new Map();
@@ -30,37 +31,42 @@ const AudioDirector = (() => {
     fadeRaf = requestAnimationFrame(step);
   }
 
-  function resolveSrc(trackKey) {
-    return blobCache.get(trackKey) || TRACKS[trackKey].file;
+  function resolveSrc(file) {
+    return blobCache.get(file) || file;
   }
 
   function preload(trackKey) {
-    if (!trackKey || !TRACKS[trackKey] || blobCache.has(trackKey) || inFlight.has(trackKey)) return;
+    if (!trackKey || !TRACKS[trackKey]) return;
+    const file = TRACKS[trackKey].file;
+    if (blobCache.has(file) || inFlight.has(file)) return;
     if (!location.protocol.startsWith('http')) return;
-    inFlight.add(trackKey);
-    fetch(TRACKS[trackKey].file)
+    inFlight.add(file);
+    fetch(file)
       .then(r => (r.ok ? r.blob() : null))
       .then(b => {
-        if (b) blobCache.set(trackKey, URL.createObjectURL(b));
+        if (b) blobCache.set(file, URL.createObjectURL(b));
       })
       .catch(() => {})
-      .finally(() => inFlight.delete(trackKey));
+      .finally(() => inFlight.delete(file));
   }
 
   function playTrack(trackKey, forceRestart) {
     if (!trackKey || !TRACKS[trackKey]) trackKey = 'parallel';
     const tr = TRACKS[trackKey];
-    const prevFile = currentKey && TRACKS[currentKey] ? TRACKS[currentKey].file : null;
-    const sameTrack = (prevFile === tr.file);
+    const sameFile = (currentFile === tr.file);
     currentKey = trackKey;
     if (!enabled) return;
 
-    const targetSrc = resolveSrc(trackKey);
-    const token = ++playToken;
-
-    if (sameTrack && !forceRestart && !player.paused && player.src && (player.src === targetSrc || player.src.endsWith(tr.file))) {
+    // Never restart or swap src if the same audio file is already active in this session
+    if (sameFile && !forceRestart && player.src) {
+      if (!player.paused) return;
+      player.play().catch(() => {});
       return;
     }
+
+    currentFile = tr.file;
+    const targetSrc = resolveSrc(tr.file);
+    const token = ++playToken;
 
     cancelFade();
     if (!player.src || (player.src !== targetSrc && !player.src.endsWith(tr.file))) {
@@ -93,10 +99,9 @@ const AudioDirector = (() => {
     if (userMuted) return false;
     if (!enabled) {
       enabled = true;
-      playTrack(trackKey || currentKey || 'parallel', true);
+      playTrack(trackKey || currentKey || 'parallel', false);
       return true;
     }
-    // If enabled but player somehow paused (e.g. iOS lock/interrupt), resume on next tap!
     if (player.paused && currentKey) {
       player.play().catch(() => {});
     }
@@ -118,7 +123,7 @@ const AudioDirector = (() => {
   function enable(trackKey) {
     userMuted = false;
     enabled = true;
-    playTrack(trackKey || currentKey || 'parallel', true);
+    playTrack(trackKey || currentKey || 'parallel', false);
   }
 
   function disable() {
