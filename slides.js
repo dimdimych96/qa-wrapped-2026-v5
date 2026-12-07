@@ -333,6 +333,11 @@ const SLIDES = [
   {
     world: 'w-art', tr: 'tr-iris', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(44,245,255,0.22)',
     html: `
+      <div class="orbit-3d-wrap vinyl" aria-hidden="true">
+        <div class="orbit-3d-ring">
+          <svg class="orbit-sprite" viewBox="0 0 32 32" fill="none"><path d="M16 1L19.2 12.8L31 16L19.2 19.2L16 31L12.8 19.2L1 16L12.8 12.8L16 1Z" fill="#B7FF00"/></svg>
+        </div>
+      </div>
       <div style="margin-top:8px">
         <div class="eyebrow" style="color:#b7ff00;opacity:0.95">ЛАВКА × ЯНДЕКС.ПРО</div>
         <div class="big-title xl type-prism" style="font-size:70px;line-height:0.84">QA ИТОГИ<br>2026</div>
@@ -516,6 +521,11 @@ const SLIDES = [
   {
     world: 'w-art', tr: 'tr-glitch', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
     html: `
+      <div class="orbit-3d-wrap" aria-hidden="true">
+        <div class="orbit-3d-ring">
+          <svg class="orbit-sprite" viewBox="0 0 32 32" fill="none"><polygon points="16,2 22,16 16,30 10,16" fill="#FFE033" stroke="#FF1E2D" stroke-width="1.5"/></svg>
+        </div>
+      </div>
       <div class="cam-hud"><span class="cam-rec">REC • PROD SHIELD</span><span>ISO 3200 • 2026</span></div>
       <div style="margin-top:2px">
         <div class="big-title xl type-crimson">БОСС-ФАЙТ</div>

@@ -2606,6 +2606,87 @@ html, body {
   box-shadow: 0 4px 14px rgba(0,0,0,0.18), 0 0 calc(2px + var(--beat, 0) * 14px) rgba(255,30,45,0.22);
 }
 
+/* 22. True 3D Depth, Pointer/Touch Parallax & 3D Orbital Sprites (v9.0) */
+.slides {
+  perspective: 1100px;
+}
+.slide.active .giant-num,
+.slide.active .trophy-stage,
+.slide.active .receipt,
+.slide.active .editorial-band,
+.slide.active .leader-spotlight,
+.slide.active .hero-poster-card {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(calc(var(--beat, 0) * 14px));
+  transition: transform 0.14s ease-out;
+}
+.slide.active .trophy-num {
+  transform: translateZ(24px) scale(calc(1 + var(--beat, 0) * 0.03));
+}
+.slide.active .trophy-ribbon {
+  transform: translateZ(14px);
+}
+
+/* True 3D Tilted Orbit Ring + Flying Sprite (Slides 2 & 10) */
+.orbit-3d-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 310px;
+  height: 310px;
+  margin-left: -155px;
+  margin-top: -155px;
+  pointer-events: none;
+  z-index: 4;
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+.orbit-3d-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,48,48,0.42);
+  box-shadow: 0 0 18px rgba(255,48,48,0.25);
+  transform-style: preserve-3d;
+  animation: orbitSpinBoss 4.2s linear infinite;
+}
+.orbit-3d-wrap.vinyl .orbit-3d-ring {
+  border-color: rgba(183,255,0,0.48);
+  box-shadow: 0 0 18px rgba(183,255,0,0.25);
+  animation: orbitSpinVinyl 5.4s linear infinite;
+}
+.orbit-sprite {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 0 10px rgba(255,214,74,0.9));
+  animation: spriteCounterBoss 4.2s linear infinite;
+}
+.orbit-3d-wrap.vinyl .orbit-sprite {
+  filter: drop-shadow(0 0 10px rgba(183,255,0,0.95));
+  animation: spriteCounterVinyl 5.4s linear infinite;
+}
+@keyframes orbitSpinBoss {
+  0%   { transform: rotateX(70deg) rotateY(22deg) rotateZ(0deg); }
+  100% { transform: rotateX(70deg) rotateY(22deg) rotateZ(360deg); }
+}
+@keyframes spriteCounterBoss {
+  0%   { transform: rotateZ(0deg) rotateX(-70deg) scale(calc(1 + var(--beat, 0) * 0.25)); }
+  100% { transform: rotateZ(-360deg) rotateX(-70deg) scale(calc(1 + var(--beat, 0) * 0.25)); }
+}
+@keyframes orbitSpinVinyl {
+  0%   { transform: rotateX(68deg) rotateY(-32deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(-32deg) rotateZ(360deg); }
+}
+@keyframes spriteCounterVinyl {
+  0%   { transform: rotateZ(0deg) rotateX(-68deg) scale(calc(1 + var(--beat, 0) * 0.25)); }
+  100% { transform: rotateZ(-360deg) rotateX(-68deg) scale(calc(1 + var(--beat, 0) * 0.25)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide.active * { animation: none !important; transition: none !important; }
   .cinema-wipe, .morph-ghost { display: none !important; }

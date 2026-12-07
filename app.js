@@ -1749,6 +1749,21 @@ function wrapText(g, text, x, y, maxW, lh) {
     if (e.key === 'm' || e.key === 'M') { AudioDirector.toggle(SLIDES[cur].track); updateSoundUI(); }
   });
 
+  // True 3D Pointer/Touch Parallax Tilt (--rx / --ry on .shell)
+  function updateTilt(cx, cy) {
+    const r = shell.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const nx = ((cx - r.left) / r.width - 0.5) * 2;
+    const ny = ((cy - r.top) / r.height - 0.5) * 2;
+    shell.style.setProperty('--rx', (-ny * 6.5).toFixed(2) + 'deg');
+    shell.style.setProperty('--ry', (nx * 7.5).toFixed(2) + 'deg');
+  }
+  shell.addEventListener('pointermove', e => updateTilt(e.clientX, e.clientY), { passive: true });
+  shell.addEventListener('pointerleave', () => {
+    shell.style.setProperty('--rx', '0deg');
+    shell.style.setProperty('--ry', '0deg');
+  });
+
   let tx = 0, ty = 0;
   shell.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   shell.addEventListener('touchend', (e) => {
