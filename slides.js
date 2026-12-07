@@ -813,7 +813,7 @@ const SLIDES = [
 
   /* ===================== 24. NEW! КУНСТКАМЕРА БАГОВ 2026 (ТРЕКЕР) ===================== */
   {
-    world: 'w-moire', fx: 'moire', track: 'stagefull', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-moire', fx: 'moire', track: 'young', amb: 'rgba(44,245,255,0.2)',
     html: `
       ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕАЛЬНЫЕ НАХОДКИ', 'BUG<br>ZOO')}
       <div class="big-title sm type-prism">Кунсткамера багов 2026</div>
@@ -859,7 +859,7 @@ const SLIDES = [
 
   /* ===================== 26. NEW! ЧАСЫ ПИК В ТРЕКЕРЕ (КТО КОГДА ЗАВОДИТ ТИКЕТЫ!) ===================== */
   {
-    world: 'w-chaos', track: 'amok', amb: 'rgba(183,255,0,0.22)',
+    world: 'w-chaos', track: 'young', amb: 'rgba(183,255,0,0.22)',
     html: `
       ${posterHead('ЯНДЕКС.ТРЕКЕР • БИОРИТМЫ СОЗДАНИЯ', '06:00<br>18:00')}
       <div class="big-title sm">Во сколько мы заводим тикеты</div>
@@ -876,7 +876,7 @@ const SLIDES = [
 
   /* ===================== 27. АКТ III: 6 ГЕРОЕВ (ТИПОГРАФИЧЕСКАЯ СЕТКА БЕЗ НЕЙРОСЛОПА!) ===================== */
   {
-    world: 'w-rainbow', fx: 'rainbow', track: 'parallel', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-rainbow', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
     html: `
       ${posterHead('АКТ III • ИМЕННЫЕ РАЗДЕЛЫ', '01 —<br>06')}
       <div class="big-title sm type-prism">Теперь про каждого из шести</div>

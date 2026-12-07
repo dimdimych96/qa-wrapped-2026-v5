@@ -10,7 +10,8 @@ const AudioDirector = (() => {
   let currentKey = null;
   let playToken = 0;
   let fadeRaf = null;
-  const warmed = new Set();
+  const blobCache = new Map();
+  const inFlight = new Set();
 
   function cancelFade() {
     if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
@@ -29,12 +30,21 @@ const AudioDirector = (() => {
     fadeRaf = requestAnimationFrame(step);
   }
 
+  function resolveSrc(trackKey) {
+    return blobCache.get(trackKey) || TRACKS[trackKey].file;
+  }
+
   function preload(trackKey) {
-    if (!trackKey || !TRACKS[trackKey] || warmed.has(trackKey)) return;
-    warmed.add(trackKey);
-    if (location.protocol.startsWith('http')) {
-      fetch(TRACKS[trackKey].file).catch(() => {});
-    }
+    if (!trackKey || !TRACKS[trackKey] || blobCache.has(trackKey) || inFlight.has(trackKey)) return;
+    if (!location.protocol.startsWith('http')) return;
+    inFlight.add(trackKey);
+    fetch(TRACKS[trackKey].file)
+      .then(r => (r.ok ? r.blob() : null))
+      .then(b => {
+        if (b) blobCache.set(trackKey, URL.createObjectURL(b));
+      })
+      .catch(() => {})
+      .finally(() => inFlight.delete(trackKey));
   }
 
   function playTrack(trackKey, forceRestart) {
@@ -44,15 +54,16 @@ const AudioDirector = (() => {
     if (!enabled) return;
 
     const tr = TRACKS[trackKey];
+    const targetSrc = resolveSrc(trackKey);
     const token = ++playToken;
 
-    if (sameTrack && !forceRestart && !player.paused && player.src && player.src.endsWith(tr.file)) {
+    if (sameTrack && !forceRestart && !player.paused && player.src && (player.src === targetSrc || player.src.endsWith(tr.file))) {
       return;
     }
 
     cancelFade();
-    if (!player.src || !player.src.endsWith(tr.file)) {
-      player.src = tr.file;
+    if (!player.src || (player.src !== targetSrc && !player.src.endsWith(tr.file))) {
+      player.src = targetSrc;
       player.load();
     }
     try { player.muted = false; player.volume = 0.85; } catch {}
@@ -714,9 +725,14 @@ function wrapText(g, text, x, y, maxW, lh) {
     npText.textContent = tr.label;
     lastTrack = s.track;
     AudioDirector.playTrack(s.track);
-    // Preload next distinct chapter track so switching is instant
-    for (let k = cur + 1; k < TOTAL; k++) {
-      if (SLIDES[k].track !== s.track) { AudioDirector.preload(SLIDES[k].track); break; }
+    // Preload next 4 distinct chapter tracks into memory Blob cache so mobile switching has 0ms lag
+    const seenTracks = new Set([s.track]);
+    for (let k = cur + 1; k < TOTAL && seenTracks.size < 5; k++) {
+      const tk = SLIDES[k].track;
+      if (tk && !seenTracks.has(tk)) {
+        seenTracks.add(tk);
+        AudioDirector.preload(tk);
+      }
     }
     animateCounts(slideNodes[cur]);
   }
@@ -917,6 +933,9 @@ function wrapText(g, text, x, y, maxW, lh) {
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
   }, { passive: true });
+
+  // Warm up opening chapter tracks immediately on load
+  ['parallel', 'f1', 'crown', 'daylight'].forEach(k => AudioDirector.preload(k));
 
   // Deep-link ?me=...
   const me = new URLSearchParams(location.search).get('me');
