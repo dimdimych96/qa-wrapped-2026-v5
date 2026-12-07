@@ -909,18 +909,17 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 27. АКТ III: GTA VI / LEONIDA EDITION ===================== */
+  /* ===================== 27. АКТ III: 6 ГЕРОЕВ (БЕЗ ТЕЛЕПОРТА — ИДЁМ ПО ПОРЯДКУ!) ===================== */
   {
-    world: 'w-gta6', tr: 'tr-iris', fx: 'vicecity', track: 'young', amb: 'rgba(255,45,149,0.36)',
+    world: 'w-rainbow', tr: 'tr-iris', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
     html: `
-      <div class="gta-bg-roman" aria-hidden="true">VI</div>
-      <div style="margin:auto 0;text-align:center;position:relative;z-index:2">
-        <div class="eyebrow gta-kicker">АКТ III • VICE QA • LEONIDA 2026</div>
-        <div class="big-title xl gta-title" style="margin:8px 0 14px">ШЕСТЬ<br>ЛЕГЕНД<br>ПРОДА</div>
-        <p class="lead gta-lead" style="margin:0 auto 18px">
-          Листай по порядку — у каждого свои рекорды в Трекере, проекты года, цитаты из чата и личный саундтрек.
+      <div style="margin:auto 0;text-align:center">
+        <div class="eyebrow" style="color:#fff">АКТ III • ШЕСТЬ ИСТОРИЙ</div>
+        <div class="big-title xl type-tilt-prism" style="margin:10px 0 18px">ТЕПЕРЬ ПРО<br>КАЖДОГО<br>ИЗ ШЕСТИ</div>
+        <p class="lead" style="margin:0 auto 20px;opacity:0.9">
+          Листай по порядку — у каждого свои рекорды в Трекере, проекты года, цитаты из чата и личный трек.
         </p>
-        <div class="q-chips gta-chips" style="justify-content:center">
+        <div class="q-chips" style="justify-content:center">
           <span class="q-chip">01 Максим</span><span class="q-chip">02 Олег</span><span class="q-chip">03 Дима Б.</span><span class="q-chip">04 Дима П.</span><span class="q-chip">05 Денис</span><span class="q-chip">06 Роман</span>
         </div>
       </div>

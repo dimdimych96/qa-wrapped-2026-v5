@@ -1435,7 +1435,7 @@ function wrapText(g, text, x, y, maxW, lh) {
   const SLIDE_FX_48 = [
     'vortex', 'sonar', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'bossshock',
     'radar', 'nebula', 'vortex', 'horizon', 'crt', 'slowmo', 'horizon', 'seismic', 'spotlight', 'rainbow',
-    'bokeh', 'vortex', 'riso', 'prism', 'moire', 'kinetic', 'nebula', 'vicecity', 'equalizer', 'prism',
+    'bokeh', 'vortex', 'riso', 'prism', 'moire', 'kinetic', 'nebula', 'rainbow', 'equalizer', 'prism',
     'equalizer', 'kaleido', 'moire', 'kinetic', 'halftone', 'eclipse', 'halftone', 'spotlight', 'riso', 'crt',
     'moire', 'horizon', 'moire', 'slowmo', 'vortex', 'vortex', 'kaleido', 'rainbow'
   ];
