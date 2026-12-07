@@ -2017,13 +2017,13 @@ html, body {
 .slide.tr-flash.active { transform: scale(1); filter: brightness(1) contrast(1); opacity: 1; }
 
 .slide.tr-print { clip-path: inset(0 0 100% 0); transform: translateY(-20px); opacity: 0; transition: clip-path 0.66s cubic-bezier(0.16, 1, 0.3, 1), transform 0.66s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease; }
-.slide.tr-print.active { clip-path: inset(0 0 0 0); transform: translateY(0); opacity: 1; }
+.slide.tr-print.active { clip-path: inset(-40px -40px -40px -40px); transform: translateY(0); opacity: 1; }
 
 .slide.tr-slam { transform: scale(1.2) rotate(-2.5deg); opacity: 0; transition: transform 0.54s cubic-bezier(0.18, 0.89, 0.32, 1.12), opacity 0.32s ease; }
 .slide.tr-slam.active { transform: scale(1) rotate(0deg); opacity: 1; }
 
 .slide.tr-curtain { clip-path: inset(0 100% 0 0); transform: translateX(24px); opacity: 0; transition: clip-path 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease; }
-.slide.tr-curtain.active { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+.slide.tr-curtain.active { clip-path: inset(-40px -40px -40px -40px); transform: translateX(0); opacity: 1; }
 
 .slide.tr-tilt { transform: translateY(34px) skewY(4deg); opacity: 0; transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease; }
 .slide.tr-tilt.active { transform: translateY(0) skewY(0deg); opacity: 1; }
@@ -2288,8 +2288,8 @@ html, body {
 }
 
 @keyframes cMaskReveal {
-  0%   { opacity: 0; clip-path: inset(100% 0 0 0); transform: perspective(900px) translateY(28px) rotateX(14deg); }
-  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: perspective(900px) translateY(0) rotateX(0deg); }
+  0%   { opacity: 0; transform: perspective(900px) translateY(24px) rotateX(12deg); filter: blur(4px); }
+  100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); filter: blur(0px); }
 }
 @keyframes cChromaticPunch {
   0%   { opacity: 0; transform: scale(1.24) translateY(10px); filter: blur(4px); text-shadow: -8px 0 #2cf5ff, 8px 0 #ff2a55; }
