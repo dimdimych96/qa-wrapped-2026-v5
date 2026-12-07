@@ -49,11 +49,12 @@ const AudioDirector = (() => {
 
   function playTrack(trackKey, forceRestart) {
     if (!trackKey || !TRACKS[trackKey]) trackKey = 'parallel';
-    const sameTrack = (currentKey === trackKey);
+    const tr = TRACKS[trackKey];
+    const prevFile = currentKey && TRACKS[currentKey] ? TRACKS[currentKey].file : null;
+    const sameTrack = (prevFile === tr.file);
     currentKey = trackKey;
     if (!enabled) return;
 
-    const tr = TRACKS[trackKey];
     const targetSrc = resolveSrc(trackKey);
     const token = ++playToken;
 
@@ -135,14 +136,18 @@ const AudioDirector = (() => {
   }
 
   function getBassEnergy() {
-    if (!enabled || player.paused) return 0;
     const tr = TRACKS[currentKey] || TRACKS.parallel;
+    if (!enabled || player.paused) {
+      const idleT = performance.now() / 1000;
+      const idlePhase = (idleT * (tr.bpm / 60)) % 1;
+      return 0.05 + Math.pow(Math.max(0, 1 - idlePhase * 2.2), 2) * 0.14;
+    }
     const t = player.currentTime || (performance.now() / 1000);
     const beatPhase = (t * (tr.bpm / 60)) % 1;
-    // Snappy kick-drum attack + smooth exponential decay
-    const kick = Math.pow(Math.max(0, 1 - beatPhase * 1.9), 2.2);
+    // Snappy kick-drum attack + exponential decay
+    const kick = Math.pow(Math.max(0, 1 - beatPhase * 2.0), 2.4);
     const groove = 0.5 + 0.5 * Math.sin(t * (tr.bpm / 60) * Math.PI);
-    return 0.12 + kick * 0.44 + groove * 0.08;
+    return 0.08 + kick * 0.78 + groove * 0.12;
   }
 
   return {
@@ -466,18 +471,28 @@ const CanvasFX = (() => {
         g.fill();
       }
     }
-    const baseYs = [H * 0.72, H * 0.76, H * 0.80];
+    const baseYs = [H * 0.73, H * 0.77, H * 0.81];
     for (let l = 0; l < 3; l++) {
       g.beginPath();
-      for (let x = 0; x <= W; x += 8) {
+      for (let x = 0; x <= W; x += 6) {
         const env = Math.sin((x / W) * Math.PI);
-        const y = baseYs[l] + Math.sin(x * 0.018 + t * (2.1 + l * 0.5) + l) * (12 + b * 48) * env
-          + Math.cos(x * 0.032 - t * 1.5) * (6 + b * 18) * env;
+        const y = baseYs[l] + Math.sin(x * 0.02 + t * (2.6 + l * 0.6) + l * 1.2) * (10 + b * 82) * env
+          + Math.cos(x * 0.036 - t * 1.9) * (6 + b * 28) * env;
         x === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
       }
-      g.strokeStyle = colRgba((isLightBg ? 0.26 : 0.28) - l * 0.06);
-      g.lineWidth = 1.4 + b * 1.5;
+      g.strokeStyle = colRgba((isLightBg ? 0.30 : 0.28) + b * 0.36 - l * 0.06);
+      g.lineWidth = 1.4 + b * 2.6;
       g.stroke();
+    }
+    // Beat-synced horizon spectrum ticks
+    const ticks = 36;
+    const tw = (W - 36) / ticks;
+    for (let i = 0; i < ticks; i++) {
+      const env = Math.sin(((i + 0.5) / ticks) * Math.PI);
+      const amp = Math.abs(Math.sin(t * 4.5 + i * 0.45)) * env;
+      const h = 2 + amp * (8 + b * 36);
+      g.fillStyle = colRgba(0.14 + b * 0.34);
+      g.fillRect(18 + i * tw, H * 0.77 - h * 0.5, Math.max(2, tw - 3), h);
     }
   }
 

@@ -281,7 +281,7 @@ function heroWho(name, num) {
 
 function renderHeroGrid(attrName) {
   const palette = {
-    max:   { bg: '#b7ff00', fg: '#090a0c', num: '#090a0c', tag: '01 / ЗАДАЧИ' },
+    maks:  { bg: '#b7ff00', fg: '#090a0c', num: '#090a0c', tag: '01 / ЗАДАЧИ' },
     oleg:  { bg: '#1d3bff', fg: '#ffffff', num: '#ffffff', tag: '02 / СКОРОСТЬ' },
     dimab: { bg: '#eceae2', fg: '#090a0c', num: '#d91e18', tag: '03 / ДЕЖУРСТВА' },
     dimap: { bg: '#d91e18', fg: '#fff4c2', num: '#fff4c2', tag: '04 / БАГХАНТЕР' },
