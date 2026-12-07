@@ -712,23 +712,24 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 18. ХРОНИКА 12 НОЯБРЯ (ДОБАВИЛИ КОНТЕКСТ!) ===================== */
+  /* ===================== 18. ХРОНИКА 12 НОЯБРЯ (CINEMA CRASH TIMELINE!) ===================== */
   {
-    world: 'w-chat', tr: 'tr-glitch', track: 'giveitall', amb: 'rgba(224,24,31,0.24)',
+    world: 'w-crimson-poster', tr: 'tr-glitch', track: 'giveitall', amb: 'rgba(224,24,31,0.38)',
     html: `
-      <div class="chat-hdr">
-        <div class="chat-ava" style="background:#e0181f;color:#fff">12</div>
-        <div><div style="font-weight:700;font-size:14px">Хроника 12 ноября</div><div style="font-size:11px;opacity:0.55">329 сообщений за день • реальный чат</div></div>
+      <div class="poster-head" style="border-bottom:1px solid rgba(255,255,255,0.22);padding-bottom:6px;margin-bottom:6px">
+        <span style="color:#fff000;letter-spacing:0.12em">● LIVE 12 НОЯБРЯ • 329 СМС</span>
+        <span class="poster-date">09:15<br>ANR</span>
       </div>
-      <div class="chat-context" style="border-left-color:#e0181f">
-        Утро самого горячего дня года: в 9:15 легли тестовые сборки, команда пошла регрессить прямо на прод, а в поддержке вылез ANR:
-      </div>
+      <div class="big-title sm" style="margin-bottom:4px">День, когда легли сборки</div>
+      <p class="lead" style="font-size:11.5px;opacity:0.86;margin-bottom:8px">
+        Команда пошла регрессить прямо на прод, а в поддержке вылез ANR:
+      </p>
       <div class="chat-stream">
-        <div class="msg"><div class="msg-who"><span>Олег Бабич</span><span class="msg-time">09:18</span></div>а кинь плиз апк тестинга беты... снова на проде сидеть получается?</div>
-        <div class="msg"><div class="msg-who" style="color:#ff8a65"><span>Дмитрий Прокудин</span><span class="msg-time">09:30</span></div>а там тестовые сборки легли походу</div>
+        <div class="msg" style="background:rgba(9,10,12,0.55);border-color:rgba(255,255,255,0.16)"><div class="msg-who"><span>Олег Бабич</span><span class="msg-time">09:18</span></div>а кинь плиз апк тестинга беты... снова на проде сидеть получается?</div>
+        <div class="msg" style="background:rgba(9,10,12,0.55);border-color:rgba(255,255,255,0.16)"><div class="msg-who" style="color:#ffce4a"><span>Дмитрий Прокудин</span><span class="msg-time">09:30</span></div>а там тестовые сборки легли походу</div>
         <div class="msg own" style="background:#b7ff00;color:#060708"><div class="msg-who"><span>Дмитрий Борона</span><span class="msg-time">09:42</span></div>повзаимодействуйте с чатом поддержки, у меня аппка зависает (ANR)</div>
-        <div class="msg"><div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">10:01</span></div>чарлик наготове держи чтоб записать. Кто поймает — обязательно говорим</div>
-        <div class="msg highlight" style="background:#e0181f;color:#fff"><div class="msg-who" style="color:rgba(255,255,255,0.75)"><span>Денис Соловьёв</span><span class="msg-time">10:33</span></div>попробовал, не крашнуло (но у меня и чат не загрузился)</div>
+        <div class="msg" style="background:rgba(9,10,12,0.55);border-color:rgba(255,255,255,0.16)"><div class="msg-who" style="color:#ffce4a"><span>Максим Казанцев</span><span class="msg-time">10:01</span></div>чарлик наготове держи чтоб записать</div>
+        <div class="msg highlight" style="background:#090a0c;color:#fff;border:1px solid #fff000"><div class="msg-who" style="color:#fff000"><span>Денис Соловьёв</span><span class="msg-time">10:33</span></div>попробовал, не крашнуло (но у меня и чат не загрузился)</div>
       </div>
     `
   },
@@ -830,19 +831,18 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 23. ЗАЛ СЛАВЫ (ДОБАВИЛИ КОНТЕКСТ + КАРТОЧКИ ЦИТАТ!) ===================== */
+  /* ===================== 23. ЗАЛ СЛАВЫ (С РЕАЛЬНЫМИ ФОТО ГЕРОЕВ + DARK FAME!) ===================== */
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'young', amb: 'rgba(224,24,31,0.16)',
+    world: 'w-obsidian', tr: 'tr-rise', track: 'young', amb: 'rgba(255,45,85,0.28)',
     html: `
       ${posterHead('ЗАЛ СЛАВЫ • РЕАКЦИИ КОМАНДЫ', 'HALL<br>FAME')}
-      <div class="big-title sm">Самые залайканные фразы года</div>
-      <p class="lead" style="font-size:12px;opacity:0.74;margin-bottom:4px">Реальные сообщения из Телемоста, собравшие больше всего реакций коллег:</p>
-      <div class="quote-cards">
-        <div class="q-card"><div class="q-text">«а такую причину можно написать в задачу почему я не могу ее делать?)))»</div><div class="q-meta"><span>Олег Бабич • 09.11</span><strong>♥ 5</strong></div></div>
-        <div class="q-card"><div class="q-text">«смотрю, круто инструкция есть. а это оказывается моя»</div><div class="q-meta"><span>Дмитрий Борона • 14.10</span><strong>♥ 4</strong></div></div>
-        <div class="q-card"><div class="q-text">«на тикет посмотрел вроде ок — протестировано»</div><div class="q-meta"><span>Дмитрий Прокудин • 23.10</span><strong>♥ 4</strong></div></div>
-        <div class="q-card"><div class="q-text">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div><div class="q-meta"><span>Роман Василык • 12.11</span><strong>♥ 4</strong></div></div>
-        <div class="q-card"><div class="q-text">«бюджетной иишкой подрабатываю»</div><div class="q-meta"><span>Денис Соловьёв • 28.09</span><strong>♥ 3</strong></div></div>
+      <div class="big-title sm">Самые залайканные фразы</div>
+      <div class="quote-cards" style="margin-top:6px">
+        <div class="q-card dark-fame q-ava-row"><img class="q-ava" src="assets/hero_oleg.jpg" alt="Олег" /><div><div class="q-text">«а такую причину можно написать в задачу почему я не могу ее делать?)))»</div><div class="q-meta"><span>Олег Бабич • 09.11</span><strong>♥ 5</strong></div></div></div>
+        <div class="q-card dark-fame q-ava-row"><img class="q-ava" src="assets/hero_dimab.jpg" alt="Дима Б." /><div><div class="q-text">«смотрю, круто инструкция есть. а это оказывается моя»</div><div class="q-meta"><span>Дмитрий Борона • 14.10</span><strong>♥ 4</strong></div></div></div>
+        <div class="q-card dark-fame q-ava-row"><img class="q-ava" src="assets/hero_dimap.jpg" alt="Дима П." /><div><div class="q-text">«на тикет посмотрел вроде ок — протестировано»</div><div class="q-meta"><span>Дмитрий Прокудин • 23.10</span><strong>♥ 4</strong></div></div></div>
+        <div class="q-card dark-fame q-ava-row"><img class="q-ava" src="assets/hero_roma.jpg" alt="Роман" /><div><div class="q-text">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div><div class="q-meta"><span>Роман Василык • 12.11</span><strong>♥ 4</strong></div></div></div>
+        <div class="q-card dark-fame q-ava-row"><img class="q-ava" src="assets/hero_denis.jpg" alt="Денис" /><div><div class="q-text">«бюджетной иишкой подрабатываю»</div><div class="q-meta"><span>Денис Соловьёв • 28.09</span><strong>♥ 3</strong></div></div></div>
       </div>
     `
   },
@@ -863,14 +863,13 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 25. NEW! СПИДРАН VS ВЫДЕРЖКА ГОДА (ТРЕКЕР) ===================== */
+  /* ===================== 25. NEW! СПИДРАН VS ВЫДЕРЖКА ГОДА (КОБАЛЬТ-ПОСТЕР!) ===================== */
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'young', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-cobalt-full', tr: 'tr-rise', track: 'young', amb: 'rgba(33,70,255,0.34)',
     html: `
-      ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕКОРДЫ СКОРОСТИ', 'MIN /<br>DAYS')}
-      <div class="big-title sm">Спидран vs Выдержка года</div>
-      <div class="nd-badge dark"><span></span>ПЕРЕКЛЮЧИ: САМЫЕ БЫСТРЫЕ И САМЫЕ ДОЛГИЕ ТИКЕТЫ</div>
-      <div class="top-tabs interactive" data-top-group="speed-top">
+      ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕКОРДЫ СКОРОСТИ', '19.9М /<br>158Д')}
+      <div class="big-title sm" style="margin-bottom:4px">Спидран vs Выдержка</div>
+      <div class="top-tabs interactive" data-top-group="speed-top" style="margin:2px 0 8px">
         <button class="top-tab nd-target active" data-tab="t-fast">⚡ Спидран (мин)</button>
         <button class="top-tab nd-target" data-tab="t-long">🍷 Выдержка (дни)</button>
       </div>
