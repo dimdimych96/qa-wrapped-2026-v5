@@ -521,7 +521,7 @@ const SLIDES = [
 
   /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (БОКОВАЯ ТИПОГРАФИКА + FROSTED VERDICT ВНИЗУ!) ===================== */
   {
-    world: 'w-glitter-violet', track: 'crown', amb: 'rgba(130,115,255,0.3)',
+    world: 'w-glitter-violet', tr: 'tr-rise', track: 'crown', amb: 'rgba(130,115,255,0.3)',
     html: `
       <div class="side-rail" aria-hidden="true">CRITICAL</div>
       <div class="eyebrow" style="color:#00ff7b;opacity:0.92">ДОСКА СПАСЁННОГО ПРОДА</div>
@@ -543,7 +543,7 @@ const SLIDES = [
 
   /* ===================== 11. ВСЮДУ СВОИ ЛЮДИ (ВСТРОЕННЫЕ ВКЛАДКИ ПРЯМО НА СЛАЙДЕ БЕЗ КНОПКИ!) ===================== */
   {
-    world: 'w-cobalt-blur', light: true, track: 'crown', amb: 'rgba(29,59,255,0.24)',
+    world: 'w-cobalt-blur', tr: 'tr-curtain', light: true, track: 'crown', amb: 'rgba(29,59,255,0.24)',
     html: `
       <div class="side-rail" aria-hidden="true">TEAMS 26</div>
       <div class="big-title sm type-cobalt" style="margin-bottom:6px">Всюду свои люди</div>
@@ -566,7 +566,7 @@ const SLIDES = [
 
   /* ===================== 12. 1 СООБЩЕНИЕ В ВЫХОДНЫЕ (ОК!) ===================== */
   {
-    world: 'w-vortex', fx: 'vortex', track: 'daylight', amb: 'rgba(255,255,255,0.08)',
+    world: 'w-vortex', tr: 'tr-iris', fx: 'vortex', track: 'daylight', amb: 'rgba(255,255,255,0.08)',
     html: `
       ${posterHead('ДРАМА ГОДА • ВЫХОДНЫЕ', 'SAT /<br>SUN')}
       <div style="margin:auto 0;text-align:center">
@@ -582,7 +582,7 @@ const SLIDES = [
 
   /* ===================== 13. ЗДРАВСТВУЙТЕ (ОК!) ===================== */
   {
-    world: 'w-chat', track: 'daylight', amb: 'rgba(183,255,0,0.12)',
+    world: 'w-chat', tr: 'tr-rise', track: 'daylight', amb: 'rgba(183,255,0,0.12)',
     html: `
       <div class="chat-hdr">
         <div class="chat-ava" style="background:#b7ff00;color:#060708">QA</div>
@@ -607,7 +607,7 @@ const SLIDES = [
 
   /* ===================== 14. УГАДАЙКА #2 (ОК!) ===================== */
   {
-    world: 'w-chaos', track: 'night', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-chaos', tr: 'tr-slam', track: 'night', amb: 'rgba(183,255,0,0.2)',
     html: `
       ${posterHead('ИНТЕРАКТИВ • УГАДАЙКА #2', '04:11<br>МСК')}
       <div style="margin:auto 0">
@@ -631,7 +631,7 @@ const SLIDES = [
 
   /* ===================== 15. НОЧНАЯ СМЕНА 04:11 (ДОБАВИЛИ ЖИВОЙ КОНТЕКСТ!) ===================== */
   {
-    world: 'w-chat', track: 'night', amb: 'rgba(44,245,255,0.16)',
+    world: 'w-chat', tr: 'tr-curtain', track: 'night', amb: 'rgba(44,245,255,0.16)',
     html: `
       <div class="chat-hdr">
         <div class="chat-ava" style="background:#2cf5ff;color:#060708">04</div>
@@ -663,7 +663,7 @@ const SLIDES = [
 
   /* ===================== 16. КАК ЖИЛА КОМАНДА (ПЕРЕДЕЛАЛИ СМЫСЛ И КОНТЕКСТ!) ===================== */
   {
-    world: 'w-vitrium', light: true, track: 'deadagain', amb: 'rgba(29,59,255,0.18)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'deadagain', amb: 'rgba(29,59,255,0.18)',
     html: `
       ${posterHead('ПУЛЬС ГОДА • КОГДА МЫ ГОРЕЛИ', '×2<br>ОСЕНЬ')}
       <div class="big-title sm">Как жила команда в 2026</div>
@@ -684,7 +684,7 @@ const SLIDES = [
 
   /* ===================== 17. 12 НОЯБРЯ • 329 (КАЙФ!) ===================== */
   {
-    world: 'w-crimson-poster', track: 'giveitall', amb: 'rgba(224,24,31,0.38)',
+    world: 'w-crimson-poster', tr: 'tr-flash', track: 'giveitall', amb: 'rgba(224,24,31,0.38)',
     html: `
       ${posterHead('ЭКСТРЕННЫЙ ВЫПУСК • ЧЕТВЕРГ', '12 11<br>2026')}
       <div style="margin:auto 0">
@@ -700,7 +700,7 @@ const SLIDES = [
 
   /* ===================== 18. ХРОНИКА 12 НОЯБРЯ (ДОБАВИЛИ КОНТЕКСТ!) ===================== */
   {
-    world: 'w-chat', track: 'giveitall', amb: 'rgba(224,24,31,0.24)',
+    world: 'w-chat', tr: 'tr-glitch', track: 'giveitall', amb: 'rgba(224,24,31,0.24)',
     html: `
       <div class="chat-hdr">
         <div class="chat-ava" style="background:#e0181f;color:#fff">12</div>
@@ -721,7 +721,7 @@ const SLIDES = [
 
   /* ===================== 19. ЗОЛОТЫЕ ДУЭТЫ (DIAGONAL PRISM THINK TWICE / SPREAD LOVE) ===================== */
   {
-    world: 'w-rainbow', fx: 'rainbow', track: 'batidao', amb: 'rgba(227,28,88,0.28)',
+    world: 'w-rainbow', tr: 'tr-tilt', fx: 'rainbow', track: 'batidao', amb: 'rgba(227,28,88,0.28)',
     html: `
       <div class="eyebrow" style="color:#fff">ХИМИЯ КОМАНДЫ • ДИАЛОГИ &lt; 3 МИН</div>
       <div class="big-title sm type-tilt-prism" style="margin:2px 0 12px">Золотые дуэты чата</div>
@@ -738,7 +738,7 @@ const SLIDES = [
 
   /* ===================== 20. ТОП-6 ЧАТА (GLITTER VIOLET + #1 SPOTLIGHT BANNER + SIDE RAIL) ===================== */
   {
-    world: 'w-glitter-violet', track: 'amok', amb: 'rgba(130,115,255,0.28)',
+    world: 'w-glitter-violet', tr: 'tr-curtain', track: 'amok', amb: 'rgba(130,115,255,0.28)',
     html: `
       <div class="side-rail" aria-hidden="true">CHAT 06</div>
       <div class="eyebrow" style="color:#00ff7b">ТЕЛЕМОСТ 2026 • ПОЛНЫЙ ЗАЧЁТ</div>
@@ -770,7 +770,7 @@ const SLIDES = [
 
   /* ===================== 21. ЖАВОРОНКИ VS ВЕЧЕРНИЕ СТРАЖИ (VORTEX + AM/PM SPLIT HERO!) ===================== */
   {
-    world: 'w-vortex', fx: 'vortex', track: 'amok', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-vortex', tr: 'tr-iris', fx: 'vortex', track: 'amok', amb: 'rgba(44,245,255,0.2)',
     html: `
       <div class="eyebrow" style="color:#2cf5ff">БИОРИТМЫ • КТО ОТКРЫВАЕТ И ЗАКРЫВАЕТ ЧАТ</div>
       <div class="big-title sm type-beam" style="margin-bottom:6px">Жаворонки vs Вечерние стражи</div>
@@ -793,7 +793,7 @@ const SLIDES = [
 
   /* ===================== 22. СЛОВАРЬ ГОДА (LANDSCAPE WAVE STACK!) ===================== */
   {
-    world: 'w-chaos', track: 'stagefull', amb: 'rgba(183,255,0,0.24)',
+    world: 'w-chaos', tr: 'tr-slam', track: 'stagefull', amb: 'rgba(183,255,0,0.24)',
     html: `
       <div class="eyebrow">СЛОВАРЬ ГОДА • ИНТЕРАКТИВНЫЙ ТОП-6</div>
       <div class="wave-stack"><span>О ЧЁМ МЫ ГОВОРИЛИ</span><span>О ЧЁМ МЫ ГОВОРИЛИ</span><span>О ЧЁМ МЫ ГОВОРИЛИ</span></div>
@@ -818,7 +818,7 @@ const SLIDES = [
 
   /* ===================== 23. ЗАЛ СЛАВЫ (ДОБАВИЛИ КОНТЕКСТ + КАРТОЧКИ ЦИТАТ!) ===================== */
   {
-    world: 'w-vitrium', light: true, track: 'young', amb: 'rgba(224,24,31,0.16)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'young', amb: 'rgba(224,24,31,0.16)',
     html: `
       ${posterHead('ЗАЛ СЛАВЫ • РЕАКЦИИ КОМАНДЫ', 'HALL<br>FAME')}
       <div class="big-title sm">Самые залайканные фразы года</div>
@@ -835,7 +835,7 @@ const SLIDES = [
 
   /* ===================== 24. КУНСТКАМЕРА БАГОВ 2026 (WE GO DOWN LIGHT BEAM!) ===================== */
   {
-    world: 'w-moire', fx: 'moire', track: 'young', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-moire', tr: 'tr-glitch', fx: 'moire', track: 'young', amb: 'rgba(44,245,255,0.2)',
     html: `
       <div class="eyebrow" style="color:#2cf5ff">ЯНДЕКС.ТРЕКЕР • РЕАЛЬНЫЕ НАХОДКИ</div>
       <div class="big-title sm type-beam">Кунсткамера багов 2026</div>
@@ -851,7 +851,7 @@ const SLIDES = [
 
   /* ===================== 25. NEW! СПИДРАН VS ВЫДЕРЖКА ГОДА (ТРЕКЕР) ===================== */
   {
-    world: 'w-vitrium', light: true, track: 'young', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'young', amb: 'rgba(183,255,0,0.2)',
     html: `
       ${posterHead('ЯНДЕКС.ТРЕКЕР • РЕКОРДЫ СКОРОСТИ', 'MIN /<br>DAYS')}
       <div class="big-title sm">Спидран vs Выдержка года</div>
@@ -881,7 +881,7 @@ const SLIDES = [
 
   /* ===================== 26. NEW! ЧАСЫ ПИК В ТРЕКЕРЕ (КТО КОГДА ЗАВОДИТ ТИКЕТЫ!) ===================== */
   {
-    world: 'w-chaos', track: 'young', amb: 'rgba(183,255,0,0.22)',
+    world: 'w-chaos', tr: 'tr-tilt', track: 'young', amb: 'rgba(183,255,0,0.22)',
     html: `
       ${posterHead('ЯНДЕКС.ТРЕКЕР • БИОРИТМЫ СОЗДАНИЯ', '06:00<br>18:00')}
       <div class="big-title sm">Во сколько мы заводим тикеты</div>
@@ -898,7 +898,7 @@ const SLIDES = [
 
   /* ===================== 27. АКТ III: 6 ГЕРОЕВ (БЕЗ ТЕЛЕПОРТА — ИДЁМ ПО ПОРЯДКУ!) ===================== */
   {
-    world: 'w-rainbow', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-rainbow', tr: 'tr-iris', fx: 'rainbow', track: 'young', amb: 'rgba(183,255,0,0.2)',
     html: `
       <div style="margin:auto 0;text-align:center">
         <div class="eyebrow" style="color:#fff">АКТ III • ШЕСТЬ ИСТОРИЙ</div>
@@ -917,7 +917,7 @@ const SLIDES = [
 
   /* --- 1. МАКСИМ КАЗАНЦЕВ (28–30) --- */
   {
-    world: 'w-chaos', track: 'domino', amb: 'rgba(183,255,0,0.28)',
+    world: 'w-chaos', tr: 'tr-flash', track: 'domino', amb: 'rgba(183,255,0,0.28)',
     html: `
       ${heroWho('МАКСИМ КАЗАНЦЕВ', '01')}
       <div style="margin:auto 0">
@@ -931,7 +931,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vitrium', light: true, track: 'domino', amb: 'rgba(255,204,0,0.22)',
+    world: 'w-vitrium', tr: 'tr-curtain', light: true, track: 'domino', amb: 'rgba(255,204,0,0.22)',
     html: `
       ${heroWho('МАКСИМ КАЗАНЦЕВ', '01')}
       <div class="hero-pride-card" style="background:#090a0c;color:#b7ff00;border-color:#090a0c">
@@ -949,11 +949,11 @@ const SLIDES = [
       </div>
     `
   },
-  { world: HERO_CARDS.maks.world, fx: HERO_CARDS.maks.fx, light: HERO_CARDS.maks.light, track: 'domino', amb: 'rgba(183,255,0,0.28)', html: renderHeroCard(HERO_CARDS.maks) },
+  { world: HERO_CARDS.maks.world, tr: 'tr-slam', fx: HERO_CARDS.maks.fx, light: HERO_CARDS.maks.light, track: 'domino', amb: 'rgba(183,255,0,0.28)', html: renderHeroCard(HERO_CARDS.maks) },
 
   /* --- 2. ОЛЕГ БАБИЧ (31–33) --- */
   {
-    world: 'w-cobalt-blur', light: true, track: 'rush', amb: 'rgba(29,59,255,0.32)',
+    world: 'w-cobalt-blur', tr: 'tr-curtain', light: true, track: 'rush', amb: 'rgba(29,59,255,0.32)',
     html: `
       ${heroWho('ОЛЕГ БАБИЧ', '02')}
       <div style="margin:auto 0">
@@ -967,7 +967,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-moire', fx: 'moire', track: 'rush', amb: 'rgba(56,189,248,0.22)',
+    world: 'w-moire', tr: 'tr-tilt', fx: 'moire', track: 'rush', amb: 'rgba(56,189,248,0.22)',
     html: `
       ${heroWho('ОЛЕГ БАБИЧ', '02')}
       <div class="big-title sm type-prism" style="margin-bottom:6px">Слоты, смоуки и рекорды</div>
@@ -979,11 +979,11 @@ const SLIDES = [
       </div>
     `
   },
-  { world: HERO_CARDS.oleg.world, fx: HERO_CARDS.oleg.fx, light: HERO_CARDS.oleg.light, track: 'rush', amb: 'rgba(29,59,255,0.28)', html: renderHeroCard(HERO_CARDS.oleg) },
+  { world: HERO_CARDS.oleg.world, tr: 'tr-flash', fx: HERO_CARDS.oleg.fx, light: HERO_CARDS.oleg.light, track: 'rush', amb: 'rgba(29,59,255,0.28)', html: renderHeroCard(HERO_CARDS.oleg) },
 
   /* --- 3. ДМИТРИЙ БОРОНА (34–36) — HALFTONE WAVE + БУНКЕР БУТС --- */
   {
-    world: 'w-halftone', fx: 'halftone', track: 'bunker', amb: 'rgba(232,52,20,0.42)',
+    world: 'w-halftone', tr: 'tr-glitch', fx: 'halftone', track: 'bunker', amb: 'rgba(232,52,20,0.42)',
     html: `
       ${heroWho('ДМИТРИЙ БОРОНА', '03')}
       <div style="margin:auto 0;text-align:center">
@@ -998,7 +998,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vitrium', light: true, track: 'bunker', amb: 'rgba(0,229,153,0.24)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'bunker', amb: 'rgba(0,229,153,0.24)',
     html: `
       ${heroWho('ДМИТРИЙ БОРОНА', '03')}
       <div class="split-stats" style="margin:4px 0 8px">
@@ -1014,11 +1014,11 @@ const SLIDES = [
       </div>
     `
   },
-  { world: HERO_CARDS.dimab.world, fx: HERO_CARDS.dimab.fx, light: HERO_CARDS.dimab.light, track: 'bunker', amb: 'rgba(232,52,20,0.36)', html: renderHeroCard(HERO_CARDS.dimab) },
+  { world: HERO_CARDS.dimab.world, tr: 'tr-flash', fx: HERO_CARDS.dimab.fx, light: HERO_CARDS.dimab.light, track: 'bunker', amb: 'rgba(232,52,20,0.36)', html: renderHeroCard(HERO_CARDS.dimab) },
 
   /* --- 4. ДМИТРИЙ ПРОКУДИН (37–39) --- */
   {
-    world: 'w-crimson-poster', track: 'actor', amb: 'rgba(224,24,31,0.36)',
+    world: 'w-crimson-poster', tr: 'tr-slam', track: 'actor', amb: 'rgba(224,24,31,0.36)',
     html: `
       ${heroWho('ДМИТРИЙ ПРОКУДИН', '04')}
       <div style="margin:auto 0">
@@ -1032,7 +1032,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-paper', light: true, track: 'actor', amb: 'rgba(255,90,54,0.22)',
+    world: 'w-paper', tr: 'tr-curtain', light: true, track: 'actor', amb: 'rgba(255,90,54,0.22)',
     html: `
       ${heroWho('ДМИТРИЙ ПРОКУДИН', '04')}
       <div class="big-title sm" style="margin-bottom:6px">Фотосумка-селфи, МСР и полдень</div>
@@ -1046,11 +1046,11 @@ const SLIDES = [
       </p>
     `
   },
-  { world: HERO_CARDS.dimap.world, fx: HERO_CARDS.dimap.fx, light: HERO_CARDS.dimap.light, track: 'actor', amb: 'rgba(224,24,31,0.34)', html: renderHeroCard(HERO_CARDS.dimap) },
+  { world: HERO_CARDS.dimap.world, tr: 'tr-flash', fx: HERO_CARDS.dimap.fx, light: HERO_CARDS.dimap.light, track: 'actor', amb: 'rgba(224,24,31,0.34)', html: renderHeroCard(HERO_CARDS.dimap) },
 
   /* --- 5. ДЕНИС СОЛОВЬЁВ (40–42) --- */
   {
-    world: 'w-moire', fx: 'moire', track: 'propionate', amb: 'rgba(44,245,255,0.24)',
+    world: 'w-moire', tr: 'tr-iris', fx: 'moire', track: 'propionate', amb: 'rgba(44,245,255,0.24)',
     html: `
       ${heroWho('ДЕНИС СОЛОВЬЁВ', '05')}
       <div style="margin:auto 0">
@@ -1064,7 +1064,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vitrium', light: true, track: 'propionate', amb: 'rgba(251,146,60,0.24)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'propionate', amb: 'rgba(251,146,60,0.24)',
     html: `
       ${heroWho('ДЕНИС СОЛОВЬЁВ', '05')}
       <div class="serif-title" style="font-size:27px;margin-bottom:6px">Заказы, слоты и «погружение в ии»</div>
@@ -1079,11 +1079,11 @@ const SLIDES = [
       </p>
     `
   },
-  { world: HERO_CARDS.denis.world, fx: HERO_CARDS.denis.fx, light: HERO_CARDS.denis.light, track: 'propionate', amb: 'rgba(44,245,255,0.26)', html: renderHeroCard(HERO_CARDS.denis) },
+  { world: HERO_CARDS.denis.world, tr: 'tr-tilt', fx: HERO_CARDS.denis.fx, light: HERO_CARDS.denis.light, track: 'propionate', amb: 'rgba(44,245,255,0.26)', html: renderHeroCard(HERO_CARDS.denis) },
 
   /* --- 6. РОМАН ВАСИЛЫК (43–45) --- */
   {
-    world: 'w-chaos', track: 'invisible', amb: 'rgba(183,255,0,0.3)',
+    world: 'w-chaos', tr: 'tr-curtain', track: 'invisible', amb: 'rgba(183,255,0,0.3)',
     html: `
       ${heroWho('РОМАН ВАСИЛЫК', '06')}
       <div style="margin:auto 0">
@@ -1097,7 +1097,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vortex', fx: 'vortex', track: 'invisible', amb: 'rgba(183,255,0,0.2)',
+    world: 'w-vortex', tr: 'tr-iris', fx: 'vortex', track: 'invisible', amb: 'rgba(183,255,0,0.2)',
     html: `
       ${heroWho('РОМАН ВАСИЛЫК', '06')}
       <div class="split-stats" style="margin:4px 0 8px">
@@ -1108,11 +1108,11 @@ const SLIDES = [
       <div class="t-card" style="border-color:#b7ff00;margin-top:auto"><div class="t-card-top"><span>Цитата 12 ноября</span><span class="t-tag lime">♥ 4</span></div><div class="t-title">«купить пива или выключить будильник на завтра? предпочитаю и то и другое»</div></div>
     `
   },
-  { world: HERO_CARDS.roma.world, fx: HERO_CARDS.roma.fx, light: HERO_CARDS.roma.light, track: 'invisible', amb: 'rgba(183,255,0,0.26)', html: renderHeroCard(HERO_CARDS.roma) },
+  { world: HERO_CARDS.roma.world, tr: 'tr-flash', fx: HERO_CARDS.roma.fx, light: HERO_CARDS.roma.light, track: 'invisible', amb: 'rgba(183,255,0,0.26)', html: renderHeroCard(HERO_CARDS.roma) },
 
   /* ===================== АКТ IV: ГРАНД-ФИНАЛ (46–47) ===================== */
   {
-    world: 'w-vitrium', light: true, track: 'letithappen', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'letithappen', amb: 'rgba(44,245,255,0.2)',
     html: `
       ${posterHead('КОМАНДА 2026 • ВСЁ В СБОРЕ', '06 /<br>06')}
       <div class="big-title sm">6 человек, которые держали прод</div>
@@ -1121,7 +1121,7 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-rainbow', fx: 'rainbow', track: 'letithappen', amb: 'rgba(227,28,88,0.34)',
+    world: 'w-rainbow', tr: 'tr-iris', fx: 'rainbow', track: 'letithappen', amb: 'rgba(227,28,88,0.34)',
     html: `
       ${posterHead('2026 → 2027 • РАСПАКОВКА ЗАВЕРШЕНА', '26.12<br>END')}
       <div style="margin:auto 0;text-align:center">

@@ -2155,6 +2155,106 @@ html, body {
 .hpc-v { font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 0.94; text-transform: uppercase; }
 .hpc-sub { font-size: 12px; opacity: 0.78; margin-top: 5px; line-height: 1.35; }
 
+/* 16. Motion-Designer Showreel Choreography (Content-Motivated Staggered Entrances) */
+@keyframes mSnapUp {
+  0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mPunch {
+  0% { opacity: 0; transform: scale(1.16) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes mBubbleIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mBarGrow {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+@keyframes mPodRise {
+  0% { opacity: 0; transform: translateY(36px) scaleY(0.75); transform-origin: bottom; }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); transform-origin: bottom; }
+}
+@keyframes mRibbonSlide {
+  0% { opacity: 0; transform: translateX(-28px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Staggered elements inside active slide */
+.slide.active .eyebrow,
+.slide.active .poster-head,
+.slide.active .hero-who-bar,
+.slide.active .cobrand-bar {
+  animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slide.active .big-title,
+.slide.active .serif-title,
+.slide.active .wave-stack {
+  animation: mSnapUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+.slide.active .giant-num,
+.slide.active .trophy-num {
+  animation: mPunch 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.slide.active .trophy-ribbon {
+  animation: mRibbonSlide 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+/* Data bars physically grow from left to right on arrival */
+.slide.active .swiss-bar-fill,
+.slide.active .share-fill {
+  transform-origin: left center;
+  animation: mBarGrow 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+/* Podium columns rise sequentially (#3 -> #2 -> #1) */
+.slide.active .pod-col:nth-child(3) { animation: mPodRise 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both; }
+.slide.active .pod-col:nth-child(1) { animation: mPodRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.slide.active .pod-col.first        { animation: mPodRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+
+/* Chat messages pop in like real incoming Telemost messages */
+.slide.active .chat-stream .msg:nth-child(1) { animation: mBubbleIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.slide.active .chat-stream .msg:nth-child(2) { animation: mBubbleIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.slide.active .chat-stream .msg:nth-child(3) { animation: mBubbleIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+.slide.active .chat-stream .msg:nth-child(4) { animation: mBubbleIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both; }
+.slide.active .chat-stream .msg:nth-child(5) { animation: mBubbleIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both; }
+
+/* Ticket alerts, duo cards, quote cards, duty tiles & clock rows cascade */
+.slide.active .t-card:nth-child(1),
+.slide.active .duo-card:nth-child(1),
+.slide.active .q-card:nth-child(1),
+.slide.active .clock-row:nth-child(1),
+.slide.active .dt-card:nth-child(1) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.slide.active .t-card:nth-child(2),
+.slide.active .duo-card:nth-child(2),
+.slide.active .q-card:nth-child(2),
+.slide.active .clock-row:nth-child(2),
+.slide.active .dt-card:nth-child(2) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+.slide.active .t-card:nth-child(3),
+.slide.active .duo-card:nth-child(3),
+.slide.active .q-card:nth-child(3),
+.slide.active .clock-row:nth-child(3),
+.slide.active .dt-card:nth-child(3) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.slide.active .t-card:nth-child(4),
+.slide.active .duo-card:nth-child(4),
+.slide.active .q-card:nth-child(4),
+.slide.active .clock-row:nth-child(4),
+.slide.active .dt-card:nth-child(4) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+.slide.active .t-card:nth-child(5),
+.slide.active .duo-card:nth-child(5),
+.slide.active .q-card:nth-child(5),
+.slide.active .clock-row:nth-child(5),
+.slide.active .dt-card:nth-child(5) { animation: mSnapUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+
+/* Receipt rows print sequentially */
+.slide.active .rcp-row:nth-child(odd)  { animation: mRibbonSlide 0.28s ease-out 0.10s both; }
+.slide.active .rcp-row:nth-child(even) { animation: mRibbonSlide 0.28s ease-out 0.18s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.active * { animation: none !important; transition: none !important; }
+}
+
 .toast {
   position: fixed;
   bottom: 56px;
