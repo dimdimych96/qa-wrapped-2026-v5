@@ -280,16 +280,21 @@ function heroWho(name, num) {
 }
 
 function renderHeroGrid(attrName) {
-  return `<div class="art-grid interactive nd-zone" style="margin-top:6px">
+  const tags = {
+    max: '#1 ЗАДАЧИ', oleg: '#1 СКОРОСТЬ', dimab: '#1 ДЕЖУРСТВА',
+    dimap: '#1 БАГХАНТЕР', denis: '#1 WMS & AI', roma: '#2 СПИДРАН'
+  };
+  return `<div class="deck-grid interactive nd-zone" style="margin-top:6px">
     ${Object.values(HERO_CARDS).map(h => `
-      <button class="art-tile nd-target" style="background:${h.bgHex};border-color:${h.color}55;padding:11px;justify-content:space-between;color:${h.light ? '#090a0c' : '#fff'}" ${attrName}="${h.id}">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;width:100%">
-          <span style="font-family:var(--font-mono);font-size:9px;opacity:0.65">${h.badge.split(' • ')[0]}</span>
-          <span style="font-family:var(--font-display);font-size:32px;font-weight:900;line-height:0.8;color:${h.color}">${h.heroNum}</span>
+      <button class="deck-card nd-target" style="--dc:${h.color};--dbg:${h.bgHex}" ${attrName}="${h.id}">
+        <span class="deck-wm" aria-hidden="true">${h.badge.split(' ')[0]}</span>
+        <div class="deck-top">
+          <span class="deck-tag">${tags[h.id] || h.badge}</span>
+          <span class="deck-num">${h.heroNum}</span>
         </div>
-        <div>
-          <div class="at-name" style="color:${h.light ? '#090a0c' : '#fff'}">${h.name.split(' ')[0]}</div>
-          <div class="at-role" style="color:${h.light ? '#1d3bff' : h.color};font-family:var(--font-body);font-size:10px;line-height:1.15">${h.role}</div>
+        <div class="deck-bot">
+          <div class="deck-name">${h.name}</div>
+          <div class="deck-sub">${h.role}</div>
         </div>
       </button>`).join('')}
   </div>`;
@@ -1076,19 +1081,30 @@ const SLIDES = [
     `
   },
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'propionate', amb: 'rgba(251,146,60,0.24)',
+    world: 'w-obsidian', tr: 'tr-rise', track: 'propionate', amb: 'rgba(44,245,255,0.28)',
     html: `
       ${heroWho('ДЕНИС СОЛОВЬЁВ', '05')}
-      <div class="serif-title" style="font-size:27px;margin-bottom:6px">Заказы, слоты и «погружение в ии»</div>
-      <div class="swiss-list" style="margin-top:2px">
-        <div class="swiss-row"><span class="swiss-rank">WMS</span><div class="swiss-name">Слотовые бонусы, QC-пуши, EdgeToEdge<span class="swiss-sub">Плюс фильтрация диплинков, лидерборды и крит автопринятия</span></div></div>
-        <div class="swiss-row"><span class="swiss-rank">AI</span><div class="swiss-name">Личный тикет «погружение в ии»<span class="swiss-sub">И пропавшая модалка «Вы точно отдали заказ?»</span></div></div>
-        <div class="swiss-row"><span class="swiss-rank">6×</span><div class="swiss-name">Резолюция «Не воспроизводится» (#1)</div><span class="swiss-val" style="color:#e0181f">6×</span></div>
-        <div class="swiss-row"><span class="swiss-rank">71д</span><div class="swiss-name">Выдержка: отказ от старой вёрстки</div><span class="swiss-val">144д</span></div>
+      <div class="big-title sm" style="margin-bottom:8px">Заказы, слоты и <span style="color:#2cf5ff">«погружение в ии»</span></div>
+      <div class="bento-2" style="margin-bottom:8px">
+        <div class="bento-box dark-cyan">
+          <div class="bb-k">WMS &amp; СЛОТЫ</div>
+          <div class="bb-v">316</div>
+          <div class="bb-s">тредов (#1): бонусы, QC-пуши, EdgeToEdge, диплинки</div>
+        </div>
+        <div class="bento-box dark-amber">
+          <div class="bb-k">РЕЗОЛЮЦИЯ #1</div>
+          <div class="bb-v">6×</div>
+          <div class="bb-s">«Не воспроизводится» + 71 день выдержки</div>
+        </div>
       </div>
-      <p class="lead" style="margin-top:auto;font-size:12.5px;border-left:2.5px solid #090a0c;padding-left:10px">
-        «бюджетной иишкой подрабатываю» и «я себе всех курьеров заказами заблочил)».
-      </p>
+      <div class="t-card" style="background:rgba(44,245,255,0.08);border-color:rgba(44,245,255,0.38);margin-bottom:8px">
+        <div class="t-card-top"><span style="color:#2cf5ff">Мем-тикеты года</span><span class="t-tag cyan">AI + КРИТ</span></div>
+        <div class="t-title" style="color:#fff">Личный тикет «погружение в ии», пропавшая модалка «Вы точно отдали заказ?» и крит автопринятия</div>
+      </div>
+      <div class="q-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.16);color:#fff;margin-top:auto">
+        <div class="q-text" style="color:#fff">«бюджетной иишкой подрабатываю» &amp; «я себе всех курьеров заказами заблочил)»</div>
+        <div class="q-meta" style="color:rgba(255,255,255,0.65)"><span>144 дня в чате (#2) • пик в 17:00 МСК</span><strong style="color:#2cf5ff">♥ 5</strong></div>
+      </div>
     `
   },
   { world: HERO_CARDS.denis.world, tr: 'tr-tilt', fx: HERO_CARDS.denis.fx, light: HERO_CARDS.denis.light, track: 'propionate', amb: 'rgba(44,245,255,0.26)', html: renderHeroCard(HERO_CARDS.denis) },
@@ -1124,11 +1140,11 @@ const SLIDES = [
 
   /* ===================== АКТ IV: ГРАНД-ФИНАЛ (46–47) ===================== */
   {
-    world: 'w-vitrium', tr: 'tr-rise', light: true, track: 'letithappen', amb: 'rgba(44,245,255,0.2)',
+    world: 'w-obsidian', tr: 'tr-rise', track: 'letithappen', amb: 'rgba(183,255,0,0.26)',
     html: `
-      ${posterHead('КОМАНДА 2026 • ВСЁ В СБОРЕ', '06 /<br>06')}
-      <div class="big-title sm">6 человек, которые держали прод</div>
-      <div class="nd-badge dark"><span></span>ТАПНИ НА ЛЮБУЮ КАРТОЧКУ ДЛЯ PNG</div>
+      ${posterHead('КОМАНДА 2026 • ALL-STARS DECK', '06 /<br>06')}
+      <div class="big-title sm" style="margin-bottom:4px">6 человек, которые держали прод</div>
+      <div class="nd-badge" style="margin-bottom:4px"><span></span>ТАПНИ ПО КАРТОЧКЕ ДЛЯ PNG 9:16</div>
       ${renderHeroGrid('data-jump-hero')}
     `
   },
