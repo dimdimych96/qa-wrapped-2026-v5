@@ -1248,7 +1248,30 @@ function wrapText(g, text, x, y, maxW, lh) {
     `).join('');
   }
 
-  function showSheet(kicker, title, bodyHtml) {
+  const SHEET_THEMES = {
+    chat_tops: 'sh-theme-pop',
+    receipt_tops: 'sh-theme-receipt',
+    tracker_qa: 'sh-theme-cobalt',
+    duty_closed: 'sh-theme-crimson',
+    morning_night: 'sh-theme-paper',
+    helpers_thanks: 'sh-theme-prism',
+    tracker_queues: 'sh-theme-chaos'
+  };
+
+  function clearSheetTheme() {
+    detailSheet.className = 'detail-sheet' + (sheetOpen ? ' open' : '');
+    detailSheet.style.removeProperty('--sh-bg');
+    detailSheet.style.removeProperty('--sh-accent');
+    detailSheet.style.removeProperty('--sh-accent2');
+    detailSheet.style.removeProperty('--sh-border');
+  }
+
+  function showSheet(kicker, title, bodyHtml, themeCls, customVars) {
+    clearSheetTheme();
+    if (themeCls) themeCls.split(' ').forEach(c => c && detailSheet.classList.add(c));
+    if (customVars) {
+      Object.entries(customVars).forEach(([k, v]) => detailSheet.style.setProperty(k, v));
+    }
     sheetKicker.textContent = kicker;
     sheetTitle.textContent = title;
     sheetBody.innerHTML = bodyHtml;
@@ -1267,17 +1290,27 @@ function wrapText(g, text, x, y, maxW, lh) {
     detailSheet.setAttribute('aria-hidden', 'true');
   }
 
+  function renderReceiptSheetRows(rows) {
+    return rows.map(([name, val, sub], idx) => `
+      <div class="sh-rcp-row">
+        <span>0${idx + 1} ${name.toUpperCase()}${sub ? ` (${sub})` : ''}</span>
+        <strong>${val.toLocaleString('ru-RU')}</strong>
+      </div>
+    `).join('');
+  }
+
   function openSheet(key) {
     const data = SHEETS[key];
     if (!data) return;
+    const isReceipt = (key === 'receipt_tops');
     const tabsHtml = data.tabs.length > 1
       ? `<div class="sh-tabs">${data.tabs.map((t, idx) => `<button class="sh-tab ${idx === 0 ? 'active' : ''}" data-sh-tab="${t.id}">${t.label}</button>`).join('')}</div>`
       : '';
     const panelsHtml = data.tabs.map((t, idx) =>
-      `<div class="sh-panel" data-sh-panel="${t.id}" style="display:${idx === 0 ? 'block' : 'none'}">${renderSheetBars(t.rows)}</div>`
+      `<div class="sh-panel" data-sh-panel="${t.id}" style="display:${idx === 0 ? 'block' : 'none'}">${isReceipt ? renderReceiptSheetRows(t.rows) : renderSheetBars(t.rows)}</div>`
     ).join('');
     const noteHtml = data.note ? `<div class="sh-note">${data.note}</div>` : '';
-    showSheet(data.kicker, data.title, tabsHtml + panelsHtml + noteHtml);
+    showSheet(data.kicker, data.title, tabsHtml + panelsHtml + noteHtml, SHEET_THEMES[key] || 'sh-theme-chaos');
   }
 
   function openWordSheet(word) {
@@ -1288,13 +1321,23 @@ function wrapText(g, text, x, y, maxW, lh) {
     const pct = Math.round((leader[1] / Math.max(total, 1)) * 100);
     const bodyHtml = renderSheetBars(rows.map(([n, v], i) => [n, v, i === 0 ? `${pct}% всех упоминаний` : ''])) +
       `<div class="sh-note">Главный амбассадор слова «${word}» в 2026 году — <b>${leader[0]}</b> (${leader[1]} из ${total} упоминаний).</div>`;
-    showSheet(`СЛОВАРЬ ГОДА • ${total} УПОМИНАНИЙ`, `Кто чаще всех писал «${word}»`, bodyHtml);
+    showSheet(`СЛОВАРЬ ГОДА • ${total} УПОМИНАНИЙ`, `Кто чаще всех писал «${word}»`, bodyHtml, 'sh-theme-chaos');
   }
 
   function openDossierSheet(heroId) {
     const h = HERO_CARDS[heroId];
     if (!h || !h.dossier) return;
     const d = h.dossier;
+    const avaFile = `assets/hero_${heroId}.jpg`;
+    const heroBanner = `
+      <div class="sh-hero-hdr">
+        <img class="sh-hero-ava" src="${avaFile}" alt="${h.name}" />
+        <div>
+          <div style="font-weight:800;font-size:13.5px">${h.role}</div>
+          <div style="font-family:var(--font-mono);font-size:10px;opacity:0.72;margin-top:2px">${h.footer}</div>
+        </div>
+      </div>
+    `;
     const kvsHtml = `<div class="sh-kv-grid">${d.kvs.map(([v, l]) =>
       `<div class="sh-kv"><div class="sh-kv-v">${v}</div><div class="sh-kv-l">${l}</div></div>`
     ).join('')}</div>`;
@@ -1307,7 +1350,14 @@ function wrapText(g, text, x, y, maxW, lh) {
       </div>
     `;
     const noteHtml = `<div class="sh-note">${d.note}</div>`;
-    showSheet(`ЛИЧНОЕ ДОСЬЕ 2026 • ${h.badge}`, h.name, kvsHtml + metaHtml + noteHtml);
+    const themeCls = h.light ? 'sh-light' : '';
+    showSheet(`ЛИЧНОЕ ДОСЬЕ 2026 • ${h.badge}`, h.name, heroBanner + kvsHtml + metaHtml + noteHtml, themeCls, {
+      '--sh-bg': h.bgHex,
+      '--sh-accent': h.color,
+      '--sh-accent2': h.color,
+      '--sh-border': `${h.color}55`,
+      '--sh-tab-fg': h.light ? '#fff' : '#090a0c'
+    });
   }
 
   sheetClose.addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
