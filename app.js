@@ -138,8 +138,11 @@ const AudioDirector = (() => {
     if (!enabled || player.paused) return 0;
     const tr = TRACKS[currentKey] || TRACKS.parallel;
     const t = player.currentTime || (performance.now() / 1000);
-    const beat = t * (tr.bpm / 60) * Math.PI * 2;
-    return 0.14 + Math.pow(Math.max(0, Math.sin(beat)), 4) * 0.34;
+    const beatPhase = (t * (tr.bpm / 60)) % 1;
+    // Snappy kick-drum attack + smooth exponential decay
+    const kick = Math.pow(Math.max(0, 1 - beatPhase * 1.9), 2.2);
+    const groove = 0.5 + 0.5 * Math.sin(t * (tr.bpm / 60) * Math.PI);
+    return 0.12 + kick * 0.44 + groove * 0.08;
   }
 
   return {
@@ -297,19 +300,73 @@ const CanvasFX = (() => {
     }
   }
 
+  const stageEl = document.getElementById('stage');
+  let beatColor = '255,255,255';
+  let isLightBg = false;
+
+  function drawPulse(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : (0.06 + Math.sin(t * 1.6) * 0.03);
+    const cx = W * 0.5, cy = H * 0.46;
+    const strokeRgb = isLightBg ? '9,10,12' : beatColor;
+
+    // 1. Subtle radial bass breath behind content
+    const halo = g.createRadialGradient(cx, cy, 10, cx, cy, 170 + b * 180);
+    halo.addColorStop(0, `rgba(${strokeRgb},${(isLightBg ? 0.08 : 0.16) * (0.4 + b * 1.4)})`);
+    halo.addColorStop(1, 'transparent');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, W, H);
+
+    // 2. 4 organic topographic sound rings breathing with the kick
+    for (let r = 0; r < 4; r++) {
+      const baseR = 68 + r * 56 + b * (38 + r * 14);
+      g.beginPath();
+      for (let a = 0; a <= Math.PI * 2 + 0.12; a += 0.16) {
+        const wob = Math.sin(a * 3 + t * 1.8 + r) * (4 + b * 18) + Math.cos(a * 2 - t * 1.2) * 4;
+        const x = cx + Math.cos(a) * (baseR + wob);
+        const y = cy + Math.sin(a) * (baseR * 1.18 + wob);
+        a === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.closePath();
+      g.strokeStyle = `rgba(${strokeRgb},${(isLightBg ? 0.22 : 0.20) - r * 0.035})`;
+      g.lineWidth = 1.1 + b * 1.6;
+      g.stroke();
+    }
+
+    // 3. Minimal bottom waveform bars right above the Now Playing pill
+    const barCount = 28;
+    const bw = (W - 44) / barCount;
+    for (let i = 0; i < barCount; i++) {
+      const wave = Math.abs(Math.sin(t * 3.4 + i * 0.45)) * 0.65 + Math.abs(Math.cos(t * 2.1 - i * 0.3)) * 0.35;
+      const bh = 3 + wave * (10 + b * 46);
+      g.fillStyle = `rgba(${strokeRgb},${isLightBg ? 0.14 : 0.12})`;
+      g.fillRect(22 + i * bw, H - 48 - bh, Math.max(2, bw - 4), bh);
+    }
+  }
+
   function frame() {
     const bass = AudioDirector.getBassEnergy();
-    t += 0.012 + bass * 0.025;
+    t += 0.012 + bass * 0.028;
+    if (stageEl) stageEl.style.setProperty('--beat', (bass * 1.6).toFixed(3));
     if (mode === 'vortex') drawVortex(bass);
     else if (mode === 'halftone') drawHalftone(bass);
     else if (mode === 'rainbow') drawRainbow(bass);
     else if (mode === 'moire') drawMoire(bass);
+    else if (mode === 'pulse') drawPulse(bass);
     else g.clearRect(0, 0, W, H);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  return { setMode: (m) => { mode = m || 'none'; } };
+  return {
+    setMode: (m, ambStr, lightFlag) => {
+      mode = m || 'pulse';
+      isLightBg = !!lightFlag;
+      canvas.style.zIndex = mode === 'pulse' ? '7' : '3';
+      const match = (ambStr || '').match(/rgba?\((\d+\s*,\s*\d+\s*,\s*\d+)/);
+      beatColor = match ? match[1] : '183,255,0';
+    }
+  };
 })();
 
 /* ==========================================================================
@@ -741,7 +798,7 @@ function wrapText(g, text, x, y, maxW, lh) {
     });
     shell.classList.toggle('light-slide', !!s.light);
     shell.classList.toggle('gate-slide', !!s.gate);
-    CanvasFX.setMode(s.fx || 'none');
+    CanvasFX.setMode(s.fx || 'pulse', s.amb, !!s.light);
     stage.style.setProperty('--amb', s.amb || 'rgba(183,255,0,0.16)');
 
     slideNumTag.textContent = `${cur + 1}/${TOTAL}`;
