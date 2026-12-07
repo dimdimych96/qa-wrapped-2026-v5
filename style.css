@@ -87,10 +87,16 @@ html, body {
   inset: 0;
   z-index: 28;
   pointer-events: none;
-  opacity: 0.065;
+  opacity: 0.16;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  filter: contrast(215%) brightness(106%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.18' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+.shell.light-slide .film-grain {
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  filter: contrast(195%) brightness(108%);
 }
 
 /* Clean screenshot mode hides top chrome & floating pills cleanly */
@@ -2003,29 +2009,29 @@ html, body {
   flex-shrink: 0;
 }
 
-/* 14. Transitions Spike (Slides 1-10): GPU-accelerated signature transitions */
-.slide.tr-iris { clip-path: circle(8% at 50% 50%); transform: scale(1.04); opacity: 0; transition: clip-path 0.44s cubic-bezier(0.16, 1, 0.3, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
+/* 14. Transitions: Deliberate Cinematic Pacing (0.56s - 0.68s) */
+.slide.tr-iris { clip-path: circle(6% at 50% 50%); transform: scale(1.06); opacity: 0; transition: clip-path 0.64s cubic-bezier(0.16, 1, 0.3, 1), transform 0.64s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease; }
 .slide.tr-iris.active { clip-path: circle(120% at 50% 50%); transform: scale(1); opacity: 1; }
 
-.slide.tr-flash { transform: scale(1.08); filter: brightness(2.1) contrast(1.25); opacity: 0; transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), filter 0.38s ease-out, opacity 0.2s ease; }
+.slide.tr-flash { transform: scale(1.1); filter: brightness(2.2) contrast(1.25); opacity: 0; transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1), filter 0.58s ease-out, opacity 0.3s ease; }
 .slide.tr-flash.active { transform: scale(1); filter: brightness(1) contrast(1); opacity: 1; }
 
-.slide.tr-print { clip-path: inset(0 0 100% 0); transform: translateY(-16px); opacity: 0; transition: clip-path 0.46s cubic-bezier(0.16, 1, 0.3, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease; }
+.slide.tr-print { clip-path: inset(0 0 100% 0); transform: translateY(-20px); opacity: 0; transition: clip-path 0.66s cubic-bezier(0.16, 1, 0.3, 1), transform 0.66s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease; }
 .slide.tr-print.active { clip-path: inset(0 0 0 0); transform: translateY(0); opacity: 1; }
 
-.slide.tr-slam { transform: scale(1.18) rotate(-2deg); opacity: 0; transition: transform 0.34s cubic-bezier(0.18, 0.89, 0.32, 1.15), opacity 0.22s ease; }
+.slide.tr-slam { transform: scale(1.2) rotate(-2.5deg); opacity: 0; transition: transform 0.54s cubic-bezier(0.18, 0.89, 0.32, 1.12), opacity 0.32s ease; }
 .slide.tr-slam.active { transform: scale(1) rotate(0deg); opacity: 1; }
 
-.slide.tr-curtain { clip-path: inset(0 100% 0 0); transform: translateX(18px); opacity: 0; transition: clip-path 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease; }
+.slide.tr-curtain { clip-path: inset(0 100% 0 0); transform: translateX(24px); opacity: 0; transition: clip-path 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease; }
 .slide.tr-curtain.active { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
 
-.slide.tr-tilt { transform: translateY(28px) skewY(3.5deg); opacity: 0; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease; }
+.slide.tr-tilt { transform: translateY(34px) skewY(4deg); opacity: 0; transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease; }
 .slide.tr-tilt.active { transform: translateY(0) skewY(0deg); opacity: 1; }
 
-.slide.tr-rise { transform: translateY(42px) scale(0.95); opacity: 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease; }
+.slide.tr-rise { transform: translateY(48px) scale(0.94); opacity: 0; transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease; }
 .slide.tr-rise.active { transform: translateY(0) scale(1); opacity: 1; }
 
-.slide.tr-glitch { transform: translateX(-22px) skewX(7deg) scale(1.06); filter: brightness(1.7) saturate(1.6); opacity: 0; transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.34s ease, opacity 0.18s ease; }
+.slide.tr-glitch { transform: translateX(-28px) skewX(8deg) scale(1.08); filter: brightness(1.8) saturate(1.6); opacity: 0; transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), filter 0.54s ease, opacity 0.28s ease; }
 .slide.tr-glitch.active { transform: translateX(0) skewX(0deg) scale(1); filter: brightness(1) saturate(1); opacity: 1; }
 
 /* Dynamic #1 Spotlight Banner inside Slide 21 tabs */
@@ -2261,7 +2267,7 @@ html, body {
   transform: translateX(-110%) skewX(-12deg);
 }
 .cinema-wipe.fire {
-  animation: cWipeSweep 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cWipeSweep 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .cw-code {
   font-family: var(--font-mono);
@@ -2417,15 +2423,15 @@ html, body {
 /* Matched-Element Morph Transition (Magic Move) & Exit Choreography */
 .slide.leaving-fwd {
   opacity: 0;
-  transform: perspective(900px) scale(0.92) translateX(-28px) rotateY(4deg);
-  filter: blur(2px);
-  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+  transform: perspective(900px) scale(0.90) translateX(-34px) rotateY(5deg);
+  filter: blur(3px);
+  transition: opacity 0.48s ease, transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), filter 0.48s ease;
 }
 .slide.leaving-back {
   opacity: 0;
-  transform: perspective(900px) scale(0.92) translateX(28px) rotateY(-4deg);
-  filter: blur(2px);
-  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+  transform: perspective(900px) scale(0.90) translateX(34px) rotateY(-5deg);
+  filter: blur(3px);
+  transition: opacity 0.48s ease, transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), filter 0.48s ease;
 }
 .morph-ghost {
   position: absolute;

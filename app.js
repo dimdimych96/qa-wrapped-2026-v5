@@ -744,7 +744,122 @@ const CanvasFX = (() => {
     }
   }
 
-  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo']);
+  // 12. Eclipse (ptrn board: dark moon + crimson corona + vertical beam)
+  function drawEclipse(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const cx = W * 0.5, cy = H * 0.44, r = 96 + b * 24;
+    const corona = g.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.9);
+    corona.addColorStop(0, `rgba(255,48,32,${0.32 + b * 0.42})`);
+    corona.addColorStop(0.5, `rgba(255,150,40,${0.12 + b * 0.2})`);
+    corona.addColorStop(1, 'transparent');
+    g.fillStyle = corona;
+    g.fillRect(0, 0, W, H);
+    // Vertical eclipse beam
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, 'transparent');
+    bg.addColorStop(0.5, `rgba(255,175,80,${0.22 + b * 0.36})`);
+    bg.addColorStop(1, 'transparent');
+    g.fillStyle = bg;
+    g.fillRect(cx - 1.5, 0, 3, H);
+    // Dark moon disc
+    g.beginPath();
+    g.arc(cx, cy, r * 0.82, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(5,5,8,0.86)';
+    g.fill();
+  }
+
+  // 13. Nebula (ptrn board: deep violet & amber storm clouds)
+  function drawNebula(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    const puffs = [
+      { x: 0.25, y: 0.75, r: 160, c: `rgba(109,40,217,${0.22 + b * 0.26})` },
+      { x: 0.72, y: 0.78, r: 170, c: `rgba(255,107,0,${0.16 + b * 0.24})` },
+      { x: 0.50, y: 0.65, r: 190, c: `rgba(190,24,93,${0.14 + b * 0.20})` }
+    ];
+    for (let i = 0; i < puffs.length; i++) {
+      const p = puffs[i];
+      const px = p.x * W + Math.sin(t * 0.5 + i * 2) * 24;
+      const py = p.y * H + Math.cos(t * 0.4 + i) * 18;
+      const rad = p.r * (0.95 + b * 0.35);
+      const gr = g.createRadialGradient(px, py, 10, px, py, rad);
+      gr.addColorStop(0, p.c);
+      gr.addColorStop(1, 'transparent');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, W, H);
+    }
+  }
+
+  // 14. Prism (type26.12 Forget me not: diagonal glass refraction beams)
+  function drawPrism(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    for (let i = 0; i < 5; i++) {
+      const x = ((i * 95 + t * 28) % (W + 140)) - 70;
+      const w = 36 + b * 34;
+      const gr = g.createLinearGradient(x, 0, x + w, H);
+      gr.addColorStop(0, 'transparent');
+      gr.addColorStop(0.5, colRgba((isLightBg ? 0.14 : 0.16) + b * 0.18));
+      gr.addColorStop(1, 'transparent');
+      g.save();
+      g.transform(1, 0, -0.28, 1, 0, 0);
+      g.fillStyle = gr;
+      g.fillRect(x, 0, w, H);
+      g.restore();
+    }
+  }
+
+  // 15. CRT (26.12 scanlines + RGB glitch bars on kick)
+  function drawCRT(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    g.fillStyle = colRgba(isLightBg ? 0.06 : 0.08);
+    for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 1);
+    const bars = Math.floor(2 + b * 7);
+    for (let i = 0; i < bars; i++) {
+      const y = ((Math.sin(t * 6.3 + i * 2.1) * 0.5 + 0.5) * H);
+      const h = 2 + b * 8;
+      g.fillStyle = i % 2 === 0 ? `rgba(44,245,255,${0.12 + b * 0.25})` : `rgba(255,45,149,${0.12 + b * 0.25})`;
+      g.fillRect(0, y, W, h);
+    }
+  }
+
+  // 16. Riso (ptrn cat: diagonal risograph hatch bands)
+  function drawRiso(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.06;
+    g.strokeStyle = colRgba((isLightBg ? 0.14 : 0.14) + b * 0.18);
+    g.lineWidth = 1.2 + b * 1.4;
+    const gap = 26 - Math.floor(b * 6);
+    for (let d = -H; d < W + H; d += gap) {
+      g.beginPath();
+      g.moveTo(d, 0);
+      g.lineTo(d - H * 0.35, H);
+      g.stroke();
+    }
+  }
+
+  // 17. Kinetic (architectural coordinate grid + pulsing + markers)
+  function drawKinetic(bass) {
+    g.clearRect(0, 0, W, H);
+    const b = bass > 0.01 ? bass : 0.05;
+    const step = 64;
+    const ox = (t * 14) % step, oy = (t * 10) % step;
+    g.strokeStyle = colRgba((isLightBg ? 0.14 : 0.12) + b * 0.16);
+    g.lineWidth = 1;
+    for (let x = ox; x < W; x += step) {
+      for (let y = oy; y < H; y += step) {
+        const sz = 3 + b * 5;
+        g.beginPath();
+        g.moveTo(x - sz, y); g.lineTo(x + sz, y);
+        g.moveTo(x, y - sz); g.lineTo(x, y + sz);
+        g.stroke();
+      }
+    }
+  }
+
+  const BG_MODES = new Set(['pulse', 'sonar', 'speedlines', 'spotlight', 'horizon', 'seismic', 'bokeh', 'equalizer', 'kaleido', 'radar', 'vicecity', 'slowmo', 'eclipse', 'nebula', 'prism', 'crt', 'riso', 'kinetic']);
 
   function frame() {
     const bass = AudioDirector.getBassEnergy();
@@ -756,6 +871,12 @@ const CanvasFX = (() => {
     else if (mode === 'moire') drawMoire(bass);
     else if (mode === 'vicecity') drawViceCity(bass);
     else if (mode === 'slowmo') drawSlowMo(bass);
+    else if (mode === 'eclipse') drawEclipse(bass);
+    else if (mode === 'nebula') drawNebula(bass);
+    else if (mode === 'prism') drawPrism(bass);
+    else if (mode === 'crt') drawCRT(bass);
+    else if (mode === 'riso') drawRiso(bass);
+    else if (mode === 'kinetic') drawKinetic(bass);
     else if (mode === 'sonar') drawSonar(bass);
     else if (mode === 'speedlines') drawSpeedlines(bass);
     else if (mode === 'spotlight') drawSpotlight(bass);
@@ -1243,13 +1364,44 @@ function wrapText(g, text, x, y, maxW, lh) {
 
     const anim = ghost.animate([
       { transform: 'translate3d(0,0,0) scale(1,1)', opacity: 0.96, filter: 'blur(0px)' },
-      { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 - 10}px, 0) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, opacity: 0.85, filter: 'blur(1px)' },
+      { transform: `translate3d(${dx * 0.5}px, ${dy * 0.5 - 12}px, 0) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, opacity: 0.85, filter: 'blur(1px)' },
       { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`, opacity: 0, filter: 'blur(0px)' }
-    ], { duration: 430, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    ], { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
 
-    setTimeout(() => toEl.classList.remove('morph-hide'), 280);
+    setTimeout(() => toEl.classList.remove('morph-hide'), 380);
     anim.onfinish = () => ghost.remove();
   }
+
+  // Subtle film-shutter sound design on slide switch (separate AudioContext, safe for iOS)
+  let sfxCtx = null;
+  function playTransitionSfx() {
+    if (!AudioDirector.isEnabled()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === 'suspended') sfxCtx.resume();
+      const now = sfxCtx.currentTime;
+      const osc = sfxCtx.createOscillator();
+      const g = sfxCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(78, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.065);
+      g.gain.setValueAtTime(0.055, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.connect(g); g.connect(sfxCtx.destination);
+      osc.start(now); osc.stop(now + 0.075);
+    } catch {}
+  }
+
+  // Unique per-slide FX choreography (zero adjacent repeats, radar used once on Slide 11)
+  const SLIDE_FX_48 = [
+    'vortex', 'sonar', 'kinetic', 'moire', 'crt', 'speedlines', 'riso', 'spotlight', 'prism', 'eclipse',
+    'radar', 'nebula', 'vortex', 'horizon', 'crt', 'slowmo', 'horizon', 'seismic', 'spotlight', 'rainbow',
+    'bokeh', 'vortex', 'riso', 'prism', 'moire', 'kinetic', 'nebula', 'vicecity', 'equalizer', 'prism',
+    'equalizer', 'kaleido', 'moire', 'kinetic', 'halftone', 'eclipse', 'halftone', 'spotlight', 'riso', 'crt',
+    'moire', 'horizon', 'moire', 'slowmo', 'vortex', 'vortex', 'kaleido', 'rainbow'
+  ];
 
   const cinemaWipe = document.getElementById('cinemaWipe');
   const cwCode = document.getElementById('cwCode');
@@ -1270,7 +1422,8 @@ function wrapText(g, text, x, y, maxW, lh) {
       const leaveCls = cur > prevCur ? 'leaving-fwd' : 'leaving-back';
       prevNode.classList.remove('leaving-fwd', 'leaving-back');
       prevNode.classList.add(leaveCls);
-      setTimeout(() => prevNode.classList.remove('leaving-fwd', 'leaving-back'), 390);
+      setTimeout(() => prevNode.classList.remove('leaving-fwd', 'leaving-back'), 540);
+      playTransitionSfx();
     }
 
     if (cinemaWipe && prevCur !== cur) {
@@ -1287,16 +1440,7 @@ function wrapText(g, text, x, y, maxW, lh) {
     });
     shell.classList.toggle('light-slide', !!s.light);
     shell.classList.toggle('gate-slide', !!s.gate);
-    const TRACK_FX = {
-      parallel: 'sonar', f1: 'speedlines', crown: 'spotlight',
-      daylight: 'horizon', night: 'horizon',
-      deadagain: 'seismic', giveitall: 'seismic', stagefull: 'seismic',
-      amok: 'bokeh', young: 'bokeh',
-      domino: 'equalizer', rush: 'kaleido', bunker: 'radar',
-      actor: 'spotlight', propionate: 'horizon', invisible: 'sonar',
-      letithappen: 'kaleido'
-    };
-    const resolvedFx = (s.fx && s.fx !== 'none') ? s.fx : (TRACK_FX[s.track] || 'pulse');
+    const resolvedFx = (s.fx && s.fx !== 'none') ? s.fx : (SLIDE_FX_48[cur] || 'kinetic');
     CanvasFX.setMode(resolvedFx, s.amb, !!s.light, s.track);
     stage.style.setProperty('--amb', s.amb || 'rgba(183,255,0,0.16)');
 
