@@ -11,7 +11,7 @@ const TRACKS = {
   stagefull:   { file: 'audio/07_memes.mp3',          label: 'ZXKAI — NO BATIDAO',                      mood: 'phonk',   bpm: 130 },
   f1:          { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
   shadows:     { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
-  crown:       { file: 'audio/03_heavy_crown.mp3',    label: 'Linkin Park — Heavy Is the Crown',        mood: 'rock',    bpm: 132 },
+  crown:       { file: 'audio/03_boss_stage.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
   daylight:    { file: 'audio/04_daylight.mp3',       label: 'Max Richter — On The Nature Of Daylight', mood: 'strings', bpm: 64  },
   night:       { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
   deadagain:   { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
@@ -391,7 +391,7 @@ const SLIDES = [
       </div>
       <div class="leader-spotlight">
         <div><div class="eyebrow" style="color:#b7ff00;margin-bottom:2px">#01 АБСОЛЮТНЫЙ ЛИДЕР</div><div class="ls-name">Максим Казанцев</div><div class="ls-sub">Почти половина закрытых тикетов команды</div></div>
-        <div class="ls-num">476</div>
+        <div class="ls-num glint-host">476</div>
       </div>
       <div class="rank-grid-5">
         <div class="rg-item"><div class="rg-who">02 Олег Бабич<small>138 в QA</small></div><div class="rg-val">146</div></div>
@@ -404,22 +404,25 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 6. 993 СОЗДАНО / 3 466 НА РАДАРЕ (СВЕТЛАЯ БУМАГА + ПОЛОСЫ!) ===================== */
+  /* ===================== 6. 993 СОЗДАНО / 3 466 В НАБЛЮДЕНИИ (ЯСНАЯ РАСШИФРОВКА!) ===================== */
   {
     world: 'w-paper', light: true, track: 'f1', amb: 'rgba(29,59,255,0.16)',
     html: `
-      ${posterHead('ОХВАТ ТРЕКЕРА • 2026', '04 12<br>26')}
-      <div class="split-stats" style="margin-bottom:8px">
-        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c"><div class="split-v" data-count="993">993</div><div class="split-l">тикетов создано</div></div>
-        <div class="split-box"><div class="split-v type-cobalt" data-count="3466">3 466</div><div class="split-l">на радаре команды</div></div>
+      ${posterHead('ЯНДЕКС.ТРЕКЕР • ОХВАТ КОМАНДЫ', '04 12<br>26')}
+      <div class="split-stats" style="margin-bottom:6px">
+        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c"><div class="split-v" data-count="993">993</div><div class="split-l">тикетов завели сами</div></div>
+        <div class="split-box"><div class="split-v type-cobalt" data-count="3466">3 466</div><div class="split-l">в наблюдении (followers)</div></div>
       </div>
+      <p class="lead" style="font-size:11.5px;opacity:0.74;margin-bottom:4px">
+        993 задачи и бага мы создали сами — а ещё за 3 466 тикетами следили как наблюдатели, чтобы правки и баги смежников не уехали в прод мимо нас.
+      </p>
       <div class="swiss-list" style="margin-top:2px">
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>01 Максим Казанцев <small style="opacity:0.6">• 1 612 на радаре</small></span><span class="swiss-bar-num" style="color:#1d3bff">615</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill accent-cobalt" style="width:100%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>02 Дмитрий Борона <small style="opacity:0.6">• 363 на радаре</small></span><span class="swiss-bar-num">110</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:42%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>03 Дмитрий Прокудин <small style="opacity:0.6">• 406 на радаре</small></span><span class="swiss-bar-num">99</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:38%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>04 Денис Соловьёв <small style="opacity:0.6">• 461 на радаре (#2)</small></span><span class="swiss-bar-num">78</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:32%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Олег Бабич <small style="opacity:0.6">• 451 на радаре (#3)</small></span><span class="swiss-bar-num">58</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:26%"></div></div></div>
-        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык <small style="opacity:0.6">• 173 на радаре</small></span><span class="swiss-bar-num">33</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:18%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>01 Максим Казанцев <small style="opacity:0.6">• 1 612 в наблюдении</small></span><span class="swiss-bar-num" style="color:#1d3bff">615</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill accent-cobalt" style="width:100%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>02 Дмитрий Борона <small style="opacity:0.6">• 363 в наблюдении</small></span><span class="swiss-bar-num">110</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:42%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>03 Дмитрий Прокудин <small style="opacity:0.6">• 406 в наблюдении</small></span><span class="swiss-bar-num">99</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:38%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>04 Денис Соловьёв <small style="opacity:0.6">• 461 в наблюдении (#2)</small></span><span class="swiss-bar-num">78</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:32%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Олег Бабич <small style="opacity:0.6">• 451 в наблюдении (#3)</small></span><span class="swiss-bar-num">58</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:26%"></div></div></div>
+        <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык <small style="opacity:0.6">• 173 в наблюдении</small></span><span class="swiss-bar-num">33</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:18%"></div></div></div>
       </div>
     `
   },
@@ -445,45 +448,51 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (СОЧНАЯ МЯТА + ПОДИУМ!) ===================== */
+  /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (ЭХО 243 + ПОДИУМ + БЛОК 70% ВНИЗУ!) ===================== */
   {
     world: 'w-mint-pop', light: true, track: 'f1', amb: 'rgba(0,223,148,0.3)',
     html: `
+      <div class="echo-bg" aria-hidden="true"><span>243</span><span>243</span><span>243</span></div>
       <div class="eyebrow">ОХОТА НА БАГИ • 243 ДЬЮТА</div>
       <div class="big-title">Главные багхантеры года</div>
-      <p class="lead" style="font-size:12.5px;opacity:0.78">Сколько инцидентов и багов каждый лично занёс в очередь дежурства</p>
-      <div class="podium-grid">
+      <p class="lead" style="font-size:12px;opacity:0.8">Сколько инцидентов и багов каждый лично занёс в очередь дежурства</p>
+      <div class="podium-grid" style="margin:10px 0 8px">
         <div class="pod-col">
           <div class="pod-num">56</div>
-          <div class="pod-bar" style="height:144px;background:rgba(6,23,16,0.1)"><span class="pod-rank">#02</span><span class="pod-name">Денис<br>Соловьёв</span></div>
+          <div class="pod-bar" style="height:132px;background:rgba(6,23,16,0.12)"><span class="pod-rank">#02</span><span class="pod-name">Денис<br>Соловьёв</span></div>
         </div>
         <div class="pod-col first">
           <div class="pod-num" style="color:#061710">60</div>
-          <div class="pod-bar" style="height:182px"><span class="pod-rank">#01</span><span class="pod-name">Дмитрий<br>Прокудин</span></div>
+          <div class="pod-bar" style="height:166px"><span class="pod-rank">#01</span><span class="pod-name">Дмитрий<br>Прокудин</span></div>
         </div>
         <div class="pod-col">
           <div class="pod-num">54</div>
-          <div class="pod-bar" style="height:126px;background:rgba(6,23,16,0.1)"><span class="pod-rank">#03</span><span class="pod-name">Дмитрий<br>Борона</span></div>
+          <div class="pod-bar" style="height:116px;background:rgba(6,23,16,0.12)"><span class="pod-rank">#03</span><span class="pod-name">Дмитрий<br>Борона</span></div>
         </div>
       </div>
-      <div class="pod-rest">
+      <div class="pod-rest" style="margin-bottom:10px">
         <div class="pod-mini"><b>27</b><span>04 Олег</span></div>
         <div class="pod-mini"><b>25</b><span>05 Максим</span></div>
         <div class="pod-mini"><b>21</b><span>06 Роман</span></div>
       </div>
+      <div class="share-box">
+        <div class="share-top"><span style="color:#b7ff00">ТОП-3 = 170 ИЗ 243 ДЬЮТОВ</span><span>70%</span></div>
+        <div class="share-bar"><div class="share-fill" style="width:70%"></div></div>
+        <div class="share-note">Дима П., Денис и Дима Б. поймали 70% всех багов команды — разрыв между первым и третьим местом всего 6 тикетов!</div>
+      </div>
     `
   },
 
-  /* ===================== 9. БОСС-ФАЙТ 2026 ===================== */
+  /* ===================== 9. БОСС-ФАЙТ 2026 (УБРАЛИ LINKIN PARK -> STAGE + NIGHT-FLASH HUD) ===================== */
   {
     world: 'w-art', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
     html: `
-      <div style="margin-top:4px">
-        <div class="eyebrow" style="color:#ff5a5f;opacity:0.95">HEAVY IS THE CROWN • ЗАЩИТА ПРОДА</div>
+      <div class="cam-hud"><span class="cam-rec">REC • PROD SHIELD</span><span>ISO 3200 • 2026</span></div>
+      <div style="margin-top:2px">
         <div class="big-title xl type-crimson">БОСС-ФАЙТ</div>
       </div>
       <div style="margin-top:auto">
-        <div class="giant-num xl type-crimson" style="margin-bottom:2px" data-count="29">29</div>
+        <div class="giant-num xl type-crimson glint-host" style="margin-bottom:2px" data-count="29">29</div>
         <div class="tech-spec"><span>КРИТОВ И БЛОКЕРОВ ОСТАНОВЛЕНО</span>${OSC_SVG}</div>
         <p class="lead" style="font-size:13px;opacity:0.88">
           Те самые баги, которые могли положить логин, сломать маршруты курьеров или оборвать поддержку — но не доехали до прода.
@@ -492,10 +501,11 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (СИРЕНЕВЫЙ ГЛИТТЕР + НЕОН 26.12!) ===================== */
+  /* ===================== 10. ГЛАВНЫЕ ПЕРЕХВАТЫ (БОКОВАЯ ТИПОГРАФИКА + FROSTED VERDICT ВНИЗУ!) ===================== */
   {
     world: 'w-glitter-violet', track: 'crown', amb: 'rgba(130,115,255,0.3)',
     html: `
+      <div class="side-rail" aria-hidden="true">CRITICAL</div>
       <div class="eyebrow" style="color:#00ff7b;opacity:0.92">ДОСКА СПАСЁННОГО ПРОДА</div>
       <div class="big-title sm">Главные перехваты года</div>
       <div class="ticket-stack">
@@ -505,26 +515,34 @@ const SLIDES = [
         <div class="t-card"><div class="t-card-top"><span>Олег Бабич</span><span class="t-tag cobalt">CRITICAL</span></div><div class="t-title">Дожал фикс вложений в чате поддержки у смежников</div></div>
         <div class="t-card"><div class="t-card-top"><span>Денис Соловьёв</span><span class="t-tag">CRITICAL</span></div><div class="t-title">Поймал неразворачивание Про при автопринятии заказа</div></div>
       </div>
+      <div class="frosted-verdict">
+        <div class="fv-back">0 КРИТОВ В ПРОДЕ</div>
+        <div class="fv-lens">ПЕРЕХВАЧЕНО ДО РЕЛИЗА</div>
+        <div class="fv-sub">Все 29 критов и блокеров остановили на тестинге и смоуках.</div>
+      </div>
     `
   },
 
-  /* ===================== 11. ГЕОГРАФИЯ ТРЕКЕРА: 76 ЭСКАЛАЦИЙ + 11 ОЧЕРЕДЕЙ! ===================== */
+  /* ===================== 11. ВСЮДУ СВОИ ЛЮДИ (ВСТРОЕННЫЕ ВКЛАДКИ ПРЯМО НА СЛАЙДЕ БЕЗ КНОПКИ!) ===================== */
   {
     world: 'w-cobalt-blur', light: true, track: 'crown', amb: 'rgba(29,59,255,0.24)',
     html: `
-      ${posterHead('КРОСС-КОМАНДНЫЙ ОХВАТ • ТРЕКЕР', '11<br>TEAMS')}
-      <div class="big-title sm type-cobalt">Всюду свои люди</div>
-      <div class="split-stats">
-        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c"><div class="split-v" data-count="76">76</div><div class="split-l">эскалаций смежникам</div></div>
-        <div class="split-box"><div class="split-v" style="color:#1d3bff">11</div><div class="split-l">разных очередей (#1 Дима Б.)</div></div>
+      <div class="side-rail" aria-hidden="true">TEAMS 26</div>
+      <div class="big-title sm type-cobalt" style="margin-bottom:6px">Всюду свои люди</div>
+      <div class="split-stats" style="margin:2px 0 6px">
+        <div class="split-box" style="background:#090a0c;color:#b7ff00;border-color:#090a0c;padding:9px 11px"><div class="split-v" style="font-size:44px" data-count="76">76</div><div class="split-l">эскалаций смежникам</div></div>
+        <div class="split-box" style="padding:9px 11px"><div class="split-v" style="font-size:44px;color:#1d3bff">11</div><div class="split-l">команд Яндекса (#1 Дима Б.)</div></div>
       </div>
-      <div class="q-chips">
-        <span class="q-chip">Такси</span><span class="q-chip">Еда</span><span class="q-chip">Яндекс Байки</span><span class="q-chip">Поддержка</span><span class="q-chip">Фотоконтроль</span><span class="q-chip">Безопасность</span><span class="q-chip">Платформа Про</span>
+      <div class="top-tabs interactive" data-top-group="queues-inline" style="margin:4px 0 8px">
+        <button class="top-tab nd-target active" data-tab="q-teams">Очереди Яндекса</button>
+        <button class="top-tab nd-target" data-tab="q-wontfix">«Не воспр.» + Won’t Fix</button>
       </div>
-      <p class="lead" style="font-size:12.5px;opacity:0.8;margin-top:4px">
-        Лидер по числу эскалаций — <b>Максим (38)</b> и <b>Дима Б. (17)</b>. По числу разных команд Яндекса, куда удалось достучаться — <b>Дима Б. (11)</b>, <b>Максим (7)</b>, <b>Денис (6)</b>.
-      </p>
-      <button class="drill-btn dark nd-target interactive" data-sheet="tracker_queues"><span class="drill-dot"></span>Топ очередей и «Не воспроизводится» →</button>
+      <div class="top-panel active" id="q-teams">
+        ${renderInlineTop([['Дима Б.', 11, 'Такси, Еда, Байки, Безоп.'], ['Максим', 7, 'Автотесты, Байки, Про'], ['Денис', 6, 'Такси, QC, Про'], ['Дима П.', 5, 'Такси, Поддержка, Про'], ['Олег', 4, 'Такси, Про'], ['Роман', 2, 'Лазерный фокус']], 'accent-cobalt')}
+      </div>
+      <div class="top-panel" id="q-wontfix">
+        ${renderInlineTop([['Дима П.', 12, '4 не воспр. + 8 won’t fix'], ['Дима Б.', 9, '5 не воспр. + 4 won’t fix'], ['Денис', 9, '6 не воспр. (#1!)'], ['Олег', 4, '72% уходит в фикс'], ['Роман', 3, '1 не воспр. + 2 won’t fix'], ['Максим', 1, '95%+ берут в работу!']], 'accent-red')}
+      </div>
     `
   },
 
