@@ -607,7 +607,7 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   SLIDES.forEach((s, i) => {
     const sec = document.createElement('section');
-    sec.className = `slide ${s.world}`;
+    sec.className = `slide ${s.world}${s.tr ? ' ' + s.tr : ''}`;
     if (s.art) sec.style.backgroundImage = `url('${s.art}')`;
     sec.innerHTML = s.html;
     slidesEl.appendChild(sec);

@@ -8,7 +8,7 @@ const TRACKS = {
   parallel:    { file: 'audio/01_parallel.mp3',       label: 'OVERWERK, Pilotpriest — Parallel',        mood: 'electro', bpm: 124 },
   young:       { file: 'audio/14_outro.mp3',          label: 'Vacations — Young',                       mood: 'indie',   bpm: 108 },
   stagedrop:   { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
-  stagefull:   { file: 'audio/07_memes.mp3',          label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
+  stagefull:   { file: 'audio/07_dead_again.mp3',     label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
   f1:          { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
   shadows:     { file: 'audio/02_lose_my_mind.mp3',   label: 'Don Toliver, Doja Cat — Lose My Mind',    mood: 'f1',      bpm: 122 },
   crown:       { file: 'audio/03_boss_stage.mp3',     label: 'Lastfragment — Stage',                    mood: 'phonk',   bpm: 128 },
@@ -17,8 +17,8 @@ const TRACKS = {
   deadagain:   { file: 'audio/05_night.mp3',          label: 'IVOXYGEN — the girl next door',           mood: 'cloud',   bpm: 96  },
   giveitall:   { file: 'audio/06_nov12.mp3',          label: "Falling In Reverse — I'm Not a Vampire",  mood: 'rock',    bpm: 138 },
   nov12:       { file: 'audio/06_nov12.mp3',          label: "Falling In Reverse — I'm Not a Vampire",  mood: 'rock',    bpm: 138 },
-  batidao:     { file: 'audio/07_memes.mp3',          label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
-  amok:        { file: 'audio/07_memes.mp3',          label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
+  batidao:     { file: 'audio/07_dead_again.mp3',     label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
+  amok:        { file: 'audio/07_dead_again.mp3',     label: 'Jadu Heart — Dead, Again',                mood: 'indie',   bpm: 112 },
   domino:      { file: 'audio/08_maks.mp3',           label: 'Dimension — Domino',                      mood: 'dnb',     bpm: 172 },
   rush:        { file: 'audio/09_oleg.mp3',           label: 'Dutch Melrose, Benny Mayne — RUSH',       mood: 'rush',    bpm: 128 },
   bunker:      { file: 'audio/10_bunker_boots.mp3',   label: 'ftshsm — Бункер бутс ★ Трек года',       mood: 'phonk',   bpm: 134 },
@@ -306,7 +306,7 @@ const SLIDES = [
 
   /* ===================== 1. CLEAN MINIMAL COVER (БЕЗ ЛИШНЕГО!) ===================== */
   {
-    world: 'w-art', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(44,245,255,0.22)',
+    world: 'w-art', tr: 'tr-iris', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(44,245,255,0.22)',
     html: `
       <div style="margin-top:8px">
         <div class="eyebrow" style="color:#b7ff00;opacity:0.95">ЛАВКА × ЯНДЕКС.ПРО</div>
@@ -320,7 +320,7 @@ const SLIDES = [
 
   /* ===================== 2. 10 711 (СОЧНЫЙ ПОП-ЖЁЛТЫЙ 26.12, ЧИСТЫЙ ПОСТЕР!) ===================== */
   {
-    world: 'w-pop-yellow', light: true, track: 'parallel', amb: 'rgba(255,214,10,0.28)',
+    world: 'w-pop-yellow', tr: 'tr-flash', light: true, track: 'parallel', amb: 'rgba(255,214,10,0.28)',
     html: `
       <div style="margin:auto 0">
         <div class="eyebrow" style="color:#090a0c;opacity:0.7">ТЕЛЕМОСТ • 26 МАРТА — 4 ДЕКАБРЯ</div>
@@ -337,7 +337,7 @@ const SLIDES = [
 
   /* ===================== 3. ЧЕК ЛАВКИ (ТЁМНЫЙ МУАР + ЯРКАЯ КНОПКА!) ===================== */
   {
-    world: 'w-moire', fx: 'moire', track: 'parallel', amb: 'rgba(183,255,0,0.16)',
+    world: 'w-moire', tr: 'tr-print', fx: 'moire', track: 'parallel', amb: 'rgba(183,255,0,0.16)',
     html: `
       <div style="margin:auto 0;display:flex;flex-direction:column">
         <div class="receipt" style="margin:0">
@@ -366,7 +366,7 @@ const SLIDES = [
 
   /* ===================== 4. УГАДАЙКА #1 (CHAOS ЧЁРНЫЙ + ЛАЙМ) ===================== */
   {
-    world: 'w-chaos', track: 'f1', amb: 'rgba(183,255,0,0.22)',
+    world: 'w-chaos', tr: 'tr-slam', track: 'f1', amb: 'rgba(183,255,0,0.22)',
     html: `
       <div style="margin:auto 0">
         <div class="eyebrow">ИНТЕРАКТИВ • УГАДАЙКА #1</div>
@@ -387,7 +387,7 @@ const SLIDES = [
 
   /* ===================== 5. 989 ЗАКРЫТЫХ (СОЧНЫЙ ЭЛЕКТРИК-КОБАЛЬТ + ЛИДЕР + 2-КОЛОНОЧНАЯ СЕТКА!) ===================== */
   {
-    world: 'w-cobalt-full', track: 'f1', amb: 'rgba(33,70,255,0.34)',
+    world: 'w-cobalt-full', tr: 'tr-curtain', track: 'f1', amb: 'rgba(33,70,255,0.34)',
     html: `
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px">
         <div class="giant-num md" style="margin:0;color:#b7ff00" data-count="989">989</div>
@@ -410,7 +410,7 @@ const SLIDES = [
 
   /* ===================== 6. 993 СОЗДАНО / 3 466 В НАБЛЮДЕНИИ (ЯСНАЯ РАСШИФРОВКА!) ===================== */
   {
-    world: 'w-paper', light: true, track: 'f1', amb: 'rgba(29,59,255,0.16)',
+    world: 'w-paper', tr: 'tr-tilt', light: true, track: 'f1', amb: 'rgba(29,59,255,0.16)',
     html: `
       ${posterHead('ЯНДЕКС.ТРЕКЕР • ОХВАТ КОМАНДЫ', '04 12<br>26')}
       <div class="split-stats" style="margin-bottom:6px">
@@ -433,7 +433,7 @@ const SLIDES = [
 
   /* ===================== 7. 29 НЕДЕЛЬ ДЕЖУРСТВ (АЛЫЙ ANXIETY + ПЛИТКИ ДЕЖУРНЫХ!) ===================== */
   {
-    world: 'w-crimson-poster', track: 'f1', amb: 'rgba(201,18,26,0.38)',
+    world: 'w-crimson-poster', tr: 'tr-flash', track: 'f1', amb: 'rgba(201,18,26,0.38)',
     html: `
       <div class="eyebrow" style="color:#fff000;opacity:0.95">БОЕВЫЕ ДЕЖУРСТВА • МАЙ — ДЕКАБРЬ</div>
       <div class="big-title" style="margin-bottom:4px">29 недель на передовой</div>
@@ -454,7 +454,7 @@ const SLIDES = [
 
   /* ===================== 8. ГЛАВНЫЕ БАГХАНТЕРЫ (ЭХО 243 + ПОДИУМ + БЛОК 70% ВНИЗУ!) ===================== */
   {
-    world: 'w-mint-pop', light: true, track: 'f1', amb: 'rgba(0,223,148,0.3)',
+    world: 'w-mint-pop', tr: 'tr-rise', light: true, track: 'f1', amb: 'rgba(0,223,148,0.3)',
     html: `
       <div class="echo-bg" aria-hidden="true"><span>243</span><span>243</span><span>243</span></div>
       <div class="eyebrow">ОХОТА НА БАГИ • 243 ДЬЮТА</div>
@@ -489,7 +489,7 @@ const SLIDES = [
 
   /* ===================== 9. БОСС-ФАЙТ 2026 (УБРАЛИ LINKIN PARK -> STAGE + NIGHT-FLASH HUD) ===================== */
   {
-    world: 'w-art', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
+    world: 'w-art', tr: 'tr-glitch', art: 'assets/boss_crits.jpg', track: 'crown', amb: 'rgba(224,24,31,0.34)',
     html: `
       <div class="cam-hud"><span class="cam-rec">REC • PROD SHIELD</span><span>ISO 3200 • 2026</span></div>
       <div style="margin-top:2px">
@@ -722,54 +722,58 @@ const SLIDES = [
     `
   },
 
-  /* ===================== 20. ТОП-6 ЧАТА (ДОБАВИЛИ ЯСНЫЙ КОНТЕКСТ В КАЖДУЮ ВКЛАДКУ!) ===================== */
+  /* ===================== 20. ТОП-6 ЧАТА (GLITTER VIOLET + #1 SPOTLIGHT BANNER + SIDE RAIL) ===================== */
   {
-    world: 'w-chaos', track: 'amok', amb: 'rgba(183,255,0,0.22)',
+    world: 'w-glitter-violet', track: 'amok', amb: 'rgba(130,115,255,0.28)',
     html: `
-      ${posterHead('ТЕЛЕМОСТ 2026 • ПОЛНЫЙ ЗАЧЁТ', 'TOP<br>06')}
-      <div class="big-title sm">Рейтинги нашего чата</div>
-      <p class="lead" style="font-size:12px;color:rgba(244,243,238,0.72);margin-bottom:6px">Кто писал чаще, смешил команду, отвечал на вопросы и кидал больше всех ссылок:</p>
-      <div class="top-tabs interactive" data-top-group="chat-top">
+      <div class="side-rail" aria-hidden="true">CHAT 06</div>
+      <div class="eyebrow" style="color:#00ff7b">ТЕЛЕМОСТ 2026 • ПОЛНЫЙ ЗАЧЁТ</div>
+      <div class="big-title sm type-prism">Рейтинги нашего чата</div>
+      <div class="top-tabs interactive" data-top-group="chat-top" style="margin:4px 0 8px">
         <button class="top-tab nd-target active" data-tab="t-msgs">Сообщения</button>
         <button class="top-tab nd-target" data-tab="t-laugh">Смех</button>
         <button class="top-tab nd-target" data-tab="t-help">Решалы «?»</button>
         <button class="top-tab nd-target" data-tab="t-links">Ссылки</button>
       </div>
       <div class="top-panel active" id="t-msgs">
+        <div class="tab-hero-banner"><div><div class="thb-who">#1 Максим Казанцев</div><div class="thb-sub">23.7% всех сообщений чата</div></div><div class="thb-num glint-host">2 535</div></div>
         ${renderInlineTop([['Максим', 2535, '23.7%'], ['Олег', 2236, '20.9%'], ['Дима Б.', 1872, '17.5%'], ['Дима П.', 1764, '16.5%'], ['Денис', 1678, '15.7%'], ['Роман', 582, '5.4%']], 'accent-yellow')}
       </div>
       <div class="top-panel" id="t-laugh">
+        <div class="tab-hero-banner"><div><div class="thb-who">#1 Олег Бабич</div><div class="thb-sub">Главный генератор смеха в команде</div></div><div class="thb-num glint-host">120</div></div>
         ${renderInlineTop([['Олег', 120, '«хаха / ору»'], ['Дима Б.', 26, ''], ['Денис', 21, ''], ['Максим', 15, ''], ['Роман', 15, ''], ['Дима П.', 13, '']], 'accent-yellow')}
       </div>
       <div class="top-panel" id="t-help">
+        <div class="tab-hero-banner"><div><div class="thb-who">#1 Дмитрий Прокудин</div><div class="thb-sub">37 «спасибо» за быструю помощь</div></div><div class="thb-num glint-host">266</div></div>
         ${renderInlineTop([['Дима П.', 266, '37 «спасибо»'], ['Максим', 247, '19 «спасибо»'], ['Олег', 238, '25 «спасибо»'], ['Денис', 205, '21 «спасибо»'], ['Дима Б.', 202, '25 «спасибо»'], ['Роман', 68, '11 «спасибо»']], 'accent-yellow')}
       </div>
       <div class="top-panel" id="t-links">
+        <div class="tab-hero-banner"><div><div class="thb-who">#1 Максим Казанцев</div><div class="thb-sub">1 024 реплая и 173 ссылки</div></div><div class="thb-num glint-host">173</div></div>
         ${renderInlineTop([['Максим', 173, '1 024 реплая'], ['Дима Б.', 151, '458 реплаев'], ['Денис', 127, '245 реплаев'], ['Дима П.', 51, '240 реплаев'], ['Олег', 27, '634 реплая'], ['Роман', 18, '109 реплаев']], 'accent-yellow')}
       </div>
     `
   },
 
-  /* ===================== 21. ЖАВОРОНКИ VS ВЕЧЕРНИЕ СТРАЖИ (ОК!) ===================== */
+  /* ===================== 21. ЖАВОРОНКИ VS ВЕЧЕРНИЕ СТРАЖИ (VORTEX + AM/PM SPLIT HERO!) ===================== */
   {
-    world: 'w-cobalt-blur', light: true, track: 'amok', amb: 'rgba(29,59,255,0.22)',
+    world: 'w-vortex', fx: 'vortex', track: 'amok', amb: 'rgba(44,245,255,0.2)',
     html: `
-      ${posterHead('ИНТЕРАКТИВНЫЕ ТОПЫ • РЕЖИМ ДНЯ', 'AM /<br>PM')}
-      <div class="big-title sm type-cobalt">Жаворонки vs Вечерние стражи</div>
-      <div class="nd-badge dark"><span></span>ПЕРЕКЛЮЧИ УТРО И ВЕЧЕР</div>
-      <div class="top-tabs interactive" data-top-group="day-top">
-        <button class="top-tab nd-target active" data-tab="t-morn">Утро (первый в чате)</button>
-        <button class="top-tab nd-target" data-tab="t-eve">Вечер (последний)</button>
+      <div class="eyebrow" style="color:#2cf5ff">БИОРИТМЫ • КТО ОТКРЫВАЕТ И ЗАКРЫВАЕТ ЧАТ</div>
+      <div class="big-title sm type-beam" style="margin-bottom:6px">Жаворонки vs Вечерние стражи</div>
+      <div class="split-stats" style="margin:2px 0 6px">
+        <div class="split-box accent" style="padding:8px 10px"><div class="split-v" style="font-size:40px">74</div><div class="split-l">☀️ УТРО • МАКСИМ</div></div>
+        <div class="split-box" style="padding:8px 10px"><div class="split-v" style="font-size:40px;color:#2cf5ff">36</div><div class="split-l">🌙 ВЕЧЕР • ОЛЕГ</div></div>
+      </div>
+      <div class="top-tabs interactive" data-top-group="day-top" style="margin:4px 0 8px">
+        <button class="top-tab nd-target active" data-tab="t-morn">☀️ Утро (первый в чате)</button>
+        <button class="top-tab nd-target" data-tab="t-eve">🌙 Вечер (последний)</button>
       </div>
       <div class="top-panel active" id="t-morn">
-        ${renderInlineTop([['Максим', 74, 'почти каждый 2-й день'], ['Дима Б.', 45, ''], ['Олег', 16, ''], ['Денис', 13, ''], ['Дима П.', 11, ''], ['Роман', 3, '']], 'accent-cobalt')}
+        ${renderInlineTop([['Максим', 74, 'почти каждый 2-й день'], ['Дима Б.', 45, ''], ['Олег', 16, ''], ['Денис', 13, ''], ['Дима П.', 11, ''], ['Роман', 3, '']], 'accent-yellow')}
       </div>
       <div class="top-panel" id="t-eve">
-        ${renderInlineTop([['Олег', 36, '#1 страж вечера'], ['Дима Б.', 35, 'в шаге от #1'], ['Дима П.', 31, ''], ['Денис', 27, ''], ['Максим', 24, ''], ['Роман', 9, '']], 'accent-cobalt')}
+        ${renderInlineTop([['Олег', 36, '#1 страж вечера'], ['Дима Б.', 35, 'в шаге от #1'], ['Дима П.', 31, ''], ['Денис', 27, ''], ['Максим', 24, ''], ['Роман', 9, '']], 'accent-yellow')}
       </div>
-      <p class="lead" style="font-size:12px;opacity:0.74;margin-top:auto">
-        Максим открывает смену, Олег и Дима Б. закрывают свет в чате.
-      </p>
     `
   },
 

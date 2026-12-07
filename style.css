@@ -2003,6 +2003,47 @@ html, body {
   flex-shrink: 0;
 }
 
+/* 14. Transitions Spike (Slides 1-10): GPU-accelerated signature transitions */
+.slide.tr-iris { clip-path: circle(8% at 50% 50%); transform: scale(1.04); opacity: 0; transition: clip-path 0.44s cubic-bezier(0.16, 1, 0.3, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
+.slide.tr-iris.active { clip-path: circle(120% at 50% 50%); transform: scale(1); opacity: 1; }
+
+.slide.tr-flash { transform: scale(1.08); filter: brightness(2.1) contrast(1.25); opacity: 0; transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), filter 0.38s ease-out, opacity 0.2s ease; }
+.slide.tr-flash.active { transform: scale(1); filter: brightness(1) contrast(1); opacity: 1; }
+
+.slide.tr-print { clip-path: inset(0 0 100% 0); transform: translateY(-16px); opacity: 0; transition: clip-path 0.46s cubic-bezier(0.16, 1, 0.3, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease; }
+.slide.tr-print.active { clip-path: inset(0 0 0 0); transform: translateY(0); opacity: 1; }
+
+.slide.tr-slam { transform: scale(1.18) rotate(-2deg); opacity: 0; transition: transform 0.34s cubic-bezier(0.18, 0.89, 0.32, 1.15), opacity 0.22s ease; }
+.slide.tr-slam.active { transform: scale(1) rotate(0deg); opacity: 1; }
+
+.slide.tr-curtain { clip-path: inset(0 100% 0 0); transform: translateX(18px); opacity: 0; transition: clip-path 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease; }
+.slide.tr-curtain.active { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+
+.slide.tr-tilt { transform: translateY(28px) skewY(3.5deg); opacity: 0; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease; }
+.slide.tr-tilt.active { transform: translateY(0) skewY(0deg); opacity: 1; }
+
+.slide.tr-rise { transform: translateY(42px) scale(0.95); opacity: 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease; }
+.slide.tr-rise.active { transform: translateY(0) scale(1); opacity: 1; }
+
+.slide.tr-glitch { transform: translateX(-22px) skewX(7deg) scale(1.06); filter: brightness(1.7) saturate(1.6); opacity: 0; transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.34s ease, opacity 0.18s ease; }
+.slide.tr-glitch.active { transform: translateX(0) skewX(0deg) scale(1); filter: brightness(1) saturate(1); opacity: 1; }
+
+/* Dynamic #1 Spotlight Banner inside Slide 21 tabs */
+.tab-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(0, 255, 123, 0.14);
+  border: 1px solid rgba(0, 255, 123, 0.45);
+  margin-bottom: 8px;
+}
+.thb-who { font-size: 14px; font-weight: 800; color: #fff; }
+.thb-sub { font-family: var(--font-mono); font-size: 9.5px; color: #00ff7b; margin-top: 2px; }
+.thb-num { font-family: var(--font-display); font-size: 38px; font-weight: 900; line-height: 0.85; color: #00ff7b; }
+
 .toast {
   position: fixed;
   bottom: 56px;
